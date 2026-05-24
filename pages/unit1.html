@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔐 UNIT 1: Complete Cryptography &amp; Network Security Notes</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="sidebar-toggle" type="button" aria-label="Open sidebar">☰</button>
+    <a class="brand" href="../index.html"><span class="brand-icon">🔐</span><span>Cyber Notes</span></a>
+    <nav class="top-actions">
+      <a class="nav-link active" href="unit1.html">Unit 1</a>
+<a class="nav-link " href="unit2.html">Unit 2</a>
+<a class="nav-link " href="unit3.html">Unit 3</a>
+<a class="nav-link " href="unit4.html">Unit 4</a>
+<a class="nav-link " href="unit5.html">Unit 5</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="sidebar">
+      <div class="sidebar-unit-nav">
+        <span class="unit-nav-btn disabled">← Previous Unit</span>
+        <a class="unit-nav-btn primary" href="unit2.html">Next Unit →</a>
+      </div>
+      <p class="sidebar-title">Unit 1 Table of Contents</p>
+      <nav class="toc-list">
+        <a href="#top">Top</a>
+        <a href="#unit-roadmap-what-you-will-learn">🗺️ UNIT ROADMAP — What You Will Learn</a>
+<a href="#how-these-topics-connect">🔗 How These Topics Connect</a>
+<a href="#prerequisites-what-you-should-know">⚠️ Prerequisites (What You Should Know)</a>
+<a href="#chapter-1-introduction-to-security">📌 CHAPTER 1: INTRODUCTION TO SECURITY</a>
+<a href="#11-why-does-security-even-exist">1.1 — Why Does Security Even Exist?</a>
+<a href="#the-story-of-why-we-need-security">The Story of Why We Need Security</a>
+<a href="#real-world-why-do-we-need-security-today">Real World — Why Do We Need Security Today?</a>
+<a href="#12-security-attacks">1.2 — Security Attacks</a>
+<a href="#what-is-a-security-attack">What is a Security Attack?</a>
+<a href="#passive-attacks">🔹 PASSIVE ATTACKS</a>
+<a href="#1-release-of-message-contents-eavesdropping">1. Release of Message Contents (Eavesdropping)</a>
+<a href="#2-traffic-analysis">2. Traffic Analysis</a>
+<a href="#active-attacks">🔹 ACTIVE ATTACKS</a>
+<a href="#1-masquerade-impersonation">1. 🎭 Masquerade (Impersonation)</a>
+<a href="#2-replay-attack">2. 🔄 Replay Attack</a>
+<a href="#3-modification-of-messages">3. ✏️ Modification of Messages</a>
+<a href="#4-denial-of-service-dos">4. 🚫 Denial of Service (DoS)</a>
+<a href="#comparison-table-passive-vs-active-attacks">📊 COMPARISON TABLE: Passive vs Active Attacks</a>
+<a href="#13-security-services">1.3 — Security Services</a>
+<a href="#what-are-security-services">What are Security Services?</a>
+<a href="#1-confidentiality">🔒 1. CONFIDENTIALITY</a>
+<a href="#2-integrity">✅ 2. INTEGRITY</a>
+<a href="#3-authentication">🪪 3. AUTHENTICATION</a>
+<a href="#4-availability">🌐 4. AVAILABILITY</a>
+<a href="#5-non-repudiation">📝 5. NON-REPUDIATION</a>
+<a href="#6-access-control">🔑 6. ACCESS CONTROL</a>
+<a href="#security-services-summary-table">📊 Security Services Summary Table</a>
+<a href="#14-security-mechanisms">1.4 — Security Mechanisms</a>
+<a href="#what-are-security-mechanisms">What are Security Mechanisms?</a>
+<a href="#key-security-mechanisms">Key Security Mechanisms:</a>
+<a href="#1-encipherment-encryption">🔐 1. Encipherment (Encryption)</a>
+<a href="#2-digital-signature">✍️ 2. Digital Signature</a>
+<a href="#3-authentication-exchange">🏛️ 3. Authentication Exchange</a>
+<a href="#4-traffic-padding">🚦 4. Traffic Padding</a>
+<a href="#5-access-control">🛡️ 5. Access Control</a>
+<a href="#6-data-integrity-mechanisms">🧮 6. Data Integrity Mechanisms</a>
+<a href="#7-key-management">🔑 7. Key Management</a>
+<a href="#how-services-and-mechanisms-relate">How Services and Mechanisms Relate:</a>
+<a href="#chapter-2-classical-encryption-techniques">📌 CHAPTER 2: CLASSICAL ENCRYPTION TECHNIQUES</a>
+<a href="#21-what-is-encryption">2.1 — What is Encryption?</a>
+<a href="#the-basic-idea">The Basic Idea</a>
+<a href="#important-terminology-learn-these-well">Important Terminology (Learn These Well!)</a>
+<a href="#the-basic-encryption-model">The Basic Encryption Model</a>
+<a href="#22-substitution-ciphers">2.2 — Substitution Ciphers</a>
+<a href="#what-is-substitution">What is Substitution?</a>
+<a href="#caesar-cipher">🔹 CAESAR CIPHER</a>
+<a href="#the-story">The Story</a>
+<a href="#how-it-works">How It Works</a>
+<a href="#encryption-example">Encryption Example:</a>
+<a href="#decryption-example">Decryption Example:</a>
+<a href="#mathematical-formula">Mathematical Formula:</a>
+<a href="#example-with-formula">Example with Formula:</a>
+<a href="#how-easy-is-it-to-break">🔓 How Easy is it to Break?</a>
+<a href="#monoalphabetic-cipher">🔹 MONOALPHABETIC CIPHER</a>
+<a href="#whats-the-problem-with-caesar">What&#x27;s the Problem with Caesar?</a>
+<a href="#how-it-works-2">How It Works</a>
+<a href="#how-many-keys">How Many Keys?</a>
+<a href="#but-can-it-be-broken">🔓 But Can It Be Broken?</a>
+<a href="#playfair-cipher">🔹 PLAYFAIR CIPHER</a>
+<a href="#why-we-need-it">Why We Need It</a>
+<a href="#step-1-create-the-key-matrix">Step 1: Create the Key Matrix</a>
+<a href="#step-2-prepare-the-message">Step 2: Prepare the Message</a>
+<a href="#step-3-encryption-rules">Step 3: Encryption Rules</a>
+<a href="#example-encryption">Example Encryption:</a>
+<a href="#why-playfair-is-stronger">Why Playfair is Stronger:</a>
+<a href="#vigenère-cipher">🔹 VIGENÈRE CIPHER</a>
+<a href="#the-problem-with-monoalphabetic">The Problem with Monoalphabetic</a>
+<a href="#how-it-works-3">How It Works</a>
+<a href="#using-the-vigenère-table">Using the Vigenère Table</a>
+<a href="#why-vigenère-is-stronger">Why Vigenère is Stronger:</a>
+<a href="#can-it-be-broken">🔓 Can it be Broken?</a>
+<a href="#substitution-ciphers-comparison">📊 Substitution Ciphers Comparison</a>
+<a href="#23-transposition-ciphers">2.3 — Transposition Ciphers</a>
+<a href="#what-is-transposition">What is Transposition?</a>
+<a href="#rail-fence-cipher">🔹 RAIL FENCE CIPHER</a>
+<a href="#how-it-works-4">How It Works</a>
+<a href="#decryption">Decryption:</a>
+<a href="#columnar-transposition-cipher">🔹 COLUMNAR TRANSPOSITION CIPHER</a>
+<a href="#how-it-works-5">How It Works</a>
+<a href="#decryption-2">Decryption:</a>
+<a href="#why-transposition-is-different-from-substitution">🔹 Why Transposition is Different from Substitution</a>
+<a href="#24-cryptanalysis">2.4 — Cryptanalysis</a>
+<a href="#what-is-cryptanalysis">What is Cryptanalysis?</a>
+<a href="#types-of-cryptanalytic-attacks">Types of Cryptanalytic Attacks</a>
+<a href="#1-ciphertext-only-attack-coa">1. 🔍 Ciphertext Only Attack (COA)</a>
+<a href="#2-known-plaintext-attack-kpa">2. 📄 Known Plaintext Attack (KPA)</a>
+<a href="#3-chosen-plaintext-attack-cpa">3. ✍️ Chosen Plaintext Attack (CPA)</a>
+<a href="#4-chosen-ciphertext-attack-cca">4. 🔮 Chosen Ciphertext Attack (CCA)</a>
+<a href="#frequency-analysis-the-classic-code-breaking-technique">Frequency Analysis (The Classic Code-Breaking Technique)</a>
+<a href="#kasiski-test-breaking-vigenère">Kasiski Test (Breaking Vigenère)</a>
+<a href="#25-steganography">2.5 — Steganography</a>
+<a href="#what-is-steganography">What is Steganography?</a>
+<a href="#historical-steganography-examples">Historical Steganography Examples</a>
+<a href="#modern-digital-steganography">Modern Digital Steganography</a>
+<a href="#1-image-steganography-lsb-technique">1. Image Steganography (LSB Technique)</a>
+<a href="#2-audio-steganography">2. Audio Steganography</a>
+<a href="#3-text-steganography">3. Text Steganography</a>
+<a href="#4-video-steganography">4. Video Steganography</a>
+<a href="#cryptography-vs-steganography">Cryptography vs Steganography</a>
+<a href="#chapter-3-stream-and-block-ciphers">📌 CHAPTER 3: STREAM AND BLOCK CIPHERS</a>
+<a href="#31-the-two-approaches-to-modern-encryption">3.1 — The Two Approaches to Modern Encryption</a>
+<a href="#32-stream-cipher">3.2 — Stream Cipher</a>
+<a href="#what-is-a-stream-cipher">What is a Stream Cipher?</a>
+<a href="#how-stream-cipher-works">How Stream Cipher Works:</a>
+<a href="#simple-example">Simple Example:</a>
+<a href="#properties-of-stream-ciphers">Properties of Stream Ciphers:</a>
+<a href="#real-world-use">Real World Use:</a>
+<a href="#33-block-cipher">3.3 — Block Cipher</a>
+<a href="#what-is-a-block-cipher">What is a Block Cipher?</a>
+<a href="#how-block-cipher-works">How Block Cipher Works:</a>
+<a href="#block-cipher-diagram">Block Cipher Diagram:</a>
+<a href="#properties-of-block-ciphers">Properties of Block Ciphers:</a>
+<a href="#real-world-use-2">Real World Use:</a>
+<a href="#stream-vs-block-cipher-comparison">Stream vs Block Cipher Comparison</a>
+<a href="#chapter-4-modern-block-ciphers">📌 CHAPTER 4: MODERN BLOCK CIPHERS</a>
+<a href="#41-block-cipher-principles">4.1 — Block Cipher Principles</a>
+<a href="#what-makes-a-good-block-cipher">What Makes a Good Block Cipher?</a>
+<a href="#principle-1-large-key-space">Principle 1: Large Key Space</a>
+<a href="#principle-2-avalanche-effect">Principle 2: Avalanche Effect</a>
+<a href="#principle-3-completeness">Principle 3: Completeness</a>
+<a href="#principle-4-statistical-randomness">Principle 4: Statistical Randomness</a>
+<a href="#42-shannons-theory-confusion-and-diffusion">4.2 — Shannon&#x27;s Theory: Confusion and Diffusion</a>
+<a href="#who-is-claude-shannon">Who is Claude Shannon?</a>
+<a href="#confusion">🌀 CONFUSION</a>
+<a href="#diffusion">📡 DIFFUSION</a>
+<a href="#why-we-need-both">Why We Need BOTH:</a>
+<a href="#43-feistel-structure">4.3 — Feistel Structure</a>
+<a href="#what-is-the-feistel-structure">What is the Feistel Structure?</a>
+<a href="#the-feistel-big-idea">The Feistel Big Idea:</a>
+<a href="#feistel-structure-step-by-step">Feistel Structure — Step by Step:</a>
+<a href="#the-magic-of-feistel-decryption">The Magic of Feistel: Decryption</a>
+<a href="#feistel-structure-properties">Feistel Structure Properties:</a>
+<a href="#44-data-encryption-standard-des">4.4 — Data Encryption Standard (DES)</a>
+<a href="#the-history-and-why-des-exists">The History and Why DES Exists</a>
+<a href="#des-overview">DES Overview</a>
+<a href="#des-complete-step-by-step-working">DES — Complete Step-by-Step Working</a>
+<a href="#phase-1-initial-permutation-ip">PHASE 1: Initial Permutation (IP)</a>
+<a href="#phase-2-16-rounds-of-feistel">PHASE 2: 16 Rounds of Feistel</a>
+<a href="#the-f-function-inside-one-round">THE F FUNCTION (Inside One Round):</a>
+<a href="#key-schedule-how-round-keys-are-generated">KEY SCHEDULE (How Round Keys are Generated):</a>
+      </nav>
+    </aside>
+
+    <main class="reader-main markdown-body">
+      <section class="note-hero reveal" id="top">
+        <p class="eyebrow">Unit 1</p>
+        <h1>🔐 UNIT 1: Complete Cryptography &amp; Network Security Notes</h1>
+        <p class="hero-text"><em>From Absolute Zero to Expert Level — Your Personal Cybersecurity Masterclass</em></p>
+      </section>
+      <hr>
+<section class="ebook-section reveal" id="unit-roadmap-what-you-will-learn"><h2 class="chapter-title">🗺️ UNIT ROADMAP — What You Will Learn</h2>
+<p>Before we dive in, let's see the <strong>full journey</strong> of this unit:</p>
+<pre class="codebox"><code>UNIT 1 LEARNING PATH
+=====================
+📌 CHAPTER 1: Security Fundamentals
+    ├── Why Security Exists
+    ├── Security Attacks (What can go wrong?)
+    ├── Security Services (How do we protect?)
+    └── Security Mechanisms (Tools we use)
+
+📌 CHAPTER 2: Classical Encryption
+    ├── What is Encryption?
+    ├── Substitution Ciphers
+    │   ├── Caesar Cipher
+    │   ├── Monoalphabetic Cipher
+    │   ├── Playfair Cipher
+    │   └── Vigenère Cipher
+    ├── Transposition Ciphers
+    ├── Cryptanalysis (How hackers break ciphers)
+    └── Steganography (Hiding messages)
+
+📌 CHAPTER 3: Stream &amp; Block Ciphers
+    ├── Stream Cipher
+    └── Block Cipher
+
+📌 CHAPTER 4: Modern Block Ciphers
+    ├── Block Cipher Principles
+    ├── Shannon's Confusion &amp; Diffusion
+    ├── Feistel Structure
+    ├── DES (Data Encryption Standard)
+    ├── Strength of DES
+    ├── Differential Cryptanalysis
+    ├── Block Cipher Modes of Operation
+    └── Triple DES (3DES)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="how-these-topics-connect"><h2 class="chapter-title">🔗 How These Topics Connect</h2>
+<pre class="codebox"><code>Real World Problem
+(Someone can steal/modify your messages)
+        ↓
+We need SECURITY
+        ↓
+Security has ATTACKS → SERVICES → MECHANISMS
+        ↓
+First humans used CLASSICAL CIPHERS (simple)
+        ↓
+Hackers broke them using CRYPTANALYSIS
+        ↓
+So we invented MODERN CIPHERS
+        ↓
+DES → 3DES → AES (getting stronger each time)</code></pre>
+<blockquote>💡 <strong>Think of it like locks:</strong><br>Old locks (classical ciphers) were easy to break.<br>Modern locks (DES, AES) are extremely hard to break.</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="prerequisites-what-you-should-know"><h2 class="chapter-title">⚠️ Prerequisites (What You Should Know)</h2>
+<p>Nothing! Absolute zero knowledge is fine. I'll explain everything from scratch including basic terms like "encrypt", "decrypt", "key", "cipher" — all of it.</p>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-1-introduction-to-security"><h2 class="chapter-title">📌 CHAPTER 1: INTRODUCTION TO SECURITY</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="11-why-does-security-even-exist"><h3>1.1 — Why Does Security Even Exist?</h3>
+</section>
+<section class="ebook-section reveal" id="the-story-of-why-we-need-security"><h4>The Story of Why We Need Security</h4>
+<p>Imagine you and your best friend want to pass a <strong>secret note</strong> in class.</p>
+<p>You write: <strong>"Meet me at the canteen after school"</strong></p>
+<p>Now, if your teacher intercepts that note and reads it — your plan is ruined!</p>
+<p>So what do you do?</p>
+<p>You develop a <strong>secret code</strong> that only you and your friend understand.</p>
+<p>For example:</p>
+<ul>
+<li>A = D</li>
+<li>B = E</li>
+<li>C = F</li>
+<li>(shift every letter by 3)</li>
+</ul>
+<p>So "MEET" becomes "PHHW"</p>
+<p>Now even if the teacher gets the note, they see <strong>"PHHW PH DW WKH FDQWHHQ"</strong> — which looks like nonsense!</p>
+<p><strong>This is the entire foundation of cryptography.</strong></p>
+<blockquote>🔑 <strong>Cryptography</strong> = The science of writing/reading secret messages<br><br>🔑 <strong>Cryptography</strong> comes from Greek words:<br>- <em>Kryptos</em> = Hidden/Secret<br>- <em>Graphia</em> = Writing<br><br>So literally: <strong>"Secret Writing"</strong></blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="real-world-why-do-we-need-security-today"><h4>Real World — Why Do We Need Security Today?</h4>
+<p>Every single day:</p>
+<ul>
+<li>You send WhatsApp messages 📱</li>
+<li>You use internet banking 🏦</li>
+<li>You shop online 🛒</li>
+<li>You login to Gmail 📧</li>
+<li>You use ATM cards 💳</li>
+</ul>
+<p><strong>In ALL of these situations — your private data is traveling through the internet.</strong></p>
+<p>The internet is like a <strong>public highway</strong> — anyone technically skilled can intercept data traveling on it.</p>
+<pre class="codebox"><code>YOU ──────────────────────────────────► BANK SERVER
+        (Data travels through internet)
+              ↑
+         HACKER sits here
+         watching all traffic</code></pre>
+<p>Without security:</p>
+<ul>
+<li>Hacker sees your password</li>
+<li>Hacker sees your bank balance</li>
+<li>Hacker can change your transaction amount</li>
+<li>Hacker can pretend to be YOU</li>
+</ul>
+<p>With security (cryptography + network security):</p>
+<ul>
+<li>Data is scrambled (encrypted)</li>
+<li>Hacker sees only garbage/nonsense</li>
+<li>Your real data stays safe</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="12-security-attacks"><h3>1.2 — Security Attacks</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-a-security-attack"><h4>What is a Security Attack?</h4>
+<blockquote><strong>Security Attack</strong> = Any action that tries to compromise (harm/steal/damage) the security of information.</blockquote>
+<p>Think of it like this:</p>
+<ul>
+<li>Your house = Your computer/network</li>
+<li>Your valuables = Your data</li>
+<li>A burglar = A hacker/attacker</li>
+</ul>
+<p>A burglar can attack your house in different ways:</p>
+<ol>
+<li><strong>Break in silently and just watch</strong> (without stealing anything)</li>
+<li><strong>Break in and steal everything</strong></li>
+<li><strong>Pretend to be a delivery man</strong> (trick you into opening the door)</li>
+<li><strong>Block your door so you can't enter your own house</strong></li>
+</ol>
+<p>All four are attacks — but very different in nature.</p>
+<p>Similarly, in cybersecurity, attacks are divided into:</p>
+<pre class="codebox"><code>SECURITY ATTACKS
+├── Passive Attacks (Just watching/spying)
+└── Active Attacks (Actually doing damage)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="passive-attacks"><h4>🔹 PASSIVE ATTACKS</h4>
+<p><strong>Definition:</strong> The attacker <strong>observes/monitors</strong> your communication WITHOUT modifying anything.</p>
+<blockquote><strong>Analogy:</strong> Imagine someone secretly listening to your phone call. They don't say anything. They don't change anything. They just <strong>listen</strong>. That is a passive attack.</blockquote>
+<p>The victim often <strong>doesn't even know</strong> they're being attacked!</p>
+<p><strong>Types of Passive Attacks:</strong></p>
+</section>
+<section class="ebook-section reveal" id="1-release-of-message-contents-eavesdropping"><h5>1. Release of Message Contents (Eavesdropping)</h5>
+<ul>
+<li>Attacker reads/listens to your private communication</li>
+<li>Example: Reading your unencrypted email</li>
+<li>Example: Intercepting WhatsApp messages (if unencrypted)</li>
+</ul>
+<pre class="codebox"><code>Sender ──[Hello, my password is 1234]──► Receiver
+                        ↑
+                   Attacker reads this
+                   (you don't know!)</code></pre>
+</section>
+<section class="ebook-section reveal" id="2-traffic-analysis"><h5>2. Traffic Analysis</h5>
+<ul>
+<li>Even if messages are encrypted, attacker observes <strong>patterns</strong></li>
+<li>Who is talking to whom?</li>
+<li>How often?</li>
+<li>How long are the messages?</li>
+<li>At what times?</li>
+</ul>
+<blockquote><strong>Real Life Example:</strong> Even if a spy can't read your letters, they notice you're sending 50 letters a day to the Pentagon. That itself is suspicious information!</blockquote>
+<pre class="codebox"><code>Encrypted message: @#$%^&amp;*!@#$
+Attacker thinks: "They're communicating 100 times/day 
+                  Something important is happening!"</code></pre>
+<p><strong>Goal of Passive Attacks:</strong> Obtain information without detection</p>
+<p><strong>Prevention:</strong> </p>
+<ul>
+<li>Encryption (makes data unreadable)</li>
+<li>Traffic padding (send fake traffic to confuse pattern analysis)</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="active-attacks"><h4>🔹 ACTIVE ATTACKS</h4>
+<p><strong>Definition:</strong> The attacker <strong>actively modifies, disrupts, or fakes</strong> communication.</p>
+<blockquote><strong>Analogy:</strong> Someone not just listening to your call — but actually <strong>jumping into the call</strong>, <strong>pretending to be someone else</strong>, or <strong>disconnecting your call entirely</strong>.</blockquote>
+<p>Active attacks are more dangerous because they actually cause harm.</p>
+<p><strong>Types of Active Attacks:</strong></p>
+</section>
+<section class="ebook-section reveal" id="1-masquerade-impersonation"><h5>1. 🎭 Masquerade (Impersonation)</h5>
+<ul>
+<li>Attacker <strong>pretends to be someone else</strong></li>
+<li>Example: Hacker sends you an email pretending to be your bank</li>
+<li>Example: Fake login page of Facebook</li>
+</ul>
+<pre class="codebox"><code>Hacker pretends to be: BANK
+You think you're talking to: BANK
+You're actually talking to: HACKER
+
+You send: "My account number is 12345, password is XYZ"
+Hacker receives your details!</code></pre>
+<blockquote>This is the basis of <strong>Phishing attacks</strong> (we'll study later)</blockquote>
+</section>
+<section class="ebook-section reveal" id="2-replay-attack"><h5>2. 🔄 Replay Attack</h5>
+<ul>
+<li>Attacker <strong>captures a valid message</strong> and <strong>sends it again later</strong></li>
+<li>Example: You send "Transfer ₹1000 to Account X"</li>
+<li>Hacker captures this message</li>
+<li>Hacker sends same message 10 more times</li>
+<li>₹10,000 gets transferred!</li>
+</ul>
+<pre class="codebox"><code>ORIGINAL:  [Transfer ₹1000] ──► Bank ✓
+                ↑
+           Hacker captures
+           
+REPLAY:    [Transfer ₹1000] ──► Bank ✓
+           [Transfer ₹1000] ──► Bank ✓
+           [Transfer ₹1000] ──► Bank ✓ (Repeated!)</code></pre>
+</section>
+<section class="ebook-section reveal" id="3-modification-of-messages"><h5>3. ✏️ Modification of Messages</h5>
+<ul>
+<li>Attacker <strong>intercepts and changes</strong> the message content</li>
+<li>Example: You send "Pay ₹100 to Ravi"</li>
+<li>Hacker changes it to "Pay ₹10,000 to Hacker_Account"</li>
+</ul>
+<pre class="codebox"><code>Original:  [Pay ₹100 to Ravi]
+                ↓ Hacker intercepts
+Modified:  [Pay ₹10,000 to HackerAcc]
+                ↓
+           Sent to Bank</code></pre>
+</section>
+<section class="ebook-section reveal" id="4-denial-of-service-dos"><h5>4. 🚫 Denial of Service (DoS)</h5>
+<ul>
+<li>Attacker <strong>prevents legitimate users</strong> from accessing a service</li>
+<li>Example: Sending millions of fake requests to a website</li>
+<li>Website becomes too busy to respond to real users</li>
+<li>Real users can't access the website = <strong>Service Denied</strong></li>
+</ul>
+<pre class="codebox"><code>Normal:
+User ──request──► Website ──response──► User ✓
+
+DoS Attack:
+Hacker ──[1 million fake requests]──► Website
+User ──request──►  Website (too busy!) → No response ✗</code></pre>
+<blockquote><strong>Real Life Example:</strong> During major sales events, competitor companies sometimes launch DoS attacks on rival shopping websites to disrupt their business.</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="comparison-table-passive-vs-active-attacks"><h4>📊 COMPARISON TABLE: Passive vs Active Attacks</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Passive Attack</th><th>Active Attack</th></tr></thead>
+<tbody>
+<tr><td>What happens</td><td>Only observing</td><td>Modifying/disrupting</td></tr>
+<tr><td>Data modified?</td><td>No</td><td>Yes</td></tr>
+<tr><td>Detection</td><td>Very hard</td><td>Easier to detect</td></tr>
+<tr><td>Goal</td><td>Steal information</td><td>Damage/disrupt/steal</td></tr>
+<tr><td>Example</td><td>Eavesdropping</td><td>DoS, Masquerade</td></tr>
+<tr><td>Prevention</td><td>Encryption</td><td>Encryption + Authentication</td></tr>
+</tbody>
+</table></div>
+<hr>
+</section>
+<section class="ebook-section reveal" id="13-security-services"><h3>1.3 — Security Services</h3>
+</section>
+<section class="ebook-section reveal" id="what-are-security-services"><h4>What are Security Services?</h4>
+<blockquote><strong>Security Services</strong> = The protection goals that a security system must achieve.</blockquote>
+<p>Think of building a <strong>secure bank vault:</strong></p>
+<ul>
+<li>The vault must be <strong>locked</strong> (Confidentiality)</li>
+<li>The vault must detect if someone <strong>tampered with it</strong> (Integrity)</li>
+<li>Only <strong>authorized people</strong> can open it (Authentication)</li>
+<li>The vault must be <strong>accessible</strong> when needed (Availability)</li>
+<li>If someone opens it, there's a <strong>record</strong> (Non-repudiation)</li>
+</ul>
+<p>These 5 things are the <strong>core security services</strong> (also called <strong>CIA + extras</strong>):</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="1-confidentiality"><h4>🔒 1. CONFIDENTIALITY</h4>
+<p><strong>What it means:</strong> Information is only accessible to those who are authorized.</p>
+<blockquote><strong>Analogy:</strong> You write a diary and lock it. Only you have the key. Nobody else can read it.</blockquote>
+<p><strong>Real World:</strong> WhatsApp end-to-end encryption — only you and the receiver can read messages. Even WhatsApp cannot read them!</p>
+<p><strong>Threat it prevents:</strong> Eavesdropping, traffic analysis</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="2-integrity"><h4>✅ 2. INTEGRITY</h4>
+<p><strong>What it means:</strong> Information has NOT been modified/tampered with during transmission.</p>
+<blockquote><strong>Analogy:</strong> You send a sealed letter. When it arrives, the seal is intact. Nobody opened or changed the letter.</blockquote>
+<p><strong>Real World:</strong> When you download software, websites provide a "checksum" (a number). You calculate the same number on your downloaded file. If they match → file wasn't tampered!</p>
+<p><strong>Threat it prevents:</strong> Modification attacks</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="3-authentication"><h4>🪪 3. AUTHENTICATION</h4>
+<p><strong>What it means:</strong> Verifying that someone is who they claim to be.</p>
+<blockquote><strong>Analogy:</strong> At an airport, showing your passport to prove you are YOU.</blockquote>
+<p><strong>Real World:</strong> </p>
+<ul>
+<li>Login with username + password</li>
+<li>OTP verification</li>
+<li>Fingerprint unlock</li>
+<li>Face ID</li>
+</ul>
+<p><strong>Threat it prevents:</strong> Masquerade attacks</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="4-availability"><h4>🌐 4. AVAILABILITY</h4>
+<p><strong>What it means:</strong> Services must be available to authorized users when needed.</p>
+<blockquote><strong>Analogy:</strong> A hospital emergency room must ALWAYS be open. If it's closed when someone needs it — it has failed its purpose.</blockquote>
+<p><strong>Real World:</strong> Bank websites must work 24/7. ATMs must dispense cash anytime.</p>
+<p><strong>Threat it prevents:</strong> Denial of Service (DoS) attacks</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="5-non-repudiation"><h4>📝 5. NON-REPUDIATION</h4>
+<p><strong>What it means:</strong> A person cannot deny having sent/received a message.</p>
+<blockquote><strong>Analogy:</strong> When you sign a cheque — you cannot later say "I didn't sign it!" Your signature is proof.</blockquote>
+<p><strong>Real World:</strong> </p>
+<ul>
+<li>Digital signatures on emails</li>
+<li>E-contracts (you signed online, can't deny)</li>
+<li>Transaction logs in banking</li>
+</ul>
+<p><strong>Threat it prevents:</strong> Replay attacks, disputes</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="6-access-control"><h4>🔑 6. ACCESS CONTROL</h4>
+<p><strong>What it means:</strong> Only authorized people can access specific resources.</p>
+<blockquote><strong>Analogy:</strong> In a hospital, patients can enter wards, but only doctors can enter the ICU. Different access levels.</blockquote>
+<p><strong>Real World:</strong> Admin vs normal user in operating systems.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="security-services-summary-table"><h4>📊 Security Services Summary Table</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Service</th><th>What it Protects</th><th>Real Example</th></tr></thead>
+<tbody>
+<tr><td>Confidentiality</td><td>Privacy of data</td><td>WhatsApp encryption</td></tr>
+<tr><td>Integrity</td><td>Data not tampered</td><td>File checksums</td></tr>
+<tr><td>Authentication</td><td>Identity verification</td><td>OTP, Password</td></tr>
+<tr><td>Availability</td><td>Service always up</td><td>Bank website 24/7</td></tr>
+<tr><td>Non-repudiation</td><td>Can't deny actions</td><td>Digital signature</td></tr>
+<tr><td>Access Control</td><td>Who can access what</td><td>Admin vs User</td></tr>
+</tbody>
+</table></div>
+<hr>
+</section>
+<section class="ebook-section reveal" id="14-security-mechanisms"><h3>1.4 — Security Mechanisms</h3>
+</section>
+<section class="ebook-section reveal" id="what-are-security-mechanisms"><h4>What are Security Mechanisms?</h4>
+<blockquote><strong>Security Mechanisms</strong> = The actual <strong>tools and techniques</strong> used to implement security services.</blockquote>
+<p>If Security Services are the <strong>GOALS</strong>, then Security Mechanisms are the <strong>METHODS to achieve those goals</strong>.</p>
+<blockquote><strong>Analogy:</strong><br>- Goal (Service): "Keep my house safe" <br>- Methods (Mechanisms): Lock, CCTV, Security guard, Alarm system</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="key-security-mechanisms"><h4>Key Security Mechanisms:</h4>
+</section>
+<section class="ebook-section reveal" id="1-encipherment-encryption"><h5>🔐 1. Encipherment (Encryption)</h5>
+<ul>
+<li><strong>Converting readable data (plaintext) into unreadable form (ciphertext)</strong></li>
+<li>Uses mathematical algorithms + keys</li>
+<li>Most fundamental security mechanism</li>
+<li>Example: AES encryption, RSA encryption</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="2-digital-signature"><h5>✍️ 2. Digital Signature</h5>
+<ul>
+<li>Electronic equivalent of a handwritten signature</li>
+<li>Proves identity + ensures message not tampered</li>
+<li>Used in: Emails, software distribution, banking</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="3-authentication-exchange"><h5>🏛️ 3. Authentication Exchange</h5>
+<ul>
+<li>Two parties verify each other's identity</li>
+<li>Example: SSL Handshake when visiting HTTPS websites</li>
+<li>Challenge-response systems</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="4-traffic-padding"><h5>🚦 4. Traffic Padding</h5>
+<ul>
+<li>Sending fake/dummy data to confuse traffic analysis</li>
+<li>Makes it hard for attacker to understand patterns</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="5-access-control"><h5>🛡️ 5. Access Control</h5>
+<ul>
+<li>Permissions, passwords, biometrics</li>
+<li>Determines who can do what</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="6-data-integrity-mechanisms"><h5>🧮 6. Data Integrity Mechanisms</h5>
+<ul>
+<li>Hash functions (MD5, SHA)</li>
+<li>Checksums</li>
+<li>Verify data hasn't been changed</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="7-key-management"><h5>🔑 7. Key Management</h5>
+<ul>
+<li>How encryption keys are generated, stored, distributed, destroyed</li>
+<li>Very critical — if key is compromised, everything is compromised</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="how-services-and-mechanisms-relate"><h4>How Services and Mechanisms Relate:</h4>
+<pre class="codebox"><code>ATTACK              SERVICE NEEDED        MECHANISM USED
+─────────────────────────────────────────────────────────
+Eavesdropping   →   Confidentiality   →   Encryption
+Modification    →   Integrity         →   Hash + Signature
+Masquerade      →   Authentication    →   Passwords, Certs
+DoS             →   Availability      →   Firewalls, IPS
+Repudiation     →   Non-repudiation   →   Digital Signature</code></pre>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-2-classical-encryption-techniques"><h2 class="chapter-title">📌 CHAPTER 2: CLASSICAL ENCRYPTION TECHNIQUES</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="21-what-is-encryption"><h3>2.1 — What is Encryption?</h3>
+<p>Before we learn about specific ciphers, let's deeply understand encryption itself.</p>
+</section>
+<section class="ebook-section reveal" id="the-basic-idea"><h4>The Basic Idea</h4>
+<p>Imagine you have a message: <strong>"ATTACK AT DAWN"</strong></p>
+<p>You want to send this to your army commander, but enemy spies are watching.</p>
+<p>If you send it as-is, enemy reads it and prepares. Army defeated!</p>
+<p>So you apply a <strong>secret transformation</strong> to the message:</p>
+<p><strong>Original:</strong> ATTACK AT DAWN  <br><strong>Transformed:</strong> DWWDFN DW GDZQ</p>
+<p>Now enemy sees garbage. Commander (who knows the secret rule) converts it back to original.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="important-terminology-learn-these-well"><h4>Important Terminology (Learn These Well!)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Term</th><th>Simple Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Plaintext</strong></td><td>Original readable message</td><td>"HELLO"</td></tr>
+<tr><td><strong>Ciphertext</strong></td><td>Scrambled unreadable message</td><td>"KHOOR"</td></tr>
+<tr><td><strong>Encryption</strong></td><td>Converting plaintext → ciphertext</td><td>HELLO → KHOOR</td></tr>
+<tr><td><strong>Decryption</strong></td><td>Converting ciphertext → plaintext</td><td>KHOOR → HELLO</td></tr>
+<tr><td><strong>Cipher</strong></td><td>The algorithm/method used</td><td>Caesar Cipher</td></tr>
+<tr><td><strong>Key</strong></td><td>Secret value used in encryption</td><td>Shift by 3</td></tr>
+<tr><td><strong>Cryptography</strong></td><td>Science of making secret messages</td><td>This whole subject!</td></tr>
+<tr><td><strong>Cryptanalysis</strong></td><td>Science of breaking secret messages</td><td>Hacker's skill</td></tr>
+<tr><td><strong>Cryptology</strong></td><td>Cryptography + Cryptanalysis</td><td>Everything</td></tr>
+</tbody>
+</table></div>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-basic-encryption-model"><h4>The Basic Encryption Model</h4>
+<pre class="codebox"><code>                    KEY (k)
+                      │
+                      ▼
+PLAINTEXT (P) ──► ENCRYPTION ──► CIPHERTEXT (C)
+                  ALGORITHM
+
+
+                    KEY (k)
+                      │
+                      ▼
+CIPHERTEXT (C) ──► DECRYPTION ──► PLAINTEXT (P)
+                   ALGORITHM</code></pre>
+<p><strong>Mathematical notation:</strong></p>
+<ul>
+<li>Encryption: C = E(K, P) → "Encrypt plaintext P using key K to get ciphertext C"</li>
+<li>Decryption: P = D(K, C) → "Decrypt ciphertext C using key K to get plaintext P"</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="22-substitution-ciphers"><h3>2.2 — Substitution Ciphers</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-substitution"><h4>What is Substitution?</h4>
+<blockquote><strong>Substitution Cipher</strong> = Replace each letter/character in the message with another letter/character.</blockquote>
+<blockquote><strong>Analogy:</strong> Like a secret language where A=Z, B=Y, C=X... You're substituting each letter with a different one.</blockquote>
+<p>The <strong>position</strong> of letters stays the same, but the <strong>letters themselves change</strong>.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="caesar-cipher"><h4>🔹 CAESAR CIPHER</h4>
+</section>
+<section class="ebook-section reveal" id="the-story"><h5>The Story</h5>
+<p>Julius Caesar (Roman Emperor, 100 BC) used this to send secret military messages. He shifted every letter by 3 positions.</p>
+<p>This is the <strong>oldest and simplest</strong> substitution cipher!</p>
+</section>
+<section class="ebook-section reveal" id="how-it-works"><h5>How It Works</h5>
+<p><strong>The alphabet with shift of 3:</strong></p>
+<pre class="codebox"><code>Original:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+Encrypted: D E F G H I J K L M N O P Q R S T U V W X Y Z A B C</code></pre>
+<p>Notice: Each letter is replaced by the letter <strong>3 positions ahead</strong> in the alphabet.</p>
+<ul>
+<li>A → D (A is 1st, D is 4th, shifted by 3)</li>
+<li>B → E</li>
+<li>C → F</li>
+<li>...</li>
+<li>X → A (wraps around!)</li>
+<li>Y → B</li>
+<li>Z → C</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="encryption-example"><h5>Encryption Example:</h5>
+<p><strong>Message:</strong> HELLO  <br><strong>Key:</strong> 3 (shift by 3)</p>
+<pre class="codebox"><code>H → K (H=8th letter, K=11th letter, 8+3=11)
+E → H (E=5th letter, H=8th letter, 5+3=8)
+L → O (L=12th letter, O=15th letter, 12+3=15)
+L → O
+O → R (O=15th letter, R=18th letter, 15+3=18)
+
+HELLO → KHOOR</code></pre>
+</section>
+<section class="ebook-section reveal" id="decryption-example"><h5>Decryption Example:</h5>
+<p><strong>Ciphertext:</strong> KHOOR  <br><strong>Key:</strong> 3 (shift back by 3)</p>
+<pre class="codebox"><code>K → H (shift back 3)
+H → E
+O → L
+O → L
+R → O
+
+KHOOR → HELLO ✓</code></pre>
+</section>
+<section class="ebook-section reveal" id="mathematical-formula"><h5>Mathematical Formula:</h5>
+<p><strong>Encryption:</strong> C = (P + K) mod 26  <br><strong>Decryption:</strong> P = (C - K + 26) mod 26</p>
+<p>Where:</p>
+<ul>
+<li>P = position of plaintext letter (A=0, B=1, ..., Z=25)</li>
+<li>C = position of ciphertext letter</li>
+<li>K = key (shift value)</li>
+<li>mod 26 = wrap around after Z</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="example-with-formula"><h5>Example with Formula:</h5>
+<p>Encrypt 'Y' with key 3:</p>
+<ul>
+<li>Y = 24 (0-indexed)</li>
+<li>C = (24 + 3) mod 26 = 27 mod 26 = 1 = B</li>
+<li>So Y → B ✓</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="how-easy-is-it-to-break"><h5>🔓 How Easy is it to Break?</h5>
+<p><strong>VERY EASY.</strong> Why?</p>
+<p>Only <strong>25 possible keys</strong> exist (shift 1 to 25)!</p>
+<p>A hacker can try all 25 shifts in seconds — this is called a <strong>Brute Force Attack</strong>.</p>
+<pre class="codebox"><code>Try shift 1: JGNNQ → doesn't make sense
+Try shift 2: IFMMP → doesn't make sense  
+Try shift 3: HELLO → MAKES SENSE! Found it!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="monoalphabetic-cipher"><h4>🔹 MONOALPHABETIC CIPHER</h4>
+</section>
+<section class="ebook-section reveal" id="whats-the-problem-with-caesar"><h5>What's the Problem with Caesar?</h5>
+<p>Caesar cipher only has 25 possible keys. Too easy to break!</p>
+<p><strong>Solution:</strong> Instead of just shifting, let's create a <strong>completely random substitution</strong> where each letter maps to any other letter.</p>
+</section>
+<section class="ebook-section reveal" id="how-it-works-2"><h5>How It Works</h5>
+<p>In monoalphabetic cipher, we define a <strong>fixed substitution alphabet</strong> — any random mapping of letters.</p>
+<p><strong>Example substitution table:</strong></p>
+<pre class="codebox"><code>Plain:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+Cipher: Q W E R T Y U I O P A S D F G H J K L Z X C V B N M</code></pre>
+<p>This is completely random — not just a simple shift!</p>
+<p><strong>Message:</strong> HELLO  <br><strong>Encrypt:</strong></p>
+<pre class="codebox"><code>H → I
+E → T
+L → S
+L → S
+O → G
+
+HELLO → ITSSG</code></pre>
+</section>
+<section class="ebook-section reveal" id="how-many-keys"><h5>How Many Keys?</h5>
+<p>Any arrangement of 26 letters = <strong>26! (26 factorial)</strong></p>
+<p>26! = 403,291,461,126,605,635,584,000,000</p>
+<p>That's <strong>4 × 10²⁶</strong> possible keys!</p>
+<p>Even if a computer tries 1 billion keys per second, it would take longer than the age of the universe!</p>
+</section>
+<section class="ebook-section reveal" id="but-can-it-be-broken"><h5>🔓 But Can It Be Broken?</h5>
+<p><strong>YES!</strong> Using a technique called <strong>Frequency Analysis</strong>.</p>
+<p>In English language:</p>
+<ul>
+<li>The letter <strong>E</strong> appears most frequently (~12.7%)</li>
+<li>Then <strong>T</strong> (~9.1%), <strong>A</strong> (~8.2%), <strong>O</strong> (~7.5%)</li>
+</ul>
+<pre class="codebox"><code>Most frequent English letters: E T A O I N S H R
+Least frequent: Z Q X J K V</code></pre>
+<p>So if a hacker sees that the letter <strong>X</strong> appears most frequently in the ciphertext, they guess X = E.</p>
+<p>Then they test other frequent letters... gradually the whole message reveals itself!</p>
+<blockquote><strong>Analogy:</strong> Even if you have a secret language, if you use it in text, the patterns of your language still show. The most common word in English is "THE" — even in encrypted text, the most common 3-letter combination is likely "THE" encrypted!</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="playfair-cipher"><h4>🔹 PLAYFAIR CIPHER</h4>
+</section>
+<section class="ebook-section reveal" id="why-we-need-it"><h5>Why We Need It</h5>
+<p>Monoalphabetic ciphers encrypt <strong>one letter at a time</strong>. Frequency analysis breaks them because individual letter frequencies are preserved.</p>
+<p><strong>Solution:</strong> Encrypt <strong>two letters at a time</strong> (digrams/bigrams)! This makes frequency analysis much harder.</p>
+<p>The Playfair cipher was invented by <strong>Charles Wheatstone in 1854</strong>, popularized by <strong>Lord Playfair</strong> (hence the name).</p>
+<p>It was used by British forces in World War I!</p>
+</section>
+<section class="ebook-section reveal" id="step-1-create-the-key-matrix"><h5>Step 1: Create the Key Matrix</h5>
+<ul>
+<li>Choose a keyword. Example: <strong>MONARCHY</strong></li>
+<li>Remove duplicate letters: M-O-N-A-R-C-H-Y (no duplicates here)</li>
+<li>In Playfair, I and J are treated as the same letter (to fit 25 letters in 5×5)</li>
+<li>Fill the 5×5 matrix with:</li>
+<li>First: keyword letters (no repeats)</li>
+<li>Then: remaining alphabet letters in order</li>
+</ul>
+<pre class="codebox"><code>Keyword: MONARCHY
+Remaining letters (not in keyword): B D E F G I/J K L P Q S T U V W X Z
+
+Matrix:
+M  O  N  A  R
+C  H  Y  B  D
+E  F  G  I  K
+L  P  Q  S  T
+U  V  W  X  Z</code></pre>
+</section>
+<section class="ebook-section reveal" id="step-2-prepare-the-message"><h5>Step 2: Prepare the Message</h5>
+<ol>
+<li>Write plaintext in pairs of 2 letters (digrams)</li>
+<li>If both letters in a pair are the same, insert 'X' between them</li>
+<li>If message has odd length, add 'X' at end</li>
+</ol>
+<p><strong>Message:</strong> HELLO WORLD</p>
+<p>Step 1 - Remove spaces: HELLOWORLD<br>Step 2 - Make pairs: HE LL OW OR LD<br>Step 3 - Fix repeated letters in pair LL → LX L: HE LX LO WO RL D<br>Step 4 - Odd length fix: Add X: HE LX LO WO RL DX</p>
+<p><strong>Final pairs:</strong> HE LX LO WO RL DX</p>
+</section>
+<section class="ebook-section reveal" id="step-3-encryption-rules"><h5>Step 3: Encryption Rules</h5>
+<p>For each pair of letters, apply one of these 3 rules:</p>
+<p><strong>Rule 1: Same Row</strong><br>If both letters are in the <strong>same row</strong>, replace each with the letter to its <strong>right</strong> (wrap around)</p>
+<p><strong>Rule 2: Same Column</strong><br>If both letters are in the <strong>same column</strong>, replace each with the letter <strong>below</strong> (wrap around)</p>
+<p><strong>Rule 3: Rectangle</strong><br>If letters form a <strong>rectangle</strong>, replace each letter with the letter in the same row but the <strong>other corner</strong> of the rectangle</p>
+</section>
+<section class="ebook-section reveal" id="example-encryption"><h5>Example Encryption:</h5>
+<p>Pair: <strong>HE</strong></p>
+<p>Find H and E in matrix:</p>
+<pre class="codebox"><code>M  O  N  A  R
+C  H  Y  B  D    ← H is here (row 2, col 2)
+E  F  G  I  K    ← E is here (row 3, col 1)
+L  P  Q  S  T
+U  V  W  X  Z</code></pre>
+<p>H is at row 2, col 2<br>E is at row 3, col 1</p>
+<p>They're in different rows and different columns → <strong>Rectangle Rule!</strong></p>
+<p>H's row = row 2, E's column = col 1 → Letter at (row 2, col 1) = <strong>C</strong><br>E's row = row 3, H's column = col 2 → Letter at (row 3, col 2) = <strong>F</strong></p>
+<p>So HE → <strong>CF</strong></p>
+</section>
+<section class="ebook-section reveal" id="why-playfair-is-stronger"><h5>Why Playfair is Stronger:</h5>
+<ul>
+<li>26×26 = 676 possible digrams (letter pairs)</li>
+<li>Much harder to frequency analyze</li>
+<li>Used in real warfare!</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="vigenère-cipher"><h4>🔹 VIGENÈRE CIPHER</h4>
+</section>
+<section class="ebook-section reveal" id="the-problem-with-monoalphabetic"><h5>The Problem with Monoalphabetic</h5>
+<p>In monoalphabetic ciphers, <strong>A always maps to the same letter</strong> throughout the message.</p>
+<p>So if A→Q in our cipher, every A in the message becomes Q. This makes frequency analysis easy.</p>
+<p><strong>Solution:</strong> Use a <strong>different substitution for each position</strong> in the message!</p>
+<p>This is what Vigenère cipher does.</p>
+</section>
+<section class="ebook-section reveal" id="how-it-works-3"><h5>How It Works</h5>
+<p><strong>Key:</strong> A repeating keyword (e.g., "KEY")  <br><strong>Message:</strong> "HELLO"</p>
+<p>The keyword repeats to match message length:</p>
+<pre class="codebox"><code>Message:  H E L L O
+Key:      K E Y K E    (KEY repeats: K-E-Y-K-E)</code></pre>
+<p>For each letter, shift by the key letter's position:</p>
+<ul>
+<li>K = 10th letter → shift by 10</li>
+<li>E = 5th letter → shift by 5</li>
+<li>Y = 25th letter → shift by 25</li>
+</ul>
+<p><strong>Encryption:</strong></p>
+<pre class="codebox"><code>H (7) + K (10) = 17 = R
+E (4) + E (4)  = 8  = I
+L (11) + Y (24) = 35 mod 26 = 9 = J
+L (11) + K (10) = 21 = V
+O (14) + E (4)  = 18 = S
+
+HELLO → RIJVS</code></pre>
+</section>
+<section class="ebook-section reveal" id="using-the-vigenère-table"><h5>Using the Vigenère Table</h5>
+<p>A Vigenère Table (also called Tabula Recta) has 26 rows, each being a Caesar cipher with different shift:</p>
+<pre class="codebox"><code>    A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+A | A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+B | B C D E F G H I J K L M N O P Q R S T U V W X Y Z A
+C | C D E F G H I J K L M N O P Q R S T U V W X Y Z A B
+...
+K | K L M N O P Q R S T U V W X Y Z A B C D E F G H I J
+...</code></pre>
+<p>To encrypt H with key K:</p>
+<ul>
+<li>Go to row K</li>
+<li>Find column H</li>
+<li>The value there is R ✓</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="why-vigenère-is-stronger"><h5>Why Vigenère is Stronger:</h5>
+<ul>
+<li>Same letter (e.g., E) is encrypted differently depending on position</li>
+<li>'E' at position 1 might become 'I', but 'E' at position 2 might become 'R'</li>
+<li>Makes simple frequency analysis fail!</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="can-it-be-broken"><h5>🔓 Can it be Broken?</h5>
+<p>Yes! Using <strong>Kasiski Test</strong> (finding repeated patterns to guess key length) and then frequency analysis on each key position.</p>
+<p>But this requires longer ciphertext and more effort.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="substitution-ciphers-comparison"><h4>📊 Substitution Ciphers Comparison</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Cipher</th><th>Key Space</th><th>Security</th><th>Broken By</th></tr></thead>
+<tbody>
+<tr><td>Caesar</td><td>25 keys</td><td>Very Weak</td><td>Brute Force</td></tr>
+<tr><td>Monoalphabetic</td><td>26! keys</td><td>Weak</td><td>Frequency Analysis</td></tr>
+<tr><td>Playfair</td><td>Much larger</td><td>Medium</td><td>Digram Analysis</td></tr>
+<tr><td>Vigenère</td><td>Depends on key length</td><td>Medium</td><td>Kasiski Test</td></tr>
+</tbody>
+</table></div>
+<hr>
+</section>
+<section class="ebook-section reveal" id="23-transposition-ciphers"><h3>2.3 — Transposition Ciphers</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-transposition"><h4>What is Transposition?</h4>
+<blockquote><strong>Transposition Cipher</strong> = The letters are <strong>rearranged</strong> (positions changed) but NOT substituted (letters themselves don't change).</blockquote>
+<blockquote><strong>Analogy:</strong> Imagine scrambling the tiles of a picture puzzle. The tiles are all the same — just in different positions! Similarly, transposition keeps the same letters but changes their positions.</blockquote>
+<p><strong>Comparison:</strong></p>
+<ul>
+<li>Substitution: HELLO → KHOOR (letters changed, positions same)</li>
+<li>Transposition: HELLO → LLOHE (positions changed, letters same)</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="rail-fence-cipher"><h4>🔹 RAIL FENCE CIPHER</h4>
+</section>
+<section class="ebook-section reveal" id="how-it-works-4"><h5>How It Works</h5>
+<p>Write the message in a <strong>zigzag</strong> pattern across multiple "rails" (rows), then read row by row.</p>
+<p><strong>Message:</strong> WEAREDISCOVERED (15 letters)  <br><strong>Number of rails:</strong> 3</p>
+<p>Write in zigzag:</p>
+<pre class="codebox"><code>Rail 1: W . . . E . . . I . . . V . .
+Rail 2: . E . R . D . S . O . E . E .
+Rail 3: . . A . . . C . . . R . . . D</code></pre>
+<p>Filling it in:</p>
+<pre class="codebox"><code>W     E     I     V
+  E R   D S   O E   E
+    A       C     R     D</code></pre>
+<p>Read rail by rail:</p>
+<ul>
+<li>Rail 1: W E I V</li>
+<li>Rail 2: E R D S O E E</li>
+<li>Rail 3: A C R D</li>
+</ul>
+<p><strong>Ciphertext:</strong> WEIV ERDSOE E ACRD → <strong>WEIVERDSOEEACRD</strong></p>
+</section>
+<section class="ebook-section reveal" id="decryption"><h5>Decryption:</h5>
+<p>Receiver knows the number of rails (the key). They figure out the pattern and reconstruct the zigzag to get original message.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="columnar-transposition-cipher"><h4>🔹 COLUMNAR TRANSPOSITION CIPHER</h4>
+</section>
+<section class="ebook-section reveal" id="how-it-works-5"><h5>How It Works</h5>
+<ol>
+<li>Write message in rows under a keyword</li>
+<li>Number the keyword columns alphabetically</li>
+<li>Read columns in numbered order</li>
+</ol>
+<p><strong>Keyword:</strong> MEGABUCK (8 letters)<br><strong>Message:</strong> PLEASE TRANSFER ONE MILLION DOLLARS TO MY SWISS BANK ACCOUNT</p>
+<p>Step 1: Remove spaces, write in rows of 8 (keyword length):</p>
+<pre class="codebox"><code>Key:     M E G A B U C K
+Number:  4 2 3 1 5 8 6 7   (alphabetical order: A=1,B=2,C=3...)
+
+P L E A S E T R
+A N S F E R O N
+E M I L L I O N
+D O L L A R S T
+O M Y S W I S S
+B A N K A C C O
+U N T       </code></pre>
+<p>Step 2: Read columns in key-number order (1=A column, 2=E column, etc.):</p>
+<ul>
+<li>Column 1 (A=position 4): A F L L S K</li>
+<li>Column 2 (B=position 2): L N M O M A N (wait, let me use a simpler example)</li>
+</ul>
+<p>Let me use a simpler example:</p>
+<p><strong>Keyword:</strong> HACK (4 letters)<br><strong>Message:</strong> SEND MONEY NOW</p>
+<p>Remove spaces: SENDMONEYNOW (12 letters)</p>
+<p>Number keyword alphabetically:</p>
+<pre class="codebox"><code>H A C K
+3 1 2 4</code></pre>
+<p>Write message in rows of 4:</p>
+<pre class="codebox"><code>H A C K    (keyword)
+3 1 2 4    (column order)
+---------
+S E N D
+M O N E
+Y N O W</code></pre>
+<p>Read columns in order 1,2,3,4:</p>
+<ul>
+<li>Column 1 (A): E O N = EON</li>
+<li>Column 2 (C): N N O = NNO</li>
+<li>Column 3 (H): S M Y = SMY</li>
+<li>Column 4 (K): D E W = DEW</li>
+</ul>
+<p><strong>Ciphertext:</strong> EON NNO SMY DEW → <strong>EONNNOSMYDEW</strong></p>
+</section>
+<section class="ebook-section reveal" id="decryption-2"><h5>Decryption:</h5>
+<p>Receiver knows the keyword → knows column order → reconstructs the grid → reads row by row.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="why-transposition-is-different-from-substitution"><h4>🔹 Why Transposition is Different from Substitution</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Substitution</th><th>Transposition</th></tr></thead>
+<tbody>
+<tr><td>Letters change?</td><td>YES</td><td>NO</td></tr>
+<tr><td>Positions change?</td><td>NO</td><td>YES</td></tr>
+<tr><td>Frequency preserved?</td><td>No</td><td>YES (same letters, rearranged)</td></tr>
+<tr><td>Can detect language?</td><td>Harder</td><td>Yes (same letter freq as original)</td></tr>
+</tbody>
+</table></div>
+<blockquote>💡 <strong>Pro Tip:</strong> The best classical ciphers combine BOTH substitution AND transposition! This is exactly what modern ciphers like DES do.</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="24-cryptanalysis"><h3>2.4 — Cryptanalysis</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-cryptanalysis"><h4>What is Cryptanalysis?</h4>
+<blockquote><strong>Cryptanalysis</strong> = The science of breaking/cracking encryption without knowing the key.</blockquote>
+<blockquote><strong>Analogy:</strong> If cryptography is creating locks, cryptanalysis is picking those locks.</blockquote>
+<p>A cryptanalyst (person doing cryptanalysis) tries to:</p>
+<ol>
+<li>Find the original message (plaintext) from ciphertext</li>
+<li>Find the key used</li>
+<li>Find weaknesses in the algorithm</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="types-of-cryptanalytic-attacks"><h4>Types of Cryptanalytic Attacks</h4>
+<p>Based on <strong>what information the attacker has</strong>, attacks are classified:</p>
+</section>
+<section class="ebook-section reveal" id="1-ciphertext-only-attack-coa"><h5>1. 🔍 Ciphertext Only Attack (COA)</h5>
+<ul>
+<li>Attacker has: <strong>Only the ciphertext</strong></li>
+<li>Does NOT have: plaintext or key</li>
+<li>Hardest attack for attacker</li>
+<li>Example: Frequency analysis on Caesar cipher</li>
+</ul>
+<pre class="codebox"><code>Attacker has: @#$%^&amp;* (ciphertext only)
+Must figure out: original message</code></pre>
+</section>
+<section class="ebook-section reveal" id="2-known-plaintext-attack-kpa"><h5>2. 📄 Known Plaintext Attack (KPA)</h5>
+<ul>
+<li>Attacker has: <strong>Some plaintext + corresponding ciphertext pairs</strong></li>
+<li>Uses these pairs to find the key</li>
+<li>Example: Attacker knows that "HELLO" encrypted to "KHOOR"</li>
+<li>So shift must be 3 (Caesar)</li>
+<li>Now can decrypt everything!</li>
+</ul>
+<pre class="codebox"><code>Attacker knows:
+  HELLO → KHOOR
+  WORLD → ZRUOG
+
+From this, figures out: key = shift 3
+Now decrypts everything!</code></pre>
+</section>
+<section class="ebook-section reveal" id="3-chosen-plaintext-attack-cpa"><h5>3. ✍️ Chosen Plaintext Attack (CPA)</h5>
+<ul>
+<li>Attacker can: <strong>Choose any plaintext and get its encryption</strong></li>
+<li>Then use that information to break the key</li>
+</ul>
+<pre class="codebox"><code>Attacker sends: "AAAA" → gets back "DDDD" 
+Attacker sends: "BBBB" → gets back "EEEE"
+Figures out: shift = 3!</code></pre>
+</section>
+<section class="ebook-section reveal" id="4-chosen-ciphertext-attack-cca"><h5>4. 🔮 Chosen Ciphertext Attack (CCA)</h5>
+<ul>
+<li>Attacker can: <strong>Choose any ciphertext and get its decryption</strong></li>
+<li>Powerful attack against certain systems</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="frequency-analysis-the-classic-code-breaking-technique"><h4>Frequency Analysis (The Classic Code-Breaking Technique)</h4>
+<p>In English language, letters appear with predictable frequencies:</p>
+<pre class="codebox"><code>Letter Frequency (approximate):
+E: 12.7% ████████████
+T: 9.1%  █████████
+A: 8.2%  ████████
+O: 7.5%  ███████
+I: 7.0%  ███████
+N: 6.7%  ██████
+S: 6.3%  ██████
+H: 6.1%  ██████
+...
+Z: 0.07% ▏</code></pre>
+<p><strong>Attack on Monoalphabetic Cipher:</strong></p>
+<ol>
+<li>Count frequency of each letter in ciphertext</li>
+<li>Match most frequent ciphertext letter → E (most common English letter)</li>
+<li>Match second most frequent → T</li>
+<li>Try to form common words</li>
+<li>Gradually reconstruct the full message</li>
+</ol>
+<p><strong>Example:</strong> If 'X' appears 15% in ciphertext → X probably represents E</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="kasiski-test-breaking-vigenère"><h4>Kasiski Test (Breaking Vigenère)</h4>
+<ol>
+<li>Find <strong>repeated sequences</strong> in ciphertext</li>
+<li>Measure the <strong>distance</strong> between repetitions</li>
+<li>The <strong>GCD</strong> (Greatest Common Divisor) of distances = likely key length</li>
+<li>Once key length known → split ciphertext into groups → apply frequency analysis to each group</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="25-steganography"><h3>2.5 — Steganography</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-steganography"><h4>What is Steganography?</h4>
+<blockquote><strong>Steganography</strong> = Hiding the <strong>existence</strong> of a message (not just its content).</blockquote>
+<blockquote><strong>Analogy:</strong><br>- <strong>Cryptography</strong> = Writing a message in a secret code. People know a message exists, but can't read it.<br>- <strong>Steganography</strong> = Hiding a message inside a normal-looking object. People don't even know a message exists!</blockquote>
+<p>The word comes from Greek:</p>
+<ul>
+<li><em>Steganos</em> = Covered/Hidden</li>
+<li><em>Graphia</em> = Writing</li>
+</ul>
+<p>= <strong>"Covered Writing"</strong></p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="historical-steganography-examples"><h4>Historical Steganography Examples</h4>
+<ol>
+<li><strong>Ancient Greece:</strong> Shaved a slave's head, tattooed the message on the scalp, waited for hair to grow, sent the slave. Receiver shaved head to read message!</li>
+</ol>
+<ol>
+<li><strong>WWII:</strong> Messages hidden in images using invisible ink, or in microdots (entire pages photographed and shrunk to size of a period/dot)</li>
+</ol>
+<ol>
+<li><strong>Null Cipher:</strong> Hide message in plain sight. Take first letter of each word:</li>
+</ol>
+<blockquote>"<strong>S</strong>end <strong>E</strong>astern <strong>C</strong>ourier <strong>R</strong>ight <strong>E</strong>ast, <strong>T</strong>ake <strong>S</strong>outh <strong>E</strong>ast <strong>C</strong>orridor"<br>First letters: SECRET SEC... = "SECRET..."</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="modern-digital-steganography"><h4>Modern Digital Steganography</h4>
+</section>
+<section class="ebook-section reveal" id="1-image-steganography-lsb-technique"><h5>1. Image Steganography (LSB Technique)</h5>
+<p>Every pixel in a digital image is represented by numbers (RGB values):</p>
+<ul>
+<li>Red: 0-255</li>
+<li>Green: 0-255</li>
+<li>Blue: 0-255</li>
+</ul>
+<p><strong>LSB = Least Significant Bit</strong></p>
+<p>The last bit of each color value has <strong>minimal visual impact</strong>:</p>
+<ul>
+<li>11111110 (254) vs 11111111 (255) → almost impossible to tell the difference!</li>
+</ul>
+<p>So we hide secret bits in the least significant bit of each pixel:</p>
+<pre class="codebox"><code>Original pixel R value: 11001010  (202)
+Hide bit '1':           11001011  (203) ← almost identical!
+Hide bit '0':           11001010  (202) ← same as original
+
+Image looks EXACTLY the same to human eyes,
+but contains hidden data!</code></pre>
+<p>A 1000×1000 pixel image has 1,000,000 pixels × 3 colors = 3,000,000 bits = ~375,000 bytes of hidden data possible!</p>
+</section>
+<section class="ebook-section reveal" id="2-audio-steganography"><h5>2. Audio Steganography</h5>
+<ul>
+<li>Hide data in the least significant bits of audio samples</li>
+<li>Human ear can't detect the tiny change in sound</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="3-text-steganography"><h5>3. Text Steganography</h5>
+<ul>
+<li>Hide message in white space characters</li>
+<li>Hide using first letters of each word/sentence</li>
+<li>Slightly change formatting</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="4-video-steganography"><h5>4. Video Steganography</h5>
+<ul>
+<li>Hide data in individual video frames</li>
+<li>Similar to image steganography applied to each frame</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="cryptography-vs-steganography"><h4>Cryptography vs Steganography</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Cryptography</th><th>Steganography</th></tr></thead>
+<tbody>
+<tr><td>What is hidden</td><td>Content of message</td><td>Existence of message</td></tr>
+<tr><td>Visibility</td><td>Message is visible but unreadable</td><td>Message is completely invisible</td></tr>
+<tr><td>If discovered</td><td>Unreadable gibberish</td><td>Revealed as secret message</td></tr>
+<tr><td>Goal</td><td>Confidentiality</td><td>Concealment</td></tr>
+<tr><td>Combined?</td><td>Yes! Both together = maximum security</td><td></td></tr>
+</tbody>
+</table></div>
+<blockquote>💡 <strong>Best Practice:</strong> Use BOTH together. Encrypt your message, then hide the encrypted message in an image. Even if someone finds the hidden message, it's still encrypted!</blockquote>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-3-stream-and-block-ciphers"><h2 class="chapter-title">📌 CHAPTER 3: STREAM AND BLOCK CIPHERS</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="31-the-two-approaches-to-modern-encryption"><h3>3.1 — The Two Approaches to Modern Encryption</h3>
+<p>Modern encryption algorithms process data in two fundamental ways:</p>
+<pre class="codebox"><code>DATA TO ENCRYPT
+       │
+       ├──► STREAM CIPHER → Encrypts one bit/byte at a time
+       │
+       └──► BLOCK CIPHER  → Encrypts fixed chunks (blocks) at a time</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="32-stream-cipher"><h3>3.2 — Stream Cipher</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-a-stream-cipher"><h4>What is a Stream Cipher?</h4>
+<blockquote><strong>Stream Cipher</strong> = Encrypts data <strong>one bit or one byte at a time</strong>, like a stream of water flowing continuously.</blockquote>
+<blockquote><strong>Analogy:</strong> Imagine typing a message on a typewriter. Each key press = one letter encrypted immediately. You don't wait to type the whole page before encrypting. Letter by letter!</blockquote>
+</section>
+<section class="ebook-section reveal" id="how-stream-cipher-works"><h4>How Stream Cipher Works:</h4>
+<pre class="codebox"><code>PLAINTEXT:  H  E  L  L  O  ...  (one character at a time)
+              ↓  ↓  ↓  ↓  ↓
+KEY STREAM: K1 K2 K3 K4 K5 ...  (continuous key stream)
+              ↓  ↓  ↓  ↓  ↓
+CIPHERTEXT: C1 C2 C3 C4 C5 ...</code></pre>
+<p>The <strong>key stream</strong> is generated by a <strong>Key Stream Generator</strong> (using the original key).</p>
+<p>Most common operation: <strong>XOR</strong> (Exclusive OR)</p>
+<p><strong>XOR Rules:</strong></p>
+<pre class="codebox"><code>0 XOR 0 = 0
+0 XOR 1 = 1
+1 XOR 0 = 1
+1 XOR 1 = 0</code></pre>
+<p><strong>Encryption:</strong> Ciphertext = Plaintext XOR Keystream  <br><strong>Decryption:</strong> Plaintext = Ciphertext XOR Keystream (same operation!)</p>
+</section>
+<section class="ebook-section reveal" id="simple-example"><h4>Simple Example:</h4>
+<pre class="codebox"><code>Plaintext bit:  1 0 1 1 0
+Keystream bit:  0 1 1 0 1
+                ─────────
+Ciphertext:     1 1 0 1 1
+
+To decrypt:
+Ciphertext:     1 1 0 1 1
+Keystream:      0 1 1 0 1
+                ─────────
+Plaintext:      1 0 1 1 0  ✓ (original!)</code></pre>
+</section>
+<section class="ebook-section reveal" id="properties-of-stream-ciphers"><h4>Properties of Stream Ciphers:</h4>
+<p>✅ <strong>Fast</strong> — perfect for real-time encryption (voice calls, streaming)  <br>✅ <strong>Low memory</strong> — no need to buffer large blocks  <br>✅ <strong>Error propagation</strong> — one error affects only that bit  <br>❌ <strong>Key stream must never be reused</strong> — if it is, both messages can be recovered!  <br>❌ <strong>Not suitable for random access</strong> — can't jump to middle of file</p>
+</section>
+<section class="ebook-section reveal" id="real-world-use"><h4>Real World Use:</h4>
+<ul>
+<li><strong>RC4</strong> (old): Used in WEP WiFi encryption (now broken)</li>
+<li><strong>ChaCha20</strong>: Used in modern HTTPS (TLS 1.3)</li>
+<li><strong>A5/1</strong>: Used in GSM mobile phone encryption</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="33-block-cipher"><h3>3.3 — Block Cipher</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-a-block-cipher"><h4>What is a Block Cipher?</h4>
+<blockquote><strong>Block Cipher</strong> = Divides data into <strong>fixed-size chunks (blocks)</strong> and encrypts each block completely.</blockquote>
+<blockquote><strong>Analogy:</strong> Instead of encrypting letters one by one (stream), you take an entire <strong>page</strong> of a book, scramble the whole page at once, then move to the next page.</blockquote>
+</section>
+<section class="ebook-section reveal" id="how-block-cipher-works"><h4>How Block Cipher Works:</h4>
+<p><strong>Step 1:</strong> Divide plaintext into fixed-size blocks (e.g., 64 bits or 128 bits)</p>
+<pre class="codebox"><code>PLAINTEXT: HELLO WORLD THIS IS MY SECRET MESSAGE
+           
+Split into 64-bit blocks:
+[HELLO WO] [RLD THIS] [ IS MY S] [ECRET ME] [SSAGE...]
+  Block 1    Block 2    Block 3    Block 4    Block 5</code></pre>
+<p><strong>Step 2:</strong> Each block is encrypted using the same key (or derived key)</p>
+<p><strong>Step 3:</strong> Combine all encrypted blocks = ciphertext</p>
+</section>
+<section class="ebook-section reveal" id="block-cipher-diagram"><h4>Block Cipher Diagram:</h4>
+<pre class="codebox"><code>PLAINTEXT  ─────┐
+                ├──► ENCRYPTION ──► CIPHERTEXT
+KEY        ─────┘    ALGORITHM
+
+Each 64-bit (or 128-bit) block goes through this process</code></pre>
+</section>
+<section class="ebook-section reveal" id="properties-of-block-ciphers"><h4>Properties of Block Ciphers:</h4>
+<p>✅ <strong>Stronger security</strong> — operates on whole blocks  <br>✅ <strong>Widely used</strong> — DES, AES, 3DES  <br>✅ <strong>Random access</strong> — can encrypt/decrypt specific blocks  <br>❌ <strong>Slower than stream ciphers</strong>  <br>❌ <strong>Must handle partial last block</strong> (padding needed)  <br>❌ <strong>Error in one block can affect whole block</strong></p>
+</section>
+<section class="ebook-section reveal" id="real-world-use-2"><h4>Real World Use:</h4>
+<ul>
+<li><strong>DES</strong>: Old banking systems</li>
+<li><strong>AES</strong>: Most modern encryption (WiFi WPA2, HTTPS, file encryption)</li>
+<li><strong>3DES</strong>: Banking/financial systems (legacy)</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="stream-vs-block-cipher-comparison"><h4>Stream vs Block Cipher Comparison</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Stream Cipher</th><th>Block Cipher</th></tr></thead>
+<tbody>
+<tr><td>Unit of encryption</td><td>1 bit or byte</td><td>Fixed block (64/128 bits)</td></tr>
+<tr><td>Speed</td><td>Faster</td><td>Slower</td></tr>
+<tr><td>Memory needed</td><td>Low</td><td>Higher</td></tr>
+<tr><td>Error propagation</td><td>Single bit affected</td><td>Entire block affected</td></tr>
+<tr><td>Usage</td><td>Real-time, voice</td><td>Files, disk encryption</td></tr>
+<tr><td>Examples</td><td>RC4, ChaCha20</td><td>DES, AES, 3DES</td></tr>
+<tr><td>Security</td><td>Key stream must not repeat</td><td>Generally stronger</td></tr>
+</tbody>
+</table></div>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-4-modern-block-ciphers"><h2 class="chapter-title">📌 CHAPTER 4: MODERN BLOCK CIPHERS</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="41-block-cipher-principles"><h3>4.1 — Block Cipher Principles</h3>
+</section>
+<section class="ebook-section reveal" id="what-makes-a-good-block-cipher"><h4>What Makes a Good Block Cipher?</h4>
+<p>After studying classical ciphers (which were easy to break), cryptographers developed principles for creating <strong>strong</strong> encryption algorithms.</p>
+<p>Claude Shannon (the father of information theory) defined the key principles in 1949.</p>
+</section>
+<section class="ebook-section reveal" id="principle-1-large-key-space"><h4>Principle 1: Large Key Space</h4>
+<ul>
+<li>Must have so many possible keys that brute force is impossible</li>
+<li>DES: 2^56 keys (now considered small)</li>
+<li>AES-256: 2^256 keys (astronomically large)</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="principle-2-avalanche-effect"><h4>Principle 2: Avalanche Effect</h4>
+<ul>
+<li><strong>Small change in input → HUGE change in output</strong></li>
+<li>Change 1 bit in plaintext → at least 50% of output bits should change</li>
+<li>Change 1 bit in key → completely different ciphertext</li>
+</ul>
+<blockquote><strong>Analogy:</strong> Knock one domino → all dominos fall. Even tiny changes cascade dramatically.</blockquote>
+<pre class="codebox"><code>Plaintext 1: 00000000 → Ciphertext: 11010110
+Plaintext 2: 00000001 → Ciphertext: 01101000  (completely different!)
+              ↑
+         1 bit changed</code></pre>
+</section>
+<section class="ebook-section reveal" id="principle-3-completeness"><h4>Principle 3: Completeness</h4>
+<ul>
+<li>Each output bit should depend on EVERY input bit</li>
+<li>You can't figure out any output bit from only some input bits</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="principle-4-statistical-randomness"><h4>Principle 4: Statistical Randomness</h4>
+<ul>
+<li>Ciphertext should look completely random</li>
+<li>No patterns, no predictable sequences</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="42-shannons-theory-confusion-and-diffusion"><h3>4.2 — Shannon's Theory: Confusion and Diffusion</h3>
+</section>
+<section class="ebook-section reveal" id="who-is-claude-shannon"><h4>Who is Claude Shannon?</h4>
+<p>Claude Shannon is called the <strong>"Father of Information Theory"</strong>. In 1949, he published a paper that defined the mathematical foundations of cryptography.</p>
+<p>He introduced two key concepts that ALL modern encryption algorithms use:</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="confusion"><h4>🌀 CONFUSION</h4>
+<blockquote><strong>Confusion</strong> = Making the relationship between the <strong>key</strong> and <strong>ciphertext</strong> as complex and obscure as possible.</blockquote>
+<blockquote><strong>Simple meaning:</strong> Even if you have the ciphertext and key side by side, you can't figure out HOW the key produced that ciphertext. The relationship is confusing!</blockquote>
+<blockquote><strong>Analogy:</strong> Imagine a complex machine that takes "key = 5" and produces output. Even if you watch the machine, you can't understand the internal gears and levers well enough to reverse-engineer the key.</blockquote>
+<p><strong>How to achieve confusion:</strong></p>
+<ul>
+<li><strong>Substitution</strong> operations (S-boxes in DES/AES)</li>
+<li>Each output bit depends on the key in a complex, non-linear way</li>
+</ul>
+<p><strong>Goal:</strong> Attacker cannot determine the key even if they know input and output.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="diffusion"><h4>📡 DIFFUSION</h4>
+<blockquote><strong>Diffusion</strong> = Spreading the influence of <strong>each plaintext bit</strong> across many ciphertext bits.</blockquote>
+<blockquote><strong>Simple meaning:</strong> If you change ONE bit in the plaintext, MANY bits in the ciphertext should change. The "effect" is spread/diffused widely.</blockquote>
+<blockquote><strong>Analogy:</strong> Drop a pebble in a lake → ripples spread in all directions. One small change spreads everywhere.</blockquote>
+<p><strong>How to achieve diffusion:</strong></p>
+<ul>
+<li><strong>Permutation/Transposition</strong> operations (P-boxes in DES)</li>
+<li>Linear mixing operations</li>
+</ul>
+<p><strong>Goal:</strong> Attacker cannot determine plaintext even if they know some patterns in ciphertext.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="why-we-need-both"><h4>Why We Need BOTH:</h4>
+<pre class="codebox"><code>CONFUSION alone:
+- Makes key→ciphertext relationship complex
+- But ciphertext still reveals plaintext structure
+
+DIFFUSION alone:
+- Spreads plaintext across ciphertext
+- But key→ciphertext relationship still visible
+
+BOTH TOGETHER:
+- Maximum security!
+- Plaintext structure hidden
+- Key relationship hidden</code></pre>
+<blockquote>💡 <strong>Real Connection:</strong> In DES:<br>- <strong>S-boxes</strong> provide CONFUSION (substitution, non-linear)<br>- <strong>P-boxes</strong> provide DIFFUSION (permutation, spreads bits around)</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="43-feistel-structure"><h3>4.3 — Feistel Structure</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-the-feistel-structure"><h4>What is the Feistel Structure?</h4>
+<p>The <strong>Feistel Structure</strong> (invented by Horst Feistel at IBM in the 1970s) is a method for building block ciphers.</p>
+<p>It is the basis for <strong>DES</strong> and many other ciphers.</p>
+<blockquote><strong>Key Insight:</strong> You can build a strong encryption algorithm using many rounds of a <strong>weaker operation</strong>. Even if each round is simple, doing many rounds creates very strong encryption!</blockquote>
+</section>
+<section class="ebook-section reveal" id="the-feistel-big-idea"><h4>The Feistel Big Idea:</h4>
+<p>Split the block in half. Apply operations on one half. Swap the halves. Repeat many times!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="feistel-structure-step-by-step"><h4>Feistel Structure — Step by Step:</h4>
+<p><strong>Input:</strong> 64-bit plaintext block</p>
+<p><strong>Step 1:</strong> Split into two 32-bit halves</p>
+<pre class="codebox"><code>64-bit plaintext
+      ↓
+[Left half L0][Right half R0]
+   32 bits        32 bits</code></pre>
+<p><strong>Step 2:</strong> Apply one "round" of Feistel:</p>
+<pre class="codebox"><code>Round function:
+1. Apply F function to Right half using Round Key
+2. XOR result with Left half
+3. Swap halves
+
+L(i+1) = R(i)
+R(i+1) = L(i) XOR F(R(i), K(i))</code></pre>
+<p>Visually:</p>
+<pre class="codebox"><code>L(i)        R(i)
+  │           │
+  │     ┌─────┤
+  │     │  F(R(i), K(i))
+  │     │     │
+  └────XOR    │
+       │      │
+      R(i+1)  L(i+1)=R(i)
+         │    │
+         swap │</code></pre>
+<p>Wait, let me draw this more clearly:</p>
+<pre class="codebox"><code>L(i) ─────────────────────────────────► L(i+1) = R(i)
+              ↓                                    ↑
+R(i) ────────┬────────────────────────► R(i+1) = L(i) ⊕ F(R(i), K(i))
+             │
+             ▼
+          F function
+          (using Ki)
+             │
+             ▼
+            ⊕ ◄────── L(i)</code></pre>
+<p><strong>Step 3:</strong> Repeat for 16 rounds (in DES), each time using a different round key derived from the main key.</p>
+<p><strong>Step 4:</strong> After all rounds, combine the two halves = ciphertext</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-magic-of-feistel-decryption"><h4>The Magic of Feistel: Decryption</h4>
+<p><strong>Here's the beautiful part:</strong> Decryption uses the <strong>SAME STRUCTURE</strong> as encryption!</p>
+<p>Just apply the round keys in <strong>reverse order</strong>.</p>
+<pre class="codebox"><code>Encryption: K1, K2, K3, ..., K16 (forward)
+Decryption: K16, K15, ..., K2, K1 (reverse)
+
+Same algorithm! Just reversed key schedule.</code></pre>
+<p>This is brilliant because:</p>
+<ul>
+<li>Hardware/software only needs ONE implementation</li>
+<li>Use it for both encryption and decryption</li>
+<li>Very efficient!</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="feistel-structure-properties"><h4>Feistel Structure Properties:</h4>
+<p>✅ Same structure for encrypt and decrypt  <br>✅ Reversible (can always decrypt)  <br>✅ The F function doesn't even need to be reversible!  <br>✅ Multiple rounds = strong security  <br>✅ Efficient in hardware  </p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="44-data-encryption-standard-des"><h3>4.4 — Data Encryption Standard (DES)</h3>
+</section>
+<section class="ebook-section reveal" id="the-history-and-why-des-exists"><h4>The History and Why DES Exists</h4>
+<p>In the early 1970s, the U.S. government had a problem:</p>
+<ul>
+<li>Many different organizations were using different, incompatible encryption methods</li>
+<li>No standard existed</li>
+<li>Some methods were weak, some strong, but no consistency</li>
+</ul>
+<p>In <strong>1973</strong>, the U.S. National Bureau of Standards (now NIST) issued a public request:<br><em>"Develop a single encryption standard for unclassified government data"</em></p>
+<p><strong>IBM</strong> responded with an algorithm called <strong>Lucifer</strong> (developed by Horst Feistel).</p>
+<p>After modifications by the NSA, it became <strong>DES</strong> — officially adopted in <strong>1977</strong> as a U.S. Federal Standard.</p>
+<p>DES was used for over 20 years in banking, finance, and government systems worldwide!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="des-overview"><h4>DES Overview</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Property</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Block size</td><td>64 bits</td></tr>
+<tr><td>Key size</td><td>56 bits (64 bits with 8 parity bits)</td></tr>
+<tr><td>Number of rounds</td><td>16</td></tr>
+<tr><td>Structure</td><td>Feistel Network</td></tr>
+<tr><td>Published</td><td>1977</td></tr>
+<tr><td>Status</td><td>Now considered INSECURE (broken)</td></tr>
+</tbody>
+</table></div>
+<hr>
+</section>
+<section class="ebook-section reveal" id="des-complete-step-by-step-working"><h4>DES — Complete Step-by-Step Working</h4>
+<p><strong>Input:</strong> 64-bit plaintext + 64-bit key (56 bits effective)</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="phase-1-initial-permutation-ip"><h5>PHASE 1: Initial Permutation (IP)</h5>
+<p>Before any encryption, the 64-bit input is <strong>rearranged</strong> according to a fixed permutation table.</p>
+<blockquote><strong>Why?</strong> Shannon's diffusion principle — rearrange bits to spread their influence.</blockquote>
+<pre class="codebox"><code>64-bit plaintext
+        ↓
+  Initial Permutation (IP)
+  [Fixed table rearrangement]
+        ↓
+64-bit permuted output</code></pre>
+<p>The IP table tells us: "bit 58 of input goes to position 1 of output, bit 50 goes to position 2..." etc.</p>
+<p>This is a fixed, public table — not a secret.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="phase-2-16-rounds-of-feistel"><h5>PHASE 2: 16 Rounds of Feistel</h5>
+<p>After IP, split into L0 (left 32 bits) and R0 (right 32 bits).</p>
+<p>Then run <strong>16 Feistel rounds</strong>:</p>
+<p>For each round i (1 to 16):</p>
+<pre class="codebox"><code>L(i) = R(i-1)
+R(i) = L(i-1) ⊕ F(R(i-1), K(i))</code></pre>
+<p>The <strong>F function</strong> (also called the "Mangler function") is the heart of DES:</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-f-function-inside-one-round"><h5>THE F FUNCTION (Inside One Round):</h5>
+<pre class="codebox"><code>R(i-1) [32 bits]
+     │
+     ▼
+[EXPANSION (E)] → expand to 48 bits
+     │
+     ▼
+⊕ K(i) [48-bit round key]
+     │
+     ▼
+[S-BOXES] → compress back to 32 bits (8 S-boxes × 6-bit input, 4-bit output)
+     │
+     ▼
+[P-BOX PERMUTATION] → rearrange 32 bits
+     │
+     ▼
+F output [32 bits]</code></pre>
+<p>Let's explain each sub-step:</p>
+<p><strong>Step F1: Expansion (E)</strong></p>
+<ul>
+<li>Takes 32-bit R input</li>
+<li>Expands to 48 bits using expansion table</li>
+<li>Some bits are duplicated</li>
+<li>Purpose: match key size for XOR</li>
+</ul>
+<p><strong>Step F2: Key Mixing (XOR with Round Key)</strong></p>
+<ul>
+<li>XOR the 48-bit expanded R with 48-bit round key</li>
+<li>This is where the key influences the encryption</li>
+</ul>
+<p><strong>Step F3: S-Boxes (Substitution Boxes)</strong><br>This is the MOST IMPORTANT part of DES!</p>
+<ul>
+<li>48 bits split into <strong>8 groups of 6 bits</strong></li>
+<li>Each 6-bit group goes into one of 8 different <strong>S-boxes</strong></li>
+<li>Each S-box converts 6-bit input → 4-bit output</li>
+<li>8 × 4 = 32 bits output</li>
+</ul>
+<pre class="codebox"><code>48-bit input split into 8 groups:
+[6-bit][6-bit][6-bit][6-bit][6-bit][6-bit][6-bit][6-bit]
+   S1     S2     S3     S4     S5     S6     S7     S8
+   ↓      ↓      ↓      ↓      ↓      ↓      ↓      ↓
+ [4-bit][4-bit][4-bit][4-bit][4-bit][4-bit][4-bit][4-bit]
+ 
+ = 32 bits total</code></pre>
+<p><strong>How does an S-Box work?</strong></p>
+<p>Each S-box is a lookup table with specific values.</p>
+<p>For a 6-bit input <strong>b1 b2 b3 b4 b5 b6</strong>:</p>
+<ul>
+<li>Row = b1 b6 (first and last bits) → 0-3</li>
+<li>Column = b2 b3 b4 b5 (middle 4 bits) → 0-15</li>
+</ul>
+<p>Look up the table to get a 4-bit output.</p>
+<p><strong>Example S-Box 1:</strong></p>
+<pre class="codebox"><code>      0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
+Row 0: 14   4  13   1   2  15  11   8   3  10   6  12   5   9   0   7
+Row 1:  0  15   7   4  14   2  13   1  10   6  12  11   9   5   3   8
+Row 2:  4   1  14   8  13   6   2  11  15  12   9   7   3  10   5   0
+Row 3: 15  12   8   2   4   9   1   7   5  11   3  14  10   0   6  13</code></pre>
+<p><strong>Input:</strong> 011011 (6 bits)</p>
+<ul>
+<li>Row = 0 1 (bits 1 and 6) = 01 = row 1</li>
+<li>Column = 1 1 0 1 (bits 2-5) = 1101 = 13</li>
+<li>Lookup: Row 1, Column 13 = <strong>5</strong> = 0101 (4 bits)</li>
+</ul>
+<p><strong>Output:</strong> 0101</p>
+<p>This is where <strong>CONFUSION</strong> happens! Non-linear substitution using carefully designed tables.</p>
+<p><strong>Step F4: P-Box (Permutation)</strong></p>
+<ul>
+<li>Rearranges the 32 bits after S-boxes</li>
+<li>Provides <strong>DIFFUSION</strong> — spreads the bits around</li>
+<li>Uses a fixed permutation table</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="key-schedule-how-round-keys-are-generated"><h5>KEY SCHEDULE (How Round Keys are Generated):</h5>
+<p>The original 64-bit key generates <strong>16 different 48-bit round keys</strong> (one per round):</p>
+<pre class="codebox"><code>64-bit key
+     │
+[Parity Drop (PC-1)] → remove 8 parity bits → 56 bits
+     │
+Split into:
+[C0: 28 bits] [D0: 28 bits]
+     │               │
+[Left Shift]    [Left Shift]  (by 1 or 2 bits depending on round)
+     │               │
+[C1: 28 bits] [D1: 28 bits]
+     │               │
+     └──────┬─────────┘
+            │
+    [PC-2 Permutation] → selects 48 bits from 56 bits
+            │
+         K1 [48-bit round key]
+            
+Repeat for all 16 rounds...</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="phase-3-final-permutation-ip¹"><h5>PHASE 3: Final Permutation (IP⁻¹)</h5>
+<p>After 16 rounds, the left and right halves are swapped one final time and combined:</p>
+<pre class="codebox"><code>After Round 16: [R16][L16]  (note: R comes first in final!)
+                    ↓
+          Final Permutation (IP⁻¹)
+          [Inverse of Initial Permutation]
+                    ↓
+            64-bit Ciphertext</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="complete-des-architecture"><h4>Complete DES Architecture:</h4>
+<pre class="codebox"><code>                PLAINTEXT (64 bits)
+                       │
+              ┌────────▼────────┐
+              │ Initial Permut.  │
+              └────────┬────────┘
+                       │
+                  L0 (32)  R0 (32)
+                       │        │
+              ┌────────┼────────┼────────┐
+              │        │        │        │ Round 1
+              │   L1=R0 │  R1=L0⊕F(R0,K1)│
+              └────────┼────────┼────────┘
+                       │        │
+                      ...      ...
+              ┌────────┼────────┼────────┐
+              │        │        │        │ Round 16
+              │  L16=R15│  R16=L15⊕F(R15,K16)
+              └────────┼────────┼────────┘
+                       │        │
+              ┌────────▼────────▼────────┐
+              │  Combine: R16 | L16      │
+              └────────┬─────────────────┘
+                       │
+              ┌────────▼────────┐
+              │ Final Permut.   │
+              └────────┬────────┘
+                       │
+                 CIPHERTEXT (64 bits)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="des-decryption"><h4>DES Decryption</h4>
+<p>Same algorithm! But use round keys in <strong>REVERSE ORDER</strong>:</p>
+<ul>
+<li>Round 1 uses K16</li>
+<li>Round 2 uses K15</li>
+<li>...</li>
+<li>Round 16 uses K1</li>
+</ul>
+<p>This is the beauty of the Feistel structure!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="45-strength-of-des"><h3>4.5 — Strength of DES</h3>
+</section>
+<section class="ebook-section reveal" id="how-strong-is-des"><h4>How Strong is DES?</h4>
+<p>DES has a <strong>56-bit key</strong>. This means:</p>
+<ul>
+<li>Total possible keys = 2^56 = 72,057,594,037,927,936 ≈ <strong>72 quadrillion keys</strong></li>
+</ul>
+<p>That sounds like a lot... but is it?</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-problem-brute-force-attack"><h4>The Problem: Brute Force Attack</h4>
+<p><strong>In 1977</strong> when DES was created, 72 quadrillion was considered practically impossible to brute force.</p>
+<p><strong>But technology got faster:</strong></p>
+<pre class="codebox"><code>Year    | Speed of attack
+--------|------------------
+1977    | 72 quadrillion keys → ~2,285 years to brute force
+1993    | Still considered "secure" (barely)
+1998    | EFF "Deep Crack" machine broke DES in 22 HOURS!
+1999    | DES broken in 22.5 HOURS publicly demonstrated
+2006    | Custom FPGA: broken in days for cheap
+Today   | Broken in hours with cloud computing</code></pre>
+<p><strong>EFF Deep Crack (1998):</strong></p>
+<ul>
+<li>Cost: $250,000 to build</li>
+<li>Speed: 90 billion keys/second</li>
+<li>Time to break: <strong>22 hours!</strong></li>
+</ul>
+<blockquote>💡 <strong>The rule of thumb:</strong> If a key can be brute-forced in less than lifetime (or reasonable time for an attacker), it's too weak.</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="other-weaknesses-of-des"><h4>Other Weaknesses of DES:</h4>
+</section>
+<section class="ebook-section reveal" id="1-56-bit-key-too-small"><h5>1. 56-bit Key Too Small</h5>
+<ul>
+<li>As shown above, easily brute-forced with modern hardware</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="2-weak-keys"><h5>2. Weak Keys</h5>
+<ul>
+<li><strong>4 weak keys</strong> exist where encryption = decryption (key is its own inverse)</li>
+<li>These should never be used</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="3-semi-weak-key-pairs"><h5>3. Semi-Weak Key Pairs</h5>
+<ul>
+<li><strong>6 pairs of semi-weak keys</strong> where Key1 encrypts what Key2 decrypts</li>
+<li>Less dangerous but still a concern</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="4-s-box-design-controversy"><h5>4. S-Box Design Controversy</h5>
+<ul>
+<li>The NSA modified IBM's original S-boxes</li>
+<li>People worried NSA inserted a "backdoor"</li>
+<li>Later analysis showed S-boxes were actually strengthened against differential cryptanalysis</li>
+<li>But suspicion remained</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="5-short-block-size"><h5>5. Short Block Size</h5>
+<ul>
+<li>64-bit blocks lead to "birthday paradox" attacks</li>
+<li>After encrypting ~2^32 (4 billion) blocks with same key, patterns may emerge</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="what-made-des-strong-for-its-time"><h4>What Made DES Strong (for its time):</h4>
+<p>✅ Feistel structure was well-designed  <br>✅ S-boxes provided good non-linearity (confusion)  <br>✅ P-boxes provided good diffusion  <br>✅ 16 rounds was enough to resist most attacks (at the time)  <br>✅ Withstood 20+ years of cryptanalysis  </p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="46-differential-cryptanalysis"><h3>4.6 — Differential Cryptanalysis</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-differential-cryptanalysis"><h4>What is Differential Cryptanalysis?</h4>
+<blockquote><strong>Differential Cryptanalysis</strong> = A chosen-plaintext attack that studies how <strong>differences in input</strong> affect <strong>differences in output</strong> to deduce the key.</blockquote>
+<p>This was discovered publicly by Biham and Shamir in <strong>1990</strong> (though NSA likely knew about it in the 1970s when designing DES's S-boxes to resist it!).</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-basic-idea-2"><h4>The Basic Idea</h4>
+<p>If I change the plaintext in a specific way (create a "difference"), the change in ciphertext follows certain patterns that leak information about the key.</p>
+<pre class="codebox"><code>Plaintext 1 (P1):  01100110
+Plaintext 2 (P2):  01100111   ← differ by 1 bit
+Difference ΔP = P1 XOR P2:   00000001
+
+After encryption:
+Ciphertext 1 (C1): 10110100
+Ciphertext 2 (C2): 01101011
+Difference ΔC = C1 XOR C2:  11011111</code></pre>
+<p>By studying many pairs and their differences, attackers can make statistical guesses about the key bits.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="how-differential-cryptanalysis-works-simplified"><h4>How Differential Cryptanalysis Works (Simplified):</h4>
+<ol>
+<li><strong>Choose</strong> many pairs of plaintexts with a specific XOR difference (ΔP)</li>
+<li><strong>Encrypt</strong> all pairs (obtain ciphertext pairs)</li>
+<li><strong>Calculate</strong> XOR difference of each ciphertext pair (ΔC)</li>
+<li><strong>Analyze</strong> the relationship between ΔP and ΔC</li>
+<li>The relationship leaks information about the <strong>last round's key</strong> (K16)</li>
+<li>Work backwards round by round to find the full key</li>
+</ol>
+<pre class="codebox"><code>Attack focuses on last few rounds:
+                 ...
+                  ↓
+         [Round 14]
+                  ↓
+         [Round 15]
+                  ↓
+         [Round 16] ← Analyze ΔC to deduce K16
+                  ↓
+          CIPHERTEXT</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="des-and-differential-cryptanalysis"><h4>DES and Differential Cryptanalysis</h4>
+<p>For full 16-round DES:</p>
+<ul>
+<li>Requires <strong>2^47 chosen plaintexts</strong></li>
+<li>This is theoretically better than brute force (2^56)</li>
+<li>But 2^47 is still a huge number — practically not feasible against DES</li>
+</ul>
+<p><strong>Interesting Historical Note:</strong><br>The NSA designed DES's S-boxes in the 1970s to specifically resist differential cryptanalysis — even BEFORE it was publicly known! This suggests NSA knew about this technique years before academics discovered it.</p>
+<p>When IBM submitted the original Lucifer cipher, NSA changed the S-boxes. When differential cryptanalysis was published in 1990, researchers checked: DES's S-boxes were specifically designed to resist it. NSA had kept the technique secret for 15+ years!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="47-block-cipher-modes-of-operation"><h3>4.7 — Block Cipher Modes of Operation</h3>
+</section>
+<section class="ebook-section reveal" id="why-do-we-need-modes-of-operation"><h4>Why Do We Need Modes of Operation?</h4>
+<p>DES (and all block ciphers) encrypt <strong>exactly one fixed-size block</strong> (64 bits = 8 characters).</p>
+<p>But real messages can be:</p>
+<ul>
+<li>A 1 MB file → thousands of blocks</li>
+<li>A stream of data → continuous</li>
+<li>Requiring different security properties</li>
+</ul>
+<p><strong>Problem:</strong> If we simply encrypt each block independently (naively), we have a big security problem!</p>
+<blockquote><strong>The Problem Visualized:</strong><br><br>Imagine encrypting a picture pixel by pixel (block by block) the same way:<br>Two identical pixels → Two identical ciphertext blocks!<br>The <strong>structure of the original image is preserved</strong> in the encrypted version!<br><br>This is exactly what happened with ECB mode encryption of Linux Tux penguin — the encrypted image still clearly shows the penguin shape!</blockquote>
+<p>So different <strong>modes of operation</strong> were designed for different situations.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="mode-1-ecb-electronic-code-book"><h4>Mode 1: ECB (Electronic Code Book)</h4>
+</section>
+<section class="ebook-section reveal" id="how-it-works-6"><h5>How it Works:</h5>
+<p>Each block is <strong>independently</strong> encrypted with the same key:</p>
+<pre class="codebox"><code>Block 1 ──► [Encrypt with K] ──► Ciphertext Block 1
+Block 2 ──► [Encrypt with K] ──► Ciphertext Block 2
+Block 3 ──► [Encrypt with K] ──► Ciphertext Block 3</code></pre>
+</section>
+<section class="ebook-section reveal" id="diagram"><h5>Diagram:</h5>
+<pre class="codebox"><code>P1 ─► [E(K)] ─► C1
+P2 ─► [E(K)] ─► C2
+P3 ─► [E(K)] ─► C3</code></pre>
+</section>
+<section class="ebook-section reveal" id="properties"><h5>Properties:</h5>
+<p>✅ Simple to implement  <br>✅ Can encrypt/decrypt blocks in parallel  <br>✅ Random access possible  <br>❌ <strong>Same plaintext block → Same ciphertext block ALWAYS</strong>  <br>❌ <strong>Patterns in plaintext show in ciphertext!</strong>  <br>❌ <strong>Very insecure for most uses</strong>  </p>
+</section>
+<section class="ebook-section reveal" id="when-to-use"><h5>When to Use:</h5>
+<p>Only for encrypting single small blocks (like encrypting a single key). <strong>NEVER for large data.</strong></p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="mode-2-cbc-cipher-block-chaining-most-popular"><h4>Mode 2: CBC (Cipher Block Chaining) ⭐ Most Popular</h4>
+</section>
+<section class="ebook-section reveal" id="how-it-works-7"><h5>How it Works:</h5>
+<p>Each plaintext block is <strong>XORed with the previous ciphertext block</strong> before encryption.</p>
+<p>This creates a "chain" — each block depends on all previous blocks!</p>
+<pre class="codebox"><code>C1 = E(K, P1 ⊕ IV)       ← IV = Initialization Vector (random)
+C2 = E(K, P2 ⊕ C1)
+C3 = E(K, P3 ⊕ C2)</code></pre>
+<p><strong>IV (Initialization Vector):</strong> A random value used for the first block (since there's no previous ciphertext block). Must be unique and random for each message.</p>
+</section>
+<section class="ebook-section reveal" id="diagram-2"><h5>Diagram:</h5>
+<pre class="codebox"><code>     IV
+      │
+      ▼
+P1 ──⊕──► [E(K)] ──► C1
+                 │
+                 ▼
+P2 ──⊕──► [E(K)] ──► C2
+                 │
+                 ▼
+P3 ──⊕──► [E(K)] ──► C3</code></pre>
+</section>
+<section class="ebook-section reveal" id="decryption-3"><h5>Decryption:</h5>
+<pre class="codebox"><code>P1 = D(K, C1) ⊕ IV
+P2 = D(K, C2) ⊕ C1
+P3 = D(K, C3) ⊕ C2</code></pre>
+</section>
+<section class="ebook-section reveal" id="properties-2"><h5>Properties:</h5>
+<p>✅ <strong>Same plaintext → Different ciphertext</strong> (because of chaining)  <br>✅ Patterns in plaintext are hidden  <br>✅ Widely used (HTTPS, file encryption)  <br>❌ <strong>Sequential</strong> — can't encrypt blocks in parallel  <br>❌ <strong>Error propagation</strong> — error in one block affects next block too  <br>❌ <strong>Need to send/store IV</strong> (but IV is not secret)  </p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="mode-3-cfb-cipher-feedback-mode"><h4>Mode 3: CFB (Cipher Feedback Mode)</h4>
+</section>
+<section class="ebook-section reveal" id="how-it-works-8"><h5>How it Works:</h5>
+<p>Turns a block cipher into a <strong>stream cipher</strong>!</p>
+<p>Encrypts the previous ciphertext block, then XORs with plaintext:</p>
+<pre class="codebox"><code>C1 = P1 ⊕ E(K, IV)
+C2 = P2 ⊕ E(K, C1)
+C3 = P3 ⊕ E(K, C2)</code></pre>
+</section>
+<section class="ebook-section reveal" id="diagram-3"><h5>Diagram:</h5>
+<pre class="codebox"><code>IV ──► [E(K)] ──⊕── P1 ──► C1
+              │
+C1 ──► [E(K)] ──⊕── P2 ──► C2
+              │
+C2 ──► [E(K)] ──⊕── P3 ──► C3</code></pre>
+</section>
+<section class="ebook-section reveal" id="properties-3"><h5>Properties:</h5>
+<p>✅ Works like a stream cipher (bit-by-bit if needed)  <br>✅ Good for streaming data  <br>❌ Sequential (no parallel encryption)  <br>❌ Error propagates  </p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="mode-4-ofb-output-feedback-mode"><h4>Mode 4: OFB (Output Feedback Mode)</h4>
+</section>
+<section class="ebook-section reveal" id="how-it-works-9"><h5>How it Works:</h5>
+<p>Generates a keystream independent of plaintext. XOR keystream with plaintext:</p>
+<pre class="codebox"><code>O1 = E(K, IV)
+O2 = E(K, O1)
+O3 = E(K, O2)
+
+C1 = P1 ⊕ O1
+C2 = P2 ⊕ O2
+C3 = P3 ⊕ O3</code></pre>
+</section>
+<section class="ebook-section reveal" id="diagram-4"><h5>Diagram:</h5>
+<pre class="codebox"><code>IV ──► [E(K)] ──► O1 ──⊕── P1 ──► C1
+           ↑
+      O1 ──┘
+      
+O1 ──► [E(K)] ──► O2 ──⊕── P2 ──► C2
+           ↑
+      O2 ──┘</code></pre>
+</section>
+<section class="ebook-section reveal" id="properties-4"><h5>Properties:</h5>
+<p>✅ <strong>No error propagation</strong> — error in one bit doesn't affect others  <br>✅ Keystream can be pre-computed  <br>✅ Good for noisy channels (satellite communication)  <br>❌ Keystream must NEVER be reused  </p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="mode-5-ctr-counter-mode-modern-favorite"><h4>Mode 5: CTR (Counter Mode) ⭐ Modern Favorite</h4>
+</section>
+<section class="ebook-section reveal" id="how-it-works-10"><h5>How it Works:</h5>
+<p>Uses an <strong>incrementing counter</strong> instead of previous blocks. Completely parallelizable!</p>
+<pre class="codebox"><code>Nonce = random value
+Counter = 1, 2, 3, ...
+
+C1 = P1 ⊕ E(K, Nonce||1)
+C2 = P2 ⊕ E(K, Nonce||2)
+C3 = P3 ⊕ E(K, Nonce||3)</code></pre>
+<p>(|| means concatenate)</p>
+</section>
+<section class="ebook-section reveal" id="diagram-5"><h5>Diagram:</h5>
+<pre class="codebox"><code>Nonce+1 ──► [E(K)] ──⊕── P1 ──► C1
+Nonce+2 ──► [E(K)] ──⊕── P2 ──► C2
+Nonce+3 ──► [E(K)] ──⊕── P3 ──► C3
+(All can be done SIMULTANEOUSLY!)</code></pre>
+</section>
+<section class="ebook-section reveal" id="properties-5"><h5>Properties:</h5>
+<p>✅ <strong>Fully parallelizable</strong> — very fast!  <br>✅ Random access (can decrypt any block independently)  <br>✅ No error propagation  <br>✅ Turns block cipher into stream cipher  <br>✅ Used in modern systems (AES-CTR, TLS 1.3)  <br>❌ Nonce must NEVER be reused with same key  </p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="modes-comparison-table"><h4>Modes Comparison Table</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode</th><th>Parallel Encrypt</th><th>Parallel Decrypt</th><th>Error Prop</th><th>Random Access</th><th>Security</th></tr></thead>
+<tbody>
+<tr><td>ECB</td><td>✅</td><td>✅</td><td>No</td><td>✅</td><td>❌ WEAK</td></tr>
+<tr><td>CBC</td><td>❌</td><td>✅</td><td>Yes (2 blocks)</td><td>❌</td><td>✅ Good</td></tr>
+<tr><td>CFB</td><td>❌</td><td>✅</td><td>Yes</td><td>❌</td><td>✅ Good</td></tr>
+<tr><td>OFB</td><td>❌</td><td>❌</td><td>No</td><td>❌</td><td>✅ Good</td></tr>
+<tr><td>CTR</td><td>✅</td><td>✅</td><td>No</td><td>✅</td><td>✅ Excellent</td></tr>
+</tbody>
+</table></div>
+<hr>
+</section>
+<section class="ebook-section reveal" id="48-triple-des-3des"><h3>4.8 — Triple DES (3DES)</h3>
+</section>
+<section class="ebook-section reveal" id="why-triple-des"><h4>Why Triple DES?</h4>
+<p>By the late 1990s, DES was broken. But organizations had:</p>
+<ul>
+<li>Billions of dollars in DES hardware</li>
+<li>Millions of existing DES implementations</li>
+<li>Couldn't switch to completely new algorithm overnight</li>
+</ul>
+<p><strong>Solution:</strong> Apply DES <strong>three times</strong> to the same data!</p>
+<p>This extended DES's life until AES was standardized in 2001.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="triple-des-how-it-works"><h4>Triple DES — How it Works</h4>
+<p><strong>Option 1: EEE Mode (Encrypt-Encrypt-Encrypt)</strong></p>
+<pre class="codebox"><code>Plaintext ──► [E(K1)] ──► [E(K2)] ──► [E(K3)] ──► Ciphertext</code></pre>
+<p>Three encryptions with three different keys.<br>Key size = 3 × 56 = 168 bits.</p>
+<p><strong>Option 2: EDE Mode (Encrypt-Decrypt-Encrypt) ← More Common</strong></p>
+<pre class="codebox"><code>Plaintext ──► [E(K1)] ──► [D(K2)] ──► [E(K3)] ──► Ciphertext</code></pre>
+<p>Encrypt with K1, Decrypt with K2, Encrypt with K3.</p>
+<blockquote><strong>Why use Decrypt in the middle?</strong> Backward compatibility!<br>If K1 = K2 = K3, then 3DES acts exactly like regular DES.<br>This allowed 3DES hardware to be compatible with old DES systems.</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="three-key-options-for-3des"><h4>Three Key Options for 3DES:</h4>
+<p><strong>Option 1: Three Independent Keys (K1 ≠ K2 ≠ K3)</strong></p>
+<ul>
+<li>Effective key length: 168 bits</li>
+<li>Strongest version</li>
+<li>Most widely used</li>
+</ul>
+<p><strong>Option 2: Two Keys (K1 = K3, K2 is different)</strong></p>
+<ul>
+<li>Effective key length: 112 bits</li>
+<li>Still used in banking (EMV cards, ATMs)</li>
+<li>Reasonably secure</li>
+</ul>
+<p><strong>Option 3: One Key (K1 = K2 = K3)</strong></p>
+<ul>
+<li>Effective key length: 56 bits</li>
+<li>Same as single DES</li>
+<li>Only for backward compatibility — NO security improvement!</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="3des-key-schedule"><h4>3DES Key Schedule:</h4>
+<pre class="codebox"><code>Three-Key 3DES:
+┌───────────────────────────────────────────────┐
+│  Plaintext (64-bit)                           │
+│       ↓                                        │
+│  [Encrypt with K1 (56-bit)]                   │
+│       ↓                                        │
+│  [Decrypt with K2 (56-bit)]                   │
+│       ↓                                        │
+│  [Encrypt with K3 (56-bit)]                   │
+│       ↓                                        │
+│  Ciphertext (64-bit)                          │
+│                                               │
+│  Total key: K1 + K2 + K3 = 168 bits          │
+└───────────────────────────────────────────────┘</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="why-not-just-double-des"><h4>Why Not Just Double DES?</h4>
+<p>You might ask: "Why not just encrypt twice (2DES)?"</p>
+<p><strong>Because of the Meet-in-the-Middle Attack!</strong></p>
+<p>For Double DES (E(K2, E(K1, P))):</p>
+<p>Attacker tries:</p>
+<ol>
+<li>Encrypt P with all possible K1 values → store results</li>
+<li>Decrypt C with all possible K2 values → store results</li>
+<li>Find a MATCH between the two lists</li>
+</ol>
+<p>This requires only 2 × 2^56 operations instead of 2^112!</p>
+<p>Effective security ≈ 2^57 — barely better than single DES!</p>
+<p><strong>3DES resists this attack</strong> because adding a third key makes meet-in-the-middle impractical.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="des-vs-3des-vs-aes-comparison"><h4>DES vs 3DES vs AES Comparison</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>DES</th><th>3DES</th><th>AES</th></tr></thead>
+<tbody>
+<tr><td>Block size</td><td>64 bits</td><td>64 bits</td><td>128 bits</td></tr>
+<tr><td>Key size</td><td>56 bits</td><td>112/168 bits</td><td>128/192/256 bits</td></tr>
+<tr><td>Rounds</td><td>16</td><td>48 (16×3)</td><td>10/12/14</td></tr>
+<tr><td>Speed</td><td>Fast</td><td>~3× slower than DES</td><td>Fast</td></tr>
+<tr><td>Security</td><td>BROKEN</td><td>Acceptable (legacy)</td><td>Strong</td></tr>
+<tr><td>Status</td><td>Deprecated</td><td>Legacy use only</td><td>Current standard</td></tr>
+<tr><td>Used in</td><td>Old systems</td><td>Banking, ATM</td><td>Everything modern</td></tr>
+</tbody>
+</table></div>
+<hr>
+</section>
+<section class="ebook-section reveal" id="current-status-of-3des"><h4>Current Status of 3DES:</h4>
+<ul>
+<li><strong>NIST deprecated 3DES</strong> in 2017</li>
+<li><strong>Disallowed in TLS, IPSEC</strong> and other protocols</li>
+<li>Being phased out of banking systems</li>
+<li><strong>AES</strong> is the replacement</li>
+</ul>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="unit-1-complete-revision-notes"><h2 class="chapter-title">📚 UNIT 1 — COMPLETE REVISION NOTES</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="quick-revision-key-concepts"><h3>⚡ Quick Revision — Key Concepts</h3>
+</section>
+<section class="ebook-section reveal" id="security-fundamentals"><h4>Security Fundamentals:</h4>
+<pre class="codebox"><code>Security Attack → Passive (just observe) or Active (modify/disrupt)
+Passive: Eavesdropping, Traffic Analysis
+Active: Masquerade, Replay, Modification, DoS
+
+Security Services (CIA+):
+C - Confidentiality (keep secret)
+I - Integrity (not tampered)
+A - Authentication (verify identity)
+A - Availability (always accessible)
+N - Non-repudiation (can't deny)
+
+Security Mechanisms:
+Encryption, Digital Signature, Authentication Exchange,
+Traffic Padding, Access Control, Hash Functions</code></pre>
+</section>
+<section class="ebook-section reveal" id="classical-ciphers-quick-reference"><h4>Classical Ciphers Quick Reference:</h4>
+<pre class="codebox"><code>SUBSTITUTION (replace letters):
+• Caesar: shift by fixed number (key = 3)
+  Formula: C = (P+K) mod 26
+  Broken by: Brute force (only 25 keys)
+  
+• Monoalphabetic: random mapping
+  Key space: 26! (huge but...)
+  Broken by: Frequency analysis
+  
+• Playfair: encrypt PAIRS of letters
+  5×5 matrix, rules: same row/col/rectangle
+  Stronger against frequency analysis
+  
+• Vigenère: repeating keyword shifts
+  Formula: C = (P+K) mod 26 (different K each position)
+  Broken by: Kasiski test + frequency analysis
+
+TRANSPOSITION (rearrange letters):
+• Rail Fence: zigzag pattern
+• Columnar: write in grid, read by columns in key order</code></pre>
+</section>
+<section class="ebook-section reveal" id="modern-cryptography"><h4>Modern Cryptography:</h4>
+<pre class="codebox"><code>Stream Cipher: encrypt bit by bit
+Block Cipher: encrypt fixed-size blocks
+
+Shannon's Principles:
+• Confusion: key→ciphertext relationship complex (S-boxes)
+• Diffusion: one plaintext bit affects many ciphertext bits (P-boxes)
+
+Feistel Structure:
+L(i) = R(i-1)
+R(i) = L(i-1) ⊕ F(R(i-1), K(i))
+Same structure for encrypt and decrypt!</code></pre>
+</section>
+<section class="ebook-section reveal" id="des"><h4>DES:</h4>
+<pre class="codebox"><code>Input: 64-bit block, 56-bit key
+Process: IP → 16 Feistel rounds → FP
+F function: Expansion → XOR with Key → S-Boxes → P-Box
+
+S-Boxes: 6-bit input → 4-bit output (8 boxes)
+• Row = bits 1 and 6
+• Column = bits 2-5
+• Non-linear, provides CONFUSION
+
+Strength: 2^56 keys ≈ 72 quadrillion
+Status: BROKEN (EFF cracked in 22 hours, 1998)
+Weakness: 56-bit key too small</code></pre>
+</section>
+<section class="ebook-section reveal" id="block-cipher-modes"><h4>Block Cipher Modes:</h4>
+<pre class="codebox"><code>ECB: Each block independent. INSECURE (patterns show)
+CBC: Block XORed with previous ciphertext. SECURE, popular
+CFB: Stream cipher mode. Error propagates
+OFB: Keystream independent. No error propagation
+CTR: Counter-based. Fully parallel. Modern favorite</code></pre>
+</section>
+<section class="ebook-section reveal" id="triple-des"><h4>Triple DES:</h4>
+<pre class="codebox"><code>EDE: Encrypt(K1) → Decrypt(K2) → Encrypt(K3)
+Options:
+  3 keys: 168-bit effective security (best)
+  2 keys: 112-bit (K1=K3)
+  1 key: 56-bit (same as DES, no improvement)
+Status: Deprecated by NIST 2017
+Replacement: AES</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="top-interview-questions-with-answers"><h3>🎯 Top Interview Questions with Answers</h3>
+<p><strong>Q1: What is the difference between passive and active attacks?</strong></p>
+<p>A: Passive attacks only observe/monitor (eavesdropping, traffic analysis) without modifying data. Active attacks actually modify, disrupt, or fake communication (masquerade, replay, modification, DoS). Passive attacks are harder to detect; active attacks cause direct damage.</p>
+<hr>
+<p><strong>Q2: Explain confusion and diffusion with examples.</strong></p>
+<p>A: Confusion makes the relationship between key and ciphertext complex — achieved through non-linear substitution (S-boxes). Diffusion spreads the influence of plaintext bits widely — achieved through permutations (P-boxes). In DES, S-boxes provide confusion and P-boxes provide diffusion.</p>
+<hr>
+<p><strong>Q3: What is the Feistel structure and why is it important?</strong></p>
+<p>A: Feistel structure splits a block into halves and applies a round function alternately. Its key advantage is that the same structure works for both encryption and decryption (just reverse the key schedule). The round function F doesn't need to be invertible, simplifying design.</p>
+<hr>
+<p><strong>Q4: Why was DES considered insecure?</strong></p>
+<p>A: DES uses only a 56-bit key (2^56 ≈ 72 quadrillion possibilities). With modern computing (like EFF's Deep Crack in 1998 that broke DES in 22 hours), brute force is practical. Additionally, the 64-bit block size is too small for large data sets.</p>
+<hr>
+<p><strong>Q5: Why is ECB mode considered insecure?</strong></p>
+<p>A: In ECB mode, identical plaintext blocks always produce identical ciphertext blocks. This means patterns in the plaintext (like repeated blocks) are visible in the ciphertext, compromising confidentiality. The famous "ECB penguin" example shows this visually.</p>
+<hr>
+<p><strong>Q6: What is the difference between substitution and transposition ciphers?</strong></p>
+<p>A: Substitution ciphers replace letters with other letters (changing identity but keeping position). Transposition ciphers rearrange the positions of letters without changing the letters themselves. Modern ciphers combine both for maximum security.</p>
+<hr>
+<p><strong>Q7: What makes Triple DES more secure than Double DES?</strong></p>
+<p>A: Double DES is vulnerable to meet-in-the-middle attack, reducing its security to ~2^57 (barely better than single DES). Triple DES with 3 keys provides ~112-bit effective security (resisting meet-in-the-middle) because the third encryption makes the attack computationally infeasible.</p>
+<hr>
+<p><strong>Q8: What is differential cryptanalysis?</strong></p>
+<p>A: Differential cryptanalysis is a chosen-plaintext attack that studies how differences in input pairs (ΔP) relate to differences in output pairs (ΔC). By analyzing many such pairs, the attacker can deduce information about the key. DES was actually designed (with NSA's help) to resist this attack, which wasn't publicly known until 1990.</p>
+<hr>
+<p><strong>Q9: What is steganography and how does it differ from cryptography?</strong></p>
+<p>A: Cryptography hides the content of a message (message is visible but unreadable). Steganography hides the existence of the message (message is completely invisible, hidden inside another file). They complement each other — encrypting a message and then hiding it in an image provides both security layers.</p>
+<hr>
+<p><strong>Q10: Explain the key schedule in DES.</strong></p>
+<p>A: The 64-bit original key has 8 parity bits dropped (PC-1) to give 56 bits, split into two 28-bit halves (C and D). For each of the 16 rounds, both halves are left-rotated (by 1 or 2 bits), then 48 bits are selected via PC-2 compression to form the round key Ki. 16 different 48-bit round keys are generated this way.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="most-expected-exam-questions"><h3>📝 Most Expected Exam Questions</h3>
+<ol>
+<li>Explain Caesar cipher with encryption and decryption example. Derive the mathematical formula.</li>
+<li>What are passive and active attacks? Explain each type with real examples.</li>
+<li>Describe the five security services with examples.</li>
+<li>Explain the Feistel structure with a diagram and its advantages.</li>
+<li>Draw and explain the complete DES architecture.</li>
+<li>What are S-boxes in DES? How do they work? Why are they important?</li>
+<li>Compare all five block cipher modes of operation.</li>
+<li>Why is ECB mode insecure? Explain with an example.</li>
+<li>Explain Triple DES. Why is it used instead of Double DES?</li>
+<li>What is frequency analysis? How does it break monoalphabetic ciphers?</li>
+<li>Explain Playfair cipher with a complete example.</li>
+<li>What is the difference between stream cipher and block cipher?</li>
+<li>Explain Shannon's confusion and diffusion with examples from DES.</li>
+<li>What is steganography? Explain LSB technique for image steganography.</li>
+<li>What are the weaknesses of DES?</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="practice-questions"><h3>💪 Practice Questions</h3>
+</section>
+<section class="ebook-section reveal" id="basic-level"><h4>Basic Level:</h4>
+<ol>
+<li>Encrypt "HELLO WORLD" using Caesar cipher with key 7.</li>
+<li>What is the decryption of "KHOOR" using Caesar cipher?</li>
+<li>Name 4 types of active attacks.</li>
+<li>What does "2^56" mean in context of DES key strength?</li>
+<li>What is an IV (Initialization Vector) and why is it needed in CBC mode?</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="medium-level"><h4>Medium Level:</h4>
+<ol>
+<li>A ciphertext has letter frequencies: X=15%, M=9%, P=8%. Apply frequency analysis to guess the substitution.</li>
+<li>Show how Playfair cipher encrypts "SECURITY" using keyword "CRYPTO".</li>
+<li>In Vigenère cipher with keyword "KEY", encrypt "ATTACK".</li>
+<li>Explain why 3DES with one key provides no security improvement over DES.</li>
+<li>If CBC mode has an error in block 3, which blocks are affected during decryption?</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="advanced-level"><h4>Advanced Level:</h4>
+<ol>
+<li>Explain how meet-in-the-middle attack breaks Double DES.</li>
+<li>Why does OFB mode have no error propagation but CFB mode does?</li>
+<li>Compare the S-box design philosophy in DES with Shannon's confusion principle.</li>
+<li>Why does CTR mode allow random access to encrypted blocks but CBC does not?</li>
+<li>Design a simple columnar transposition cipher for the message "CRYPTOGRAPHY IS FUN" using keyword "SECURE".</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="scenario-based"><h4>Scenario-Based:</h4>
+<ol>
+<li>A bank wants to encrypt 1 TB of customer data. Should they use ECB, CBC, or CTR mode? Justify.</li>
+<li>A satellite communication system has high error rates. Which block cipher mode is most appropriate?</li>
+<li>An organization has existing DES hardware but needs more security. What are their options?</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="practical-security-exercises"><h3>🛠️ Practical Security Exercises</h3>
+</section>
+<section class="ebook-section reveal" id="exercise-1-caesar-cipher-implementation-conceptual"><h4>Exercise 1: Caesar Cipher Implementation (Conceptual)</h4>
+<pre class="codebox"><code>1. Take the message "MEET ME AFTER THE TOGA PARTY"
+2. Apply Caesar cipher with key = 13 (ROT-13)
+3. Decrypt the result (ROT-13 is its own decryption!)
+4. Verify: ROT-13 applied twice = original message</code></pre>
+</section>
+<section class="ebook-section reveal" id="exercise-2-frequency-analysis-practice"><h4>Exercise 2: Frequency Analysis Practice</h4>
+<pre class="codebox"><code>Ciphertext: "GUVF VF NA RKREPVFR VA SERDHRAPL NALYFF"
+
+Steps:
+1. Count frequency of each letter in ciphertext
+2. Map most frequent ciphertext letter to 'E'
+3. Try common English words: "THE", "AND", "IS"
+4. Gradually decrypt (Hint: This is ROT-13 encrypted!)</code></pre>
+</section>
+<section class="ebook-section reveal" id="exercise-3-playfair-matrix-construction"><h4>Exercise 3: Playfair Matrix Construction</h4>
+<pre class="codebox"><code>Keyword: "PLAYFAIR"
+1. Remove duplicate letters
+2. Build 5×5 matrix (treat I/J as same)
+3. Fill remaining alphabet letters
+4. Encrypt: "HIDE THE GOLD IN THE TREE STUMP"</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="mini-assignment"><h3>🏆 Mini Assignment</h3>
+<p><strong>Build a Classical Cipher Toolkit (Paper-based)</strong></p>
+<p>Design a "Spy Communication System" for your group:</p>
+<ul>
+<li><strong>Choose a keyword</strong> (your group's secret, e.g., "CYBERSEC")</li>
+<li><strong>Build the Vigenère table</strong> for your keyword</li>
+<li><strong>Encrypt the message:</strong> "THE MEETING IS AT MIDNIGHT IN THE LIBRARY"</li>
+<li><strong>Pass to another group</strong> — can they break it?</li>
+<li><strong>Apply Kasiski test</strong> to the ciphertext (hint: try different key lengths)</li>
+<li><strong>Write a report</strong> answering:</li>
+<li>Which mode of cipher did you use?</li>
+<li>What security services does it provide?</li>
+<li>What attacks could break it?</li>
+<li>How would you improve it?</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="real-world-use-cases"><h3>🌍 Real-World Use Cases</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Topic</th><th>Real-World Application</th></tr></thead>
+<tbody>
+<tr><td>Caesar Cipher</td><td>Historical: Julius Caesar's military communications</td></tr>
+<tr><td>Vigenère</td><td>Historical: Diplomatic communications until 19th century</td></tr>
+<tr><td>Playfair</td><td>WWI British military communications</td></tr>
+<tr><td>DES</td><td>1977-2000s: Banking, ATM systems, government</td></tr>
+<tr><td>3DES</td><td>Legacy banking, EMV chip cards, ATMs (being phased out)</td></tr>
+<tr><td>CBC Mode</td><td>HTTPS, TLS 1.0/1.1 (now deprecated, but widely deployed)</td></tr>
+<tr><td>CTR Mode</td><td>TLS 1.3, modern secure communications</td></tr>
+<tr><td>Steganography</td><td>Digital watermarking, copyright protection, covert communication</td></tr>
+<tr><td>Frequency Analysis</td><td>Used by Allies in WWII to break Enigma machine patterns</td></tr>
+</tbody>
+</table></div>
+<hr>
+</section>
+<section class="ebook-section reveal" id="memory-tricks"><h3>🧠 Memory Tricks</h3>
+<pre class="codebox"><code>🔑 CIA Triad (Security Services):
+   "CIA is watching you — they Check Integrity Always"
+   C = Confidentiality
+   I = Integrity
+   A = Authentication + Availability
+
+🔑 Passive vs Active attacks:
+   "Passive = Peeping (just watching)"
+   "Active = Acting (doing damage)"
+
+🔑 DES numbers: 64-56-16
+   "6, 5, 16 = Six-Five-Sixteen = DES"
+   64-bit block, 56-bit key, 16 rounds
+
+🔑 Feistel Formula:
+   "Li = Ri-1" (Left becomes Right... from before)
+   "Ri = Li-1 XOR F" (Right = Left before, XOR the Function)
+
+🔑 Block Cipher Modes:
+   "Every Cat Chases Other Cats" 
+   E=ECB, C=CBC, C=CFB, O=OFB, C=CTR
+
+🔑 Confusion vs Diffusion:
+   "Confusion = Key Complex" (S-box)
+   "Diffusion = Data Spread" (P-box)
+   
+🔑 3DES = EDE (Encrypt-Decrypt-Encrypt)
+   "Even Doctors Eat" = EDE mode</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="key-definitions-exam-ready"><h3>🔑 Key Definitions (Exam Ready)</h3>
+<p><strong>Cryptography:</strong> The science of securing information through encryption, ensuring only intended recipients can read messages.</p>
+<p><strong>Plaintext:</strong> The original, readable message before encryption.</p>
+<p><strong>Ciphertext:</strong> The encrypted, unreadable form of a message after applying a cipher algorithm and key.</p>
+<p><strong>Key:</strong> A secret value used by an encryption algorithm to transform plaintext to ciphertext and vice versa.</p>
+<p><strong>Caesar Cipher:</strong> A substitution cipher that shifts each letter by a fixed number of positions in the alphabet. Formula: C = (P + K) mod 26.</p>
+<p><strong>Monoalphabetic Cipher:</strong> A substitution cipher using a fixed, random mapping of one letter to another throughout the entire message.</p>
+<p><strong>Vigenère Cipher:</strong> A polyalphabetic substitution cipher using a repeating keyword where each character of the key defines a different Caesar shift.</p>
+<p><strong>Feistel Structure:</strong> A block cipher design that splits data into halves and alternately applies a round function, allowing the same hardware/software to perform both encryption and decryption.</p>
+<p><strong>DES (Data Encryption Standard):</strong> A symmetric block cipher using a 56-bit key and 64-bit blocks with 16 Feistel rounds, adopted in 1977 and now considered insecure.</p>
+<p><strong>S-Box (Substitution Box):</strong> A non-linear lookup table in DES that converts 6-bit input to 4-bit output, providing confusion.</p>
+<p><strong>P-Box (Permutation Box):</strong> A fixed permutation operation in DES that rearranges bits, providing diffusion.</p>
+<p><strong>Triple DES (3DES):</strong> Applies DES algorithm three times (EDE mode with two or three keys) to increase security beyond single DES.</p>
+<p><strong>ECB Mode:</strong> Block cipher mode where each block is encrypted independently — insecure for large data.</p>
+<p><strong>CBC Mode:</strong> Block cipher mode where each block is XORed with previous ciphertext before encryption, breaking pattern repetition.</p>
+<p><strong>Differential Cryptanalysis:</strong> A chosen-plaintext attack analyzing how input differences map to output differences to deduce key information.</p>
+<p><strong>Steganography:</strong> The practice of hiding the existence of a message within another file (image, audio, text).</p>
+<hr>
+<p><em>🎓 End of Unit 1 — You've covered the complete foundation of Cryptography &amp; Network Security!</em></p>
+<p><em>In Unit 2, we'll build on everything here to study AES, public-key cryptography, RSA, and more advanced topics.</em></p>
+</section>
+    </main>
+  </div>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="../script.js"></script>
+</body>
+</html>

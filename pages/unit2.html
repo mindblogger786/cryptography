@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔐 UNIT 2: Complete Cryptography &amp; Network Security Notes</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="sidebar-toggle" type="button" aria-label="Open sidebar">☰</button>
+    <a class="brand" href="../index.html"><span class="brand-icon">🔐</span><span>Cyber Notes</span></a>
+    <nav class="top-actions">
+      <a class="nav-link " href="unit1.html">Unit 1</a>
+<a class="nav-link active" href="unit2.html">Unit 2</a>
+<a class="nav-link " href="unit3.html">Unit 3</a>
+<a class="nav-link " href="unit4.html">Unit 4</a>
+<a class="nav-link " href="unit5.html">Unit 5</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="sidebar">
+      <div class="sidebar-unit-nav">
+        <a class="unit-nav-btn" href="unit1.html">← Previous Unit</a>
+        <a class="unit-nav-btn primary" href="unit3.html">Next Unit →</a>
+      </div>
+      <p class="sidebar-title">Unit 2 Table of Contents</p>
+      <nav class="toc-list">
+        <a href="#top">Top</a>
+        <a href="#unit-roadmap-what-you-will-learn">🗺️ UNIT ROADMAP — What You Will Learn</a>
+<a href="#how-these-topics-connect">🔗 How These Topics Connect</a>
+<a href="#prerequisites">⚠️ Prerequisites</a>
+<a href="#chapter-1-mathematical-foundations">📌 CHAPTER 1: MATHEMATICAL FOUNDATIONS</a>
+<a href="#11-why-do-we-need-mathematics">1.1 — Why Do We Need Mathematics?</a>
+<a href="#the-story">The Story</a>
+<a href="#12-groups">1.2 — Groups</a>
+<a href="#what-is-a-group">What is a Group?</a>
+<a href="#the-4-group-properties-acin">The 4 Group Properties (ACIN):</a>
+<a href="#property-1-closure">Property 1: CLOSURE ✓</a>
+<a href="#property-2-associativity">Property 2: ASSOCIATIVITY ✓</a>
+<a href="#property-3-identity-element">Property 3: IDENTITY ELEMENT ✓</a>
+<a href="#property-4-inverse-element">Property 4: INVERSE ELEMENT ✓</a>
+<a href="#types-of-groups">Types of Groups:</a>
+<a href="#abelian-commutative-group">Abelian (Commutative) Group:</a>
+<a href="#non-abelian-group">Non-Abelian Group:</a>
+<a href="#group-examples-in-cryptography">Group Examples in Cryptography:</a>
+<a href="#13-fields">1.3 — Fields</a>
+<a href="#what-is-a-field">What is a Field?</a>
+<a href="#a-field-has-these-properties">A field has these properties:</a>
+<a href="#common-examples-of-fields">Common Examples of Fields:</a>
+<a href="#14-finite-fields-gfp">1.4 — Finite Fields: GF(p)</a>
+<a href="#what-is-a-finite-field">What is a Finite Field?</a>
+<a href="#gfp-the-simplest-finite-field">GF(p) — The Simplest Finite Field</a>
+<a href="#gf28-the-field-used-in-aes">GF(2^8) — The Field Used in AES</a>
+<a href="#15-modular-arithmetic">1.5 — Modular Arithmetic</a>
+<a href="#what-is-modular-arithmetic">What is Modular Arithmetic?</a>
+<a href="#notation-and-basic-definition">Notation and Basic Definition</a>
+<a href="#modular-arithmetic-operations">Modular Arithmetic Operations</a>
+<a href="#addition-a-b-mod-n">Addition: (a + b) mod n</a>
+<a href="#subtraction-a-b-mod-n">Subtraction: (a - b) mod n</a>
+<a href="#multiplication-a-b-mod-n">Multiplication: (a × b) mod n</a>
+<a href="#exponentiation-ab-mod-n">Exponentiation: a^b mod n</a>
+<a href="#properties-of-modular-arithmetic">Properties of Modular Arithmetic</a>
+<a href="#multiplicative-inverse-in-modular-arithmetic">Multiplicative Inverse in Modular Arithmetic</a>
+<a href="#why-modular-arithmetic-is-perfect-for-cryptography">Why Modular Arithmetic is Perfect for Cryptography</a>
+<a href="#16-prime-and-relative-prime-numbers">1.6 — Prime and Relative Prime Numbers</a>
+<a href="#prime-numbers">Prime Numbers</a>
+<a href="#why-prime-numbers-are-critical-in-cryptography">Why Prime Numbers are Critical in Cryptography</a>
+<a href="#relative-prime-numbers-coprime">Relative Prime Numbers (Coprime)</a>
+<a href="#gcd-greatest-common-divisor">GCD — Greatest Common Divisor</a>
+<a href="#method-1-prime-factorization">Method 1: Prime Factorization</a>
+<a href="#method-2-euclidean-algorithm-fast-and-used-in-code">Method 2: Euclidean Algorithm ⭐ (Fast and used in code)</a>
+<a href="#17-extended-euclidean-algorithm">1.7 — Extended Euclidean Algorithm</a>
+<a href="#what-is-the-extended-euclidean-algorithm-eea">What is the Extended Euclidean Algorithm (EEA)?</a>
+<a href="#extended-euclidean-algorithm-step-by-step">Extended Euclidean Algorithm — Step by Step</a>
+<a href="#more-complex-example-finding-modular-inverse">More Complex Example (Finding Modular Inverse)</a>
+<a href="#tabular-method-for-extended-euclidean-algorithm">Tabular Method for Extended Euclidean Algorithm</a>
+<a href="#chapter-2-advanced-encryption-standard-aes">📌 CHAPTER 2: ADVANCED ENCRYPTION STANDARD (AES)</a>
+<a href="#21-why-aes-the-story">2.1 — Why AES? The Story</a>
+<a href="#des-was-broken">DES Was Broken</a>
+<a href="#22-aes-overview">2.2 — AES Overview</a>
+<a href="#aes-vs-des-quick-comparison">AES vs DES Quick Comparison</a>
+<a href="#23-aes-internal-structure">2.3 — AES Internal Structure</a>
+<a href="#the-state-how-aes-sees-data">The State — How AES Sees Data</a>
+<a href="#aes-round-structure">AES Round Structure</a>
+<a href="#24-the-four-aes-transformations">2.4 — The Four AES Transformations</a>
+<a href="#transformation-1-subbytes-confusion-non-linear-substitution">Transformation 1: SubBytes (Confusion — Non-linear Substitution)</a>
+<a href="#transformation-2-shiftrows-diffusion-spreading-bytes">Transformation 2: ShiftRows (Diffusion — Spreading Bytes)</a>
+<a href="#transformation-3-mixcolumns-diffusion-column-mixing">Transformation 3: MixColumns (Diffusion — Column Mixing)</a>
+<a href="#transformation-4-addroundkey-key-mixing">Transformation 4: AddRoundKey (Key Mixing)</a>
+<a href="#25-aes-key-schedule-key-expansion">2.5 — AES Key Schedule (Key Expansion)</a>
+<a href="#how-aes-generates-round-keys">How AES Generates Round Keys</a>
+<a href="#26-aes-decryption">2.6 — AES Decryption</a>
+<a href="#27-why-aes-is-so-secure">2.7 — Why AES is So Secure</a>
+<a href="#chapter-3-number-theory-for-cryptography">📌 CHAPTER 3: NUMBER THEORY FOR CRYPTOGRAPHY</a>
+<a href="#31-eulers-totient-function-φ">3.1 — Euler&#x27;s Totient Function (φ)</a>
+<a href="#what-is-eulers-totient-function">What is Euler&#x27;s Totient Function?</a>
+<a href="#formulas-for-eulers-totient">Formulas for Euler&#x27;s Totient:</a>
+<a href="#rule-1-if-p-is-prime">Rule 1: If p is prime:</a>
+<a href="#rule-2-if-n-p-q-product-of-two-distinct-primes">Rule 2: If n = p × q (product of two distinct primes):</a>
+<a href="#rule-3-multiplicative-property">Rule 3: Multiplicative property:</a>
+<a href="#32-eulers-theorem">3.2 — Euler&#x27;s Theorem</a>
+<a href="#the-theorem">The Theorem</a>
+<a href="#how-rsa-uses-eulers-theorem">How RSA Uses Euler&#x27;s Theorem</a>
+<a href="#33-fermats-little-theorem">3.3 — Fermat&#x27;s Little Theorem</a>
+<a href="#the-theorem-2">The Theorem</a>
+<a href="#examples">Examples:</a>
+<a href="#why-fermats-theorem-matters">Why Fermat&#x27;s Theorem Matters</a>
+<a href="#1-computing-modular-inverses">1. Computing Modular Inverses:</a>
+<a href="#2-primality-testing">2. Primality Testing:</a>
+<a href="#34-primality-testing">3.4 — Primality Testing</a>
+<a href="#why-we-need-primality-testing">Why We Need Primality Testing</a>
+<a href="#method-1-trial-division-simple-but-slow">Method 1: Trial Division (Simple but slow)</a>
+<a href="#method-2-fermat-primality-test">Method 2: Fermat Primality Test</a>
+<a href="#method-3-miller-rabin-primality-test-used-in-practice">Method 3: Miller-Rabin Primality Test ⭐ (Used in Practice)</a>
+<a href="#35-chinese-remainder-theorem-crt">3.5 — Chinese Remainder Theorem (CRT)</a>
+<a href="#what-is-the-chinese-remainder-theorem">What is the Chinese Remainder Theorem?</a>
+<a href="#crt-algorithm">CRT Algorithm</a>
+<a href="#crt-in-cryptography-rsa-speedup">CRT in Cryptography (RSA Speedup)</a>
+<a href="#chapter-4-public-key-cryptography">📌 CHAPTER 4: PUBLIC KEY CRYPTOGRAPHY</a>
+<a href="#41-the-key-distribution-problem">4.1 — The Key Distribution Problem</a>
+<a href="#why-public-key-cryptography-was-invented">Why Public Key Cryptography Was Invented</a>
+<a href="#the-brilliant-solution-public-key-cryptography-1976">The Brilliant Solution: Public Key Cryptography (1976)</a>
+<a href="#42-the-discrete-logarithm-problem-dlp">4.2 — The Discrete Logarithm Problem (DLP)</a>
+<a href="#what-is-dlp">What is DLP?</a>
+<a href="#dlp-example">DLP Example</a>
+<a href="#dlp-in-diffie-hellman-key-exchange">DLP in Diffie-Hellman Key Exchange</a>
+<a href="#43-principles-of-public-key-cryptosystems">4.3 — Principles of Public Key Cryptosystems</a>
+<a href="#requirements-for-a-public-key-system">Requirements for a Public Key System</a>
+<a href="#1-key-generation">1. Key Generation</a>
+<a href="#2-encryption">2. Encryption</a>
+<a href="#3-decryption">3. Decryption</a>
+<a href="#4-trapdoor-one-way-function">4. Trapdoor One-Way Function</a>
+<a href="#how-public-key-encryption-works">How Public Key Encryption Works</a>
+<a href="#digital-signature-reverse-use">Digital Signature (Reverse Use)</a>
+<a href="#symmetric-vs-asymmetric-encryption">Symmetric vs Asymmetric Encryption</a>
+<a href="#44-rsa-algorithm">4.4 — RSA Algorithm</a>
+<a href="#the-story-of-rsa">The Story of RSA</a>
+<a href="#rsa-security-foundation">RSA Security Foundation</a>
+<a href="#rsa-algorithm-complete-step-by-step">RSA Algorithm — Complete Step by Step</a>
+<a href="#phase-1-key-generation">PHASE 1: KEY GENERATION</a>
+<a href="#phase-2-encryption">PHASE 2: ENCRYPTION</a>
+<a href="#phase-3-decryption">PHASE 3: DECRYPTION</a>
+<a href="#rsa-summary-diagram">RSA Summary Diagram</a>
+<a href="#rsa-for-digital-signature">RSA for Digital Signature</a>
+<a href="#complete-rsa-example-exam-ready">Complete RSA Example (Exam-Ready)</a>
+<a href="#45-security-of-rsa">4.5 — Security of RSA</a>
+<a href="#how-secure-is-rsa">How Secure is RSA?</a>
+<a href="#attack-1-factoring-n-main-attack">Attack 1: Factoring n (Main Attack)</a>
+<a href="#attack-2-computing-φn-directly">Attack 2: Computing φ(n) Directly</a>
+<a href="#attack-3-computing-d-directly">Attack 3: Computing d Directly</a>
+<a href="#attack-4-chosen-ciphertext-attack-cca">Attack 4: Chosen Ciphertext Attack (CCA)</a>
+<a href="#attack-5-small-e-attack">Attack 5: Small e Attack</a>
+<a href="#attack-6-common-modulus-attack">Attack 6: Common Modulus Attack</a>
+<a href="#attack-7-timing-attack-side-channel">Attack 7: Timing Attack (Side-Channel)</a>
+<a href="#attack-8-quantum-computer-attack">Attack 8: Quantum Computer Attack</a>
+<a href="#rsa-security-best-practices">RSA Security Best Practices</a>
+<a href="#unit-2-complete-revision-notes">📚 UNIT 2 — COMPLETE REVISION NOTES</a>
+<a href="#quick-revision-key-concepts">⚡ Quick Revision — Key Concepts</a>
+<a href="#mathematical-foundations">Mathematical Foundations:</a>
+<a href="#aes">AES:</a>
+<a href="#number-theory">Number Theory:</a>
+<a href="#public-key-cryptography-rsa">Public Key Cryptography &amp; RSA:</a>
+<a href="#top-interview-questions-with-answers">🎯 Top Interview Questions with Answers</a>
+<a href="#most-expected-exam-questions">📝 Most Expected Exam Questions</a>
+<a href="#practice-questions">💪 Practice Questions</a>
+<a href="#basic-level">Basic Level:</a>
+<a href="#medium-level">Medium Level:</a>
+<a href="#advanced-level">Advanced Level:</a>
+      </nav>
+    </aside>
+
+    <main class="reader-main markdown-body">
+      <section class="note-hero reveal" id="top">
+        <p class="eyebrow">Unit 2</p>
+        <h1>🔐 UNIT 2: Complete Cryptography &amp; Network Security Notes</h1>
+        <p class="hero-text"><em>Mathematics of Cryptography + AES + Public Key Systems — From Zero to Expert</em></p>
+      </section>
+      <hr>
+<section class="ebook-section reveal" id="unit-roadmap-what-you-will-learn"><h2 class="chapter-title">🗺️ UNIT ROADMAP — What You Will Learn</h2>
+<pre class="codebox"><code>UNIT 2 LEARNING PATH
+=====================
+📌 CHAPTER 1: Mathematical Foundations
+    ├── Groups, Fields, Finite Fields
+    ├── GF(p) — Galois Fields
+    ├── Modular Arithmetic
+    ├── Prime &amp; Relative Prime Numbers
+    └── Extended Euclidean Algorithm
+
+📌 CHAPTER 2: Advanced Encryption Standard (AES)
+    ├── Why AES? (DES was broken)
+    ├── AES Structure &amp; Rounds
+    ├── Four Transformations
+    │   ├── SubBytes
+    │   ├── ShiftRows
+    │   ├── MixColumns
+    │   └── AddRoundKey
+    └── AES Key Expansion
+
+📌 CHAPTER 3: Number Theory for Cryptography
+    ├── Fermat's Little Theorem
+    ├── Euler's Theorem &amp; Totient Function
+    ├── Primality Testing
+    └── Chinese Remainder Theorem
+
+📌 CHAPTER 4: Public Key Cryptography
+    ├── Discrete Logarithm Problem
+    ├── Principles of Public Key Systems
+    ├── RSA Algorithm (Complete)
+    └── Security of RSA</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="how-these-topics-connect"><h2 class="chapter-title">🔗 How These Topics Connect</h2>
+<pre class="codebox"><code>WHY MATH IN CRYPTOGRAPHY?
+          │
+          ▼
+Modern encryption = Mathematical problems SO HARD
+that even the fastest computer can't solve them
+          │
+          ├──► Modular Arithmetic → Foundation of everything
+          │
+          ├──► Prime Numbers → RSA's security foundation
+          │
+          ├──► Galois Fields (GF) → AES's internal math
+          │
+          ├──► Euler's Theorem → RSA proof &amp; key generation
+          │
+          └──► Discrete Log Problem → Basis of many crypto systems
+
+AES = Uses GF(2^8) math internally
+RSA = Uses prime numbers + modular arithmetic
+Both = Unbreakable with today's computers (if implemented correctly)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="prerequisites"><h2 class="chapter-title">⚠️ Prerequisites</h2>
+<p>From Unit 1, you should know:</p>
+<ul>
+<li>What encryption/decryption means</li>
+<li>What a key is</li>
+<li>Difference between symmetric and asymmetric encryption (we'll explore this deeply here)</li>
+</ul>
+<p>Don't worry if math sounds scary! I'll explain every concept from absolute scratch with real analogies.</p>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-1-mathematical-foundations"><h2 class="chapter-title">📌 CHAPTER 1: MATHEMATICAL FOUNDATIONS</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="11-why-do-we-need-mathematics"><h3>1.1 — Why Do We Need Mathematics?</h3>
+</section>
+<section class="ebook-section reveal" id="the-story"><h4>The Story</h4>
+<p>Imagine two ancient warriors trying to communicate secretly. They used simple substitution (Caesar cipher) — and we saw how easily it breaks.</p>
+<p>Fast forward to today:</p>
+<ul>
+<li>WhatsApp encrypts <strong>billions</strong> of messages</li>
+<li>Banks protect <strong>trillions</strong> of dollars</li>
+<li>Military systems must be <strong>unbreakable</strong> for decades</li>
+</ul>
+<p>Simple letter-swapping tricks won't work here. We need mathematical problems that are:</p>
+<ul>
+<li><strong>Easy to compute in one direction</strong> (encrypt fast)</li>
+<li><strong>Impossible to reverse</strong> without the key (can't crack)</li>
+</ul>
+<blockquote>💡 <strong>The Big Idea:</strong> Modern cryptography is built on mathematical problems that are <strong>computationally hard</strong> — even the fastest supercomputer can't solve them in reasonable time.</blockquote>
+<p>These problems come from:</p>
+<ul>
+<li><strong>Modular arithmetic</strong> (the foundation)</li>
+<li><strong>Prime number theory</strong> (RSA's backbone)</li>
+<li><strong>Abstract algebra</strong> (AES's backbone)</li>
+</ul>
+<p>Let's build your mathematical understanding step by step!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="12-groups"><h3>1.2 — Groups</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-a-group"><h4>What is a Group?</h4>
+<blockquote>A <strong>Group</strong> is a mathematical system: a set of elements + one operation, following specific rules.</blockquote>
+<blockquote><strong>Real Life Analogy:</strong> Think of a group like a <strong>closed club with rules</strong>:<br>- The club has members (elements)<br>- Members can "combine" (the operation)<br>- Combining always produces another club member (closure)<br>- Specific membership rules must be followed</blockquote>
+<p>Formally, a <strong>Group (G, ★)</strong> is a set G with operation ★ satisfying <strong>4 properties</strong>:</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-4-group-properties-acin"><h4>The 4 Group Properties (ACIN):</h4>
+</section>
+<section class="ebook-section reveal" id="property-1-closure"><h5>Property 1: CLOSURE ✓</h5>
+<p>If a ∈ G and b ∈ G, then a ★ b ∈ G</p>
+<blockquote><strong>Meaning:</strong> Combining any two members ALWAYS gives another member.<br><strong>Analogy:</strong> If you add two even numbers, you always get an even number. Evens are "closed" under addition.<br><br>Example: {even numbers} under addition:<br>2 + 4 = 6 ✓ (still even)<br>4 + 8 = 12 ✓ (still even)</blockquote>
+</section>
+<section class="ebook-section reveal" id="property-2-associativity"><h5>Property 2: ASSOCIATIVITY ✓</h5>
+<p>(a ★ b) ★ c = a ★ (b ★ c) for all a, b, c ∈ G</p>
+<blockquote><strong>Meaning:</strong> Grouping doesn't matter!<br><strong>Analogy:</strong> (2 + 3) + 4 = 2 + (3 + 4) = 9. Doesn't matter which you add first.</blockquote>
+</section>
+<section class="ebook-section reveal" id="property-3-identity-element"><h5>Property 3: IDENTITY ELEMENT ✓</h5>
+<p>There exists e ∈ G such that: a ★ e = e ★ a = a for all a ∈ G</p>
+<blockquote><strong>Meaning:</strong> There's a "do nothing" element.<br><strong>Analogy:</strong> Adding 0 to any number doesn't change it. 0 is the identity for addition.<br><br>- For addition: identity = 0 (a + 0 = a)<br>- For multiplication: identity = 1 (a × 1 = a)</blockquote>
+</section>
+<section class="ebook-section reveal" id="property-4-inverse-element"><h5>Property 4: INVERSE ELEMENT ✓</h5>
+<p>For every a ∈ G, there exists a⁻¹ ∈ G such that: a ★ a⁻¹ = a⁻¹ ★ a = e</p>
+<blockquote><strong>Meaning:</strong> Every element has a "counterpart" that cancels it out.<br><strong>Analogy:</strong> 5 + (-5) = 0. The inverse of 5 (under addition) is -5.<br><br>- For addition: inverse of a is -a<br>- For multiplication: inverse of a is 1/a</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="types-of-groups"><h4>Types of Groups:</h4>
+</section>
+<section class="ebook-section reveal" id="abelian-commutative-group"><h5>Abelian (Commutative) Group:</h5>
+<p>A group where additionally: a ★ b = b ★ a</p>
+<blockquote><strong>Meaning:</strong> Order doesn't matter!<br><strong>Example:</strong> Integers under addition: 3 + 5 = 5 + 3 = 8 ✓</blockquote>
+</section>
+<section class="ebook-section reveal" id="non-abelian-group"><h5>Non-Abelian Group:</h5>
+<p>a ★ b ≠ b ★ a (order matters!)</p>
+<blockquote><strong>Example:</strong> Matrix multiplication: AB ≠ BA in general</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="group-examples-in-cryptography"><h4>Group Examples in Cryptography:</h4>
+<pre class="codebox"><code>GROUP               OPERATION    IDENTITY   INVERSE
+─────────────────────────────────────────────────────
+Integers (ℤ)        Addition     0          -a
+Non-zero rationals  Multiply     1          1/a
+Integers mod n      Addition     0          n-a
+Non-zero mod p      Multiply     1          Modular inverse</code></pre>
+<blockquote>💡 <strong>Why Groups Matter in Crypto:</strong> The set of integers modulo a prime number forms a <strong>group under multiplication</strong>. This group's properties are the foundation of RSA and Diffie-Hellman!</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="13-fields"><h3>1.3 — Fields</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-a-field"><h4>What is a Field?</h4>
+<blockquote>A <strong>Field</strong> is a more powerful structure than a group — it has <strong>TWO operations</strong> (like addition AND multiplication) working together.</blockquote>
+<blockquote><strong>Real Life Analogy:</strong> A group is like a club with ONE activity (tennis). A field is like a club with TWO activities (tennis AND swimming) that are related by specific rules.</blockquote>
+<p>Formally, a <strong>Field (F, +, ×)</strong> is a set with TWO operations satisfying:</p>
+</section>
+<section class="ebook-section reveal" id="a-field-has-these-properties"><h5>A field has these properties:</h5>
+<pre class="codebox"><code>1. (F, +) forms an ABELIAN GROUP
+   - Closure, Associativity, Identity (0), Inverse (-a), Commutativity
+
+2. (F, ×) forms an ABELIAN GROUP (excluding 0)
+   - Closure, Associativity, Identity (1), Inverse (1/a), Commutativity
+
+3. DISTRIBUTIVITY: a × (b + c) = (a × b) + (a × c)
+   (multiplication distributes over addition)</code></pre>
+</section>
+<section class="ebook-section reveal" id="common-examples-of-fields"><h4>Common Examples of Fields:</h4>
+<pre class="codebox"><code>FIELD               ELEMENTS                    NOTATION
+─────────────────────────────────────────────────────────
+Rational numbers    {p/q : q≠0}                 ℚ
+Real numbers        All real numbers            ℝ
+Complex numbers     {a + bi}                    ℂ
+Integers mod prime  {0, 1, 2, ..., p-1}         GF(p) or ℤp</code></pre>
+<blockquote>💡 <strong>Key Insight for Crypto:</strong> We need <strong>finite fields</strong> (fields with limited number of elements) for cryptography because computers work with finite numbers. The most important one is <strong>GF(p)</strong> (Galois Field).</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="14-finite-fields-gfp"><h3>1.4 — Finite Fields: GF(p)</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-a-finite-field"><h4>What is a Finite Field?</h4>
+<blockquote>A <strong>Finite Field</strong> (also called <strong>Galois Field</strong> in honor of mathematician Évariste Galois) is a field with a <strong>finite number of elements</strong>.</blockquote>
+<blockquote><strong>Analogy:</strong> Normal arithmetic on a number line extends forever in both directions. Finite field arithmetic is like arithmetic on a <strong>clock</strong> — it wraps around! The clock goes 1, 2, 3, ... 11, 12, then back to 1. Finite!</blockquote>
+<p>The number of elements in a finite field must be <strong>p^n</strong> where:</p>
+<ul>
+<li>p = a prime number</li>
+<li>n = a positive integer</li>
+</ul>
+<p><strong>Common Finite Fields:</strong></p>
+<ul>
+<li>GF(2) = {0, 1} — 2 elements</li>
+<li>GF(7) = {0, 1, 2, 3, 4, 5, 6} — 7 elements</li>
+<li>GF(2^8) = 256 elements — used in AES!</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="gfp-the-simplest-finite-field"><h4>GF(p) — The Simplest Finite Field</h4>
+<p><strong>GF(p)</strong> = The field of integers modulo a prime number p</p>
+<p><strong>Elements:</strong> {0, 1, 2, 3, ..., p-1}</p>
+<p><strong>Operations:</strong> Addition and multiplication <strong>modulo p</strong></p>
+<p><strong>Example: GF(7) = {0, 1, 2, 3, 4, 5, 6}</strong></p>
+<pre class="codebox"><code>Addition in GF(7):     5 + 4 = 9 mod 7 = 2
+Subtraction in GF(7):  2 - 5 = -3 mod 7 = 4  (since -3 + 7 = 4)
+Multiplication GF(7):  3 × 5 = 15 mod 7 = 1
+Division in GF(7):     3 ÷ 5 = 3 × (5⁻¹) mod 7</code></pre>
+<p>Why is 5⁻¹ mod 7 = 3?<br>Because 5 × 3 = 15 = 2×7 + 1 ≡ 1 (mod 7) ✓<br>So 5⁻¹ = 3 in GF(7)</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="gf28-the-field-used-in-aes"><h4>GF(2^8) — The Field Used in AES</h4>
+<p>AES uses <strong>GF(2^8)</strong>, which has 2^8 = <strong>256 elements</strong>.</p>
+<p>Each element is an <strong>8-bit byte</strong> (0 to 255).</p>
+<p>This field uses:</p>
+<ul>
+<li>Addition = XOR operation (bit by bit)</li>
+<li>Multiplication = Polynomial multiplication modulo an irreducible polynomial</li>
+</ul>
+<blockquote><strong>Why AES uses GF(2^8):</strong> Computers naturally work with bytes (8 bits). GF(2^8) lets us do math on bytes where every result is still a byte — perfect for implementing in hardware/software!</blockquote>
+<p>We'll see how AES uses this when we study MixColumns transformation.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="15-modular-arithmetic"><h3>1.5 — Modular Arithmetic</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-modular-arithmetic"><h4>What is Modular Arithmetic?</h4>
+<blockquote><strong>Modular Arithmetic</strong> = Arithmetic where numbers "wrap around" after reaching a certain value (the modulus).</blockquote>
+<blockquote><strong>The Best Analogy: A Clock! 🕐</strong><br><br>A clock goes: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3...<br><br>It "wraps around" at 12. This is arithmetic modulo 12!<br><br>"What time is it 15 hours after 10 o'clock?"<br>10 + 15 = 25 → 25 mod 12 = 1 → <strong>1 o'clock!</strong></blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="notation-and-basic-definition"><h4>Notation and Basic Definition</h4>
+<p>We write: <strong>a ≡ b (mod n)</strong></p>
+<p>This is read: "a is congruent to b modulo n"</p>
+<p><strong>Meaning:</strong> a and b leave the <strong>same remainder</strong> when divided by n.</p>
+<p><strong>Or equivalently:</strong> n divides (a - b)</p>
+<p><strong>Examples:</strong></p>
+<pre class="codebox"><code>17 ≡ 5 (mod 12)    because 17 - 5 = 12, and 12 divides 12 ✓
+                   or: 17 mod 12 = 5 ✓
+                   
+25 ≡ 1 (mod 12)    because 25 mod 12 = 1 ✓
+                   
+38 ≡ 2 (mod 12)    because 38 mod 12 = 2 ✓
+
+-3 ≡ 4 (mod 7)     because -3 + 7 = 4 (add modulus to make positive)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="modular-arithmetic-operations"><h4>Modular Arithmetic Operations</h4>
+</section>
+<section class="ebook-section reveal" id="addition-a-b-mod-n"><h5>Addition: (a + b) mod n</h5>
+<pre class="codebox"><code>(9 + 7) mod 12 = 16 mod 12 = 4</code></pre>
+</section>
+<section class="ebook-section reveal" id="subtraction-a-b-mod-n"><h5>Subtraction: (a - b) mod n</h5>
+<pre class="codebox"><code>(3 - 8) mod 7 = -5 mod 7 = 2    (add 7: -5 + 7 = 2)</code></pre>
+<p><strong>Rule for negative numbers:</strong> If result is negative, add n repeatedly until positive.</p>
+</section>
+<section class="ebook-section reveal" id="multiplication-a-b-mod-n"><h5>Multiplication: (a × b) mod n</h5>
+<pre class="codebox"><code>(5 × 7) mod 11 = 35 mod 11 = 2   (35 = 3×11 + 2)</code></pre>
+</section>
+<section class="ebook-section reveal" id="exponentiation-ab-mod-n"><h5>Exponentiation: a^b mod n</h5>
+<pre class="codebox"><code>2^10 mod 7 = 1024 mod 7 = 2      (1024 = 146×7 + 2)</code></pre>
+<blockquote>💡 <strong>For large exponents, we don't compute a^b first (it would be astronomically large)!</strong><br>We use <strong>Fast Modular Exponentiation</strong> (repeated squaring).</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="properties-of-modular-arithmetic"><h4>Properties of Modular Arithmetic</h4>
+<p>These are very important for RSA:</p>
+<pre class="codebox"><code>1. ADDITION:
+   (a + b) mod n = ((a mod n) + (b mod n)) mod n
+
+2. MULTIPLICATION:
+   (a × b) mod n = ((a mod n) × (b mod n)) mod n
+
+3. EXPONENTIATION:
+   a^b mod n = ((a mod n)^b) mod n</code></pre>
+<p><strong>Why these matter:</strong><br>You can reduce numbers at each step, keeping them small and manageable.</p>
+<p><strong>Example:</strong></p>
+<pre class="codebox"><code>What is 35^7 mod 13?
+
+35 mod 13 = 9   (so we just need 9^7 mod 13)
+
+9^1 = 9
+9^2 = 81 mod 13 = 3
+9^4 = (9^2)^2 = 3^2 = 9 mod 13
+9^7 = 9^4 × 9^2 × 9^1 = 9 × 3 × 9 = 243 mod 13 = 9
+
+So 35^7 mod 13 = 9</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="multiplicative-inverse-in-modular-arithmetic"><h4>Multiplicative Inverse in Modular Arithmetic</h4>
+<blockquote><strong>Multiplicative Inverse of a (mod n)</strong> = A number b such that: a × b ≡ 1 (mod n)</blockquote>
+<p>We write: b = a⁻¹ (mod n)</p>
+<p><strong>Example:</strong> Find 3⁻¹ mod 7</p>
+<p>We need: 3 × b ≡ 1 (mod 7)</p>
+<p>Try: 3 × 1 = 3, 3 × 2 = 6, 3 × 3 = 9 ≡ 2, 3 × 4 = 12 ≡ 5, 3 × 5 = 15 ≡ 1 ✓</p>
+<p>So 3⁻¹ ≡ 5 (mod 7)</p>
+<p><strong>Verify:</strong> 3 × 5 = 15 = 2×7 + 1 ≡ 1 (mod 7) ✓</p>
+<blockquote><strong>Important:</strong> The multiplicative inverse exists <strong>only when gcd(a, n) = 1</strong> (a and n are coprime)!</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="why-modular-arithmetic-is-perfect-for-cryptography"><h4>Why Modular Arithmetic is Perfect for Cryptography</h4>
+<pre class="codebox"><code>Normal arithmetic:
+5 + 3 = 8 → Clearly related to inputs
+8 - 3 = 5 → Easy to reverse!
+
+Modular arithmetic:
+5 + 3 ≡ 1 (mod 7) → Not obviously related
+1 - 3 mod 7 = -2 mod 7 = 5 → Still reversible IF you know modulus
+
+But EXPONENTIATION in modular arithmetic:
+3^x ≡ ? (mod large prime) → Very hard to reverse!
+This is the Discrete Logarithm Problem — foundation of RSA!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="16-prime-and-relative-prime-numbers"><h3>1.6 — Prime and Relative Prime Numbers</h3>
+</section>
+<section class="ebook-section reveal" id="prime-numbers"><h4>Prime Numbers</h4>
+<blockquote><strong>Prime Number</strong> = A number greater than 1 that is divisible only by 1 and itself.</blockquote>
+<pre class="codebox"><code>Prime numbers: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47...
+
+NOT prime (composite): 4=2×2, 6=2×3, 8=2×4, 9=3×3, 10=2×5...
+
+Special case: 1 is neither prime nor composite</code></pre>
+<blockquote><strong>Analogy:</strong> Prime numbers are like "atoms" of mathematics. Every other number is made by multiplying primes together. Just like everything is made of atoms!</blockquote>
+<p><strong>Fundamental Theorem of Arithmetic:</strong><br>Every integer &gt; 1 can be expressed as a <strong>unique product of primes</strong>:</p>
+<pre class="codebox"><code>12 = 2 × 2 × 3 = 2² × 3
+100 = 2² × 5²
+360 = 2³ × 3² × 5
+1001 = 7 × 11 × 13</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="why-prime-numbers-are-critical-in-cryptography"><h4>Why Prime Numbers are Critical in Cryptography</h4>
+<p>RSA encryption is based on this fact:</p>
+<blockquote><strong>Multiplying two large primes is EASY.</strong><br><strong>Factoring the result back into those primes is EXTREMELY HARD.</strong></blockquote>
+<pre class="codebox"><code>EASY:   1000000007 × 1000000009 = 1000000016000000063
+        (done in microseconds)
+
+HARD:   Given 1000000016000000063, find the two prime factors
+        (could take BILLIONS of years for huge numbers!)</code></pre>
+<p>RSA keys are 2048 or 4096 bits long. The primes used have <strong>hundreds of digits</strong>. Factoring these is currently computationally impossible!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="relative-prime-numbers-coprime"><h4>Relative Prime Numbers (Coprime)</h4>
+<blockquote><strong>Two numbers are Relatively Prime (Coprime)</strong> if their <strong>Greatest Common Divisor (GCD) = 1</strong>.</blockquote>
+<blockquote>They don't need to be prime themselves — they just need to share no common factors.</blockquote>
+<p><strong>Examples:</strong></p>
+<pre class="codebox"><code>gcd(8, 15) = ?
+8  = 2 × 2 × 2
+15 = 3 × 5
+Common factors: none → gcd = 1 → They ARE coprime! ✓
+
+gcd(12, 18) = ?
+12 = 2 × 2 × 3
+18 = 2 × 3 × 3
+Common factors: 2 and 3 → gcd = 6 → NOT coprime ✗
+
+gcd(7, 20) = ?
+7  = 7 (prime)
+20 = 2 × 2 × 5
+Common factors: none → gcd = 1 → Coprime ✓</code></pre>
+<p><strong>Why coprimality matters:</strong></p>
+<ul>
+<li>Multiplicative inverse of a (mod n) exists ONLY if gcd(a, n) = 1</li>
+<li>RSA key generation requires finding primes coprime to certain values</li>
+<li>Euler's theorem (crucial for RSA proof) requires coprime numbers</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="gcd-greatest-common-divisor"><h4>GCD — Greatest Common Divisor</h4>
+<blockquote><strong>GCD(a, b)</strong> = Largest number that divides both a and b</blockquote>
+<p><strong>Methods to find GCD:</strong></p>
+</section>
+<section class="ebook-section reveal" id="method-1-prime-factorization"><h5>Method 1: Prime Factorization</h5>
+<pre class="codebox"><code>gcd(48, 18):
+48 = 2⁴ × 3
+18 = 2 × 3²
+Common: 2¹ × 3¹ = 6
+gcd(48, 18) = 6</code></pre>
+</section>
+<section class="ebook-section reveal" id="method-2-euclidean-algorithm-fast-and-used-in-code"><h5>Method 2: Euclidean Algorithm ⭐ (Fast and used in code)</h5>
+<p>Based on the principle: <strong>gcd(a, b) = gcd(b, a mod b)</strong></p>
+<pre class="codebox"><code>gcd(48, 18):
+gcd(48, 18) = gcd(18, 48 mod 18) = gcd(18, 12)
+gcd(18, 12) = gcd(12, 18 mod 12) = gcd(12, 6)
+gcd(12, 6)  = gcd(6, 12 mod 6)  = gcd(6, 0)
+gcd(6, 0)   = 6
+
+Answer: gcd(48, 18) = 6 ✓</code></pre>
+<p><strong>Step by step:</strong></p>
+<ul>
+<li>Divide larger by smaller, take remainder</li>
+<li>Replace (a, b) with (b, remainder)</li>
+<li>Repeat until remainder = 0</li>
+<li>Last non-zero remainder = GCD</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="17-extended-euclidean-algorithm"><h3>1.7 — Extended Euclidean Algorithm</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-the-extended-euclidean-algorithm-eea"><h4>What is the Extended Euclidean Algorithm (EEA)?</h4>
+<blockquote>The <strong>Extended Euclidean Algorithm</strong> not only finds gcd(a, b) but also finds integers <strong>x and y</strong> such that:<br><br><strong>ax + by = gcd(a, b)</strong><br><br>This is called <strong>Bézout's Identity</strong>.</blockquote>
+<blockquote><strong>Why it matters for cryptography:</strong> When gcd(a, n) = 1, this equation becomes:<br><strong>ax + ny = 1</strong><br>→ ax ≡ 1 (mod n)<br>→ <strong>x = a⁻¹ (mod n)</strong><br><br>This is exactly how we find <strong>modular multiplicative inverse</strong> — crucial for RSA!</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="extended-euclidean-algorithm-step-by-step"><h4>Extended Euclidean Algorithm — Step by Step</h4>
+<p><strong>Goal:</strong> Find gcd(a, b) AND find x, y such that ax + by = gcd(a, b)</p>
+<p><strong>Example:</strong> Find gcd(35, 15) and express it as 35x + 15y</p>
+<p><strong>Forward Pass (Euclidean Algorithm):</strong></p>
+<pre class="codebox"><code>Step 1: 35 = 2 × 15 + 5    (35 divided by 15: quotient 2, remainder 5)
+Step 2: 15 = 3 × 5  + 0    (15 divided by 5: quotient 3, remainder 0)
+
+GCD = 5 (last non-zero remainder)</code></pre>
+<p><strong>Backward Pass (finding x and y):</strong></p>
+<pre class="codebox"><code>From Step 1: 5 = 35 - 2 × 15
+
+So: 35(1) + 15(-2) = 5
+
+x = 1, y = -2
+
+Verify: 35(1) + 15(-2) = 35 - 30 = 5 ✓</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="more-complex-example-finding-modular-inverse"><h4>More Complex Example (Finding Modular Inverse)</h4>
+<p><strong>Problem:</strong> Find 3⁻¹ (mod 11) using Extended Euclidean Algorithm</p>
+<p>We need x such that: 3x ≡ 1 (mod 11)<br>Equivalently: 3x + 11y = 1 → gcd(3, 11) must be 1</p>
+<p><strong>Forward Pass:</strong></p>
+<pre class="codebox"><code>11 = 3 × 3 + 2     (remainder = 2)
+3  = 1 × 2 + 1     (remainder = 1)
+2  = 2 × 1 + 0     (remainder = 0)
+
+GCD = 1 ✓ (so inverse exists)</code></pre>
+<p><strong>Backward Pass:</strong></p>
+<pre class="codebox"><code>From step 2: 1 = 3 - 1 × 2
+From step 1: 2 = 11 - 3 × 3
+
+Substitute:
+1 = 3 - 1 × (11 - 3 × 3)
+1 = 3 - 11 + 3 × 3
+1 = 4 × 3 - 1 × 11
+1 = 3(4) + 11(-1)
+
+So: x = 4, y = -1
+
+Therefore: 3⁻¹ ≡ 4 (mod 11)</code></pre>
+<p><strong>Verify:</strong> 3 × 4 = 12 ≡ 1 (mod 11) ✓</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="tabular-method-for-extended-euclidean-algorithm"><h4>Tabular Method for Extended Euclidean Algorithm</h4>
+<p>There's a cleaner table method:</p>
+<p><strong>Find 17⁻¹ (mod 43)</strong></p>
+<p>Set up table with columns: Quotient, r (remainder), s, t<br>where: s × 17 + t × 43 = r</p>
+<pre class="codebox"><code>Step | Quotient | r  | s  | t
+-----|----------|----|----|----
+0    |    -     | 43 | 0  | 1
+1    |    -     | 17 | 1  | 0
+2    | 43÷17=2  | 9  | -2 | 1    (r = 43 - 2×17 = 9; s = 0 - 2×1 = -2; t = 1 - 2×0 = 1)
+3    | 17÷9=1   | 8  | 3  | -1   (r = 17 - 1×9 = 8; s = 1 - 1×(-2) = 3; t = 0 - 1×1 = -1)
+4    | 9÷8=1    | 1  | -5 | 2    (r = 9 - 1×8 = 1; s = -2 - 1×3 = -5; t = 1 - 1×(-1) = 2)
+5    | 8÷1=8    | 0  | -  | -</code></pre>
+<p>At row where r=1: s = -5</p>
+<p>So: 17⁻¹ ≡ -5 ≡ 38 (mod 43)</p>
+<p><strong>Verify:</strong> 17 × 38 = 646 = 15×43 + 1 ≡ 1 (mod 43) ✓</p>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-2-advanced-encryption-standard-aes"><h2 class="chapter-title">📌 CHAPTER 2: ADVANCED ENCRYPTION STANDARD (AES)</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="21-why-aes-the-story"><h3>2.1 — Why AES? The Story</h3>
+</section>
+<section class="ebook-section reveal" id="des-was-broken"><h4>DES Was Broken</h4>
+<p>By the late 1990s:</p>
+<ul>
+<li>DES was cracked in 22 hours (1998)</li>
+<li>3DES was slow and had 64-bit block size issues</li>
+<li>The world needed a new standard</li>
+</ul>
+<p><strong>In 1997</strong>, NIST (National Institute of Standards and Technology) issued a public challenge:</p>
+<blockquote><em>"Submit a new encryption algorithm to replace DES. It will be publicly evaluated by the entire world's cryptography community."</em></blockquote>
+<p>Over 5 years, 15 algorithms were submitted from around the world. The criteria:</p>
+<ul>
+<li>Security (must withstand all known attacks)</li>
+<li>Efficiency (fast in hardware AND software)</li>
+<li>Flexibility (multiple key sizes)</li>
+<li>Simplicity (easy to implement correctly)</li>
+</ul>
+<p><strong>In 2001</strong>, the winner was announced: <strong>Rijndael</strong> (pronounced "Rhine-doll") — submitted by Belgian cryptographers Joan Daemen and Vincent Rijmen.</p>
+<p>Rijndael became <strong>AES (Advanced Encryption Standard)</strong>.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="22-aes-overview"><h3>2.2 — AES Overview</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Property</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Block size</td><td>128 bits (fixed)</td></tr>
+<tr><td>Key sizes</td><td>128, 192, or 256 bits</td></tr>
+<tr><td>Rounds</td><td>10 (128-bit key), 12 (192-bit), 14 (256-bit)</td></tr>
+<tr><td>Structure</td><td>Substitution-Permutation Network (NOT Feistel!)</td></tr>
+<tr><td>Designer</td><td>Joan Daemen &amp; Vincent Rijmen</td></tr>
+<tr><td>Adopted</td><td>2001</td></tr>
+<tr><td>Status</td><td><strong>Current Standard — Widely Used</strong></td></tr>
+</tbody>
+</table></div>
+<hr>
+</section>
+<section class="ebook-section reveal" id="aes-vs-des-quick-comparison"><h4>AES vs DES Quick Comparison</h4>
+<pre class="codebox"><code>Feature      DES              AES
+──────────────────────────────────────────
+Block size   64 bits          128 bits
+Key size     56 bits          128/192/256
+Rounds       16               10/12/14
+Structure    Feistel          SPN (different!)
+Security     BROKEN           SECURE
+Speed        Fast             Faster than 3DES
+Status       Deprecated       Current Standard</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="23-aes-internal-structure"><h3>2.3 — AES Internal Structure</h3>
+</section>
+<section class="ebook-section reveal" id="the-state-how-aes-sees-data"><h4>The State — How AES Sees Data</h4>
+<p>AES works on a <strong>4×4 matrix of bytes</strong> called the <strong>State</strong>.</p>
+<p>Since AES block = 128 bits = 16 bytes, the state is:</p>
+<pre class="codebox"><code>Input bytes: b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15
+
+Arranged as 4×4 matrix (column by column):
+┌──────────────────────┐
+│ b0  b4  b8  b12      │
+│ b1  b5  b9  b13      │ ← This is the STATE
+│ b2  b6  b10 b14      │
+│ b3  b7  b11 b15      │
+└──────────────────────┘</code></pre>
+<p>Each cell = 1 byte (8 bits) = 1 element of GF(2^8)</p>
+<p>All AES operations transform this 4×4 State matrix.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="aes-round-structure"><h4>AES Round Structure</h4>
+<pre class="codebox"><code>PLAINTEXT (128 bits = 4×4 bytes)
+         │
+    ┌────▼────┐
+    │ Initial │ AddRoundKey (XOR with Key 0)
+    └────┬────┘
+         │
+    ┌────▼────────────────────────────────────┐
+    │  Round 1                                 │
+    │  ┌──────────┐  ┌──────────┐             │
+    │  │ SubBytes  │→ │ ShiftRows│→            │
+    │  └──────────┘  └──────────┘             │
+    │  ┌──────────┐  ┌──────────┐             │
+    │  │MixColumns│→ │AddRoundKey│            │
+    │  └──────────┘  └──────────┘             │
+    └────┬────────────────────────────────────┘
+         │
+    (Repeat for rounds 2 through N-1)
+         │
+    ┌────▼────────────────────────────────────┐
+    │  Final Round (no MixColumns!)            │
+    │  SubBytes → ShiftRows → AddRoundKey      │
+    └────┬────────────────────────────────────┘
+         │
+    CIPHERTEXT (128 bits)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="24-the-four-aes-transformations"><h3>2.4 — The Four AES Transformations</h3>
+</section>
+<section class="ebook-section reveal" id="transformation-1-subbytes-confusion-non-linear-substitution"><h4>Transformation 1: SubBytes (Confusion — Non-linear Substitution)</h4>
+<blockquote><strong>Purpose:</strong> Provides <strong>CONFUSION</strong> — makes the relationship between plaintext and ciphertext complex.</blockquote>
+<p><strong>How it works:</strong></p>
+<ul>
+<li>Each byte in the 4×4 State is replaced by another byte</li>
+<li>Uses a fixed <strong>S-Box</strong> (16×16 lookup table) based on GF(2^8) math</li>
+</ul>
+<p>The AES S-Box is designed using:</p>
+<ol>
+<li>Find the <strong>multiplicative inverse</strong> in GF(2^8)</li>
+<li>Apply an <strong>affine transformation</strong> (bit manipulation)</li>
+</ol>
+<pre class="codebox"><code>BEFORE SubBytes:
+┌────────────────────┐
+│ 19  a0  9a  e0     │
+│ 3d  f4  e6  c6     │
+│ 26  f2  96  68     │
+│ 0a  12  75  d9     │
+└────────────────────┘
+
+AFTER SubBytes (each byte replaced using S-Box):
+┌────────────────────┐
+│ d4  e0  b8  1e     │
+│ 27  bf  b4  41     │
+│ 11  98  5d  52     │
+│ 67  dc  11  19     │
+└────────────────────┘</code></pre>
+<p><strong>The AES S-Box (partial - first few rows):</strong></p>
+<pre class="codebox"><code>    0   1   2   3   4   5   6   7   8   9   a   b   c   d   e   f
+0  63  7c  77  7b  f2  6b  6f  c5  30  01  67  2b  fe  d7  ab  76
+1  ca  82  c9  7d  fa  59  47  f0  ad  d4  a2  af  9c  a4  72  c0
+2  b7  fd  93  26  36  3f  f7  cc  34  a5  e5  f1  71  d8  31  15
+...</code></pre>
+<p><strong>How to look up S-Box:</strong><br>For byte 0x9a (= 1001 1010):</p>
+<ul>
+<li>Row = high nibble = 9 → row 9</li>
+<li>Column = low nibble = a → column a</li>
+<li>Look up value at S-Box[9][a] = ...</li>
+</ul>
+<blockquote><strong>Design Brilliance:</strong> The AES S-box is specifically designed to:<br>- Have NO fixed points (no byte maps to itself)<br>- Resist differential and linear cryptanalysis<br>- Be invertible (for decryption)</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="transformation-2-shiftrows-diffusion-spreading-bytes"><h4>Transformation 2: ShiftRows (Diffusion — Spreading Bytes)</h4>
+<blockquote><strong>Purpose:</strong> Provides <strong>DIFFUSION</strong> — spreads byte influence across columns.</blockquote>
+<p><strong>How it works:</strong></p>
+<ul>
+<li>Row 0: <strong>no shift</strong> (shifted by 0)</li>
+<li>Row 1: <strong>shifted left by 1</strong></li>
+<li>Row 2: <strong>shifted left by 2</strong></li>
+<li>Row 3: <strong>shifted left by 3</strong></li>
+</ul>
+<pre class="codebox"><code>BEFORE ShiftRows:
+┌────────────────────┐
+│ d4  e0  b8  1e     │  Row 0: no shift
+│ 27  bf  b4  41     │  Row 1: shift left 1
+│ 11  98  5d  52     │  Row 2: shift left 2
+│ 67  dc  11  19     │  Row 3: shift left 3
+└────────────────────┘
+
+AFTER ShiftRows:
+┌────────────────────┐
+│ d4  e0  b8  1e     │  (unchanged)
+│ bf  b4  41  27     │  (27 moved to end)
+│ 5d  52  11  98     │  (11 98 moved to end)
+│ 19  67  dc  11     │  (19 moved to front)
+└────────────────────┘</code></pre>
+<blockquote><strong>Why this helps:</strong> A byte in column 0 of row 1 moves to column 3 after ShiftRows, then MixColumns spreads it further. Over multiple rounds, every byte influences every other byte!</blockquote>
+<p><strong>Avalanche Effect in action:</strong> Every input byte eventually affects every output byte after just 2 rounds!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="transformation-3-mixcolumns-diffusion-column-mixing"><h4>Transformation 3: MixColumns (Diffusion — Column Mixing)</h4>
+<blockquote><strong>Purpose:</strong> Provides strong <strong>DIFFUSION</strong> within each column — most mathematically complex part of AES.</blockquote>
+<p><strong>How it works:</strong></p>
+<ul>
+<li>Each column of the State is treated as a polynomial in GF(2^8)</li>
+<li>Multiplied by a fixed polynomial (matrix multiplication in GF(2^8))</li>
+</ul>
+<p><strong>The transformation matrix:</strong></p>
+<pre class="codebox"><code>Each column [a0, a1, a2, a3] is multiplied by:
+┌─────────────────┐
+│ 2  3  1  1      │
+│ 1  2  3  1      │ × column vector  (in GF(2^8)!)
+│ 1  1  2  3      │
+│ 3  1  1  2      │
+└─────────────────┘</code></pre>
+<p><strong>Example calculation:</strong></p>
+<p>For column [d4, bf, 5d, 19]:</p>
+<pre class="codebox"><code>b0 = (2•d4) ⊕ (3•bf) ⊕ (1•5d) ⊕ (1•19)
+b1 = (1•d4) ⊕ (2•bf) ⊕ (3•5d) ⊕ (1•19)
+b2 = (1•d4) ⊕ (1•bf) ⊕ (2•5d) ⊕ (3•19)
+b3 = (3•d4) ⊕ (1•bf) ⊕ (1•5d) ⊕ (2•19)</code></pre>
+<p>(Where • is multiplication in GF(2^8) and ⊕ is XOR)</p>
+<blockquote><strong>Why GF(2^8) math is used:</strong><br>- All results stay within one byte (0-255)<br>- Operations are reversible (needed for decryption)<br>- Provides maximum diffusion across all 4 bytes of a column</blockquote>
+<blockquote>💡 <strong>Key effect:</strong> ONE byte change in input → ALL 4 bytes in that column change after MixColumns. Combined with ShiftRows, one byte input change affects ALL 16 bytes of the State after 2 rounds — perfect avalanche!</blockquote>
+<blockquote>💡 <strong>Note:</strong> MixColumns is <strong>skipped in the final round</strong> of AES. This is because it would add complexity without security benefit (since the last AddRoundKey handles the output).</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="transformation-4-addroundkey-key-mixing"><h4>Transformation 4: AddRoundKey (Key Mixing)</h4>
+<blockquote><strong>Purpose:</strong> Incorporate the secret key into the computation — the only step that involves the key.</blockquote>
+<p><strong>How it works:</strong></p>
+<ul>
+<li>XOR the State with the <strong>Round Key</strong> (a 128-bit key for each round)</li>
+<li>XOR is perfectly reversible (same operation to undo)</li>
+</ul>
+<pre class="codebox"><code>BEFORE AddRoundKey:
+State:     04  e0  48  28
+           66  cb  f8  06
+           81  19  d3  26
+           e5  9a  7a  4c
+
+Round Key: a0  88  23  2a
+           fa  54  a3  6c
+           fe  2c  39  76
+           17  b1  39  05
+
+AFTER AddRoundKey (XOR each byte):
+           a4  68  6b  02
+           9c  9f  5b  6a
+           7f  35  ea  50
+           f2  2b  43  49</code></pre>
+<p><strong>Note:</strong> For decryption, XOR with same key undoes this operation:<br><strong>State XOR Key XOR Key = State</strong> (XOR is its own inverse!)</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="25-aes-key-schedule-key-expansion"><h3>2.5 — AES Key Schedule (Key Expansion)</h3>
+</section>
+<section class="ebook-section reveal" id="how-aes-generates-round-keys"><h4>How AES Generates Round Keys</h4>
+<p>AES needs:</p>
+<ul>
+<li>1 initial key</li>
+<li>10 more round keys (for 128-bit version)</li>
+<li>Total: 11 × 128 bits = 1408 bits of key material</li>
+</ul>
+<p>All from one 128-bit master key!</p>
+<p><strong>Key Expansion process (for 128-bit key):</strong></p>
+<p>The master key = 4 words of 32 bits each (W[0], W[1], W[2], W[3])</p>
+<p>For each new word W[i] (where i ≥ 4):</p>
+<pre class="codebox"><code>If i mod 4 == 0 (start of new round key):
+    W[i] = W[i-4] XOR SubWord(RotWord(W[i-1])) XOR Rcon[i/4]
+
+Else:
+    W[i] = W[i-4] XOR W[i-1]</code></pre>
+<p>Where:</p>
+<ul>
+<li><strong>RotWord:</strong> Rotate the 4 bytes of a word left by 1 byte</li>
+<li>[a0, a1, a2, a3] → [a1, a2, a3, a0]</li>
+<li><strong>SubWord:</strong> Apply AES S-Box to each byte of the word</li>
+<li><strong>Rcon:</strong> Round constant (powers of 2 in GF(2^8))</li>
+<li>Rcon[1] = 01, Rcon[2] = 02, Rcon[3] = 04, Rcon[4] = 08...</li>
+</ul>
+<p><strong>Key Schedule Diagram:</strong></p>
+<pre class="codebox"><code>Master Key: W[0] W[1] W[2] W[3]
+              │    │    │    │
+              └────┼────┼────┼──► Round Key 0 (for initial AddRoundKey)
+                   │    │    │
+W[4] = W[0] XOR g(W[3])
+W[5] = W[1] XOR W[4]
+W[6] = W[2] XOR W[5]
+W[7] = W[3] XOR W[6]
+└─────────────────────────────► Round Key 1
+
+And so on for all 10 round keys...</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="26-aes-decryption"><h3>2.6 — AES Decryption</h3>
+<p>AES decryption applies <strong>inverse transformations</strong> in <strong>reverse order</strong>:</p>
+<pre class="codebox"><code>CIPHERTEXT
+    │
+AddRoundKey (same operation, reversed)
+    │
+For each round (in reverse):
+    ├── InvShiftRows   (shift RIGHT instead of left)
+    ├── InvSubBytes    (use inverse S-box)
+    ├── AddRoundKey
+    └── InvMixColumns  (multiply by inverse matrix)
+    │
+PLAINTEXT</code></pre>
+<p><strong>Note:</strong> AES is NOT a Feistel structure, so decryption uses different (inverse) operations — unlike DES where the same operations could be used with reversed key schedule.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="27-why-aes-is-so-secure"><h3>2.7 — Why AES is So Secure</h3>
+<pre class="codebox"><code>Security Feature          Mechanism Used
+─────────────────────────────────────────────────
+Confusion                 SubBytes (non-linear S-box)
+Diffusion                 ShiftRows + MixColumns
+Key dependence            AddRoundKey (every round!)
+Avalanche effect          After 2 rounds, 1 bit change
+                          affects all 128 bits
+Brute force resistance    2^128 to 2^256 possible keys
+Mathematical hardness     GF(2^8) arithmetic
+Multiple rounds           10-14 rounds of compounding</code></pre>
+<p><strong>Brute force against AES:</strong></p>
+<pre class="codebox"><code>AES-128: 2^128 keys
+= 340,282,366,920,938,463,463,374,607,431,768,211,456 possibilities
+
+Even at 10^18 attempts/second (impossible today):
+Time = 2^128 / 10^18 ≈ 10^20 years
+
+The universe is only 10^10 years old!
+AES-128 is effectively unbreakable by brute force.</code></pre>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-3-number-theory-for-cryptography"><h2 class="chapter-title">📌 CHAPTER 3: NUMBER THEORY FOR CRYPTOGRAPHY</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="31-eulers-totient-function-φ"><h3>3.1 — Euler's Totient Function (φ)</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-eulers-totient-function"><h4>What is Euler's Totient Function?</h4>
+<blockquote><strong>φ(n)</strong> (read "phi of n") = Count of positive integers less than or equal to n that are <strong>coprime</strong> to n (share no common factors with n).</blockquote>
+<blockquote><strong>Analogy:</strong> If n is a town, φ(n) = number of "independent" residents who have nothing in common (no shared membership) with the town's number.</blockquote>
+<p><strong>Examples:</strong></p>
+<pre class="codebox"><code>φ(8) = ?
+Numbers from 1 to 8: 1, 2, 3, 4, 5, 6, 7, 8
+Coprime with 8 (gcd = 1): 1, 3, 5, 7
+φ(8) = 4
+
+φ(7) = ?
+7 is prime! All numbers 1-6 are coprime with 7
+φ(7) = 6
+
+φ(12) = ?
+Numbers 1-12 coprime with 12: 1, 5, 7, 11
+φ(12) = 4</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="formulas-for-eulers-totient"><h4>Formulas for Euler's Totient:</h4>
+</section>
+<section class="ebook-section reveal" id="rule-1-if-p-is-prime"><h5>Rule 1: If p is prime:</h5>
+<p><strong>φ(p) = p - 1</strong></p>
+<pre class="codebox"><code>φ(7) = 6 ✓
+φ(11) = 10 ✓
+φ(13) = 12 ✓</code></pre>
+</section>
+<section class="ebook-section reveal" id="rule-2-if-n-p-q-product-of-two-distinct-primes"><h5>Rule 2: If n = p × q (product of two distinct primes):</h5>
+<p><strong>φ(p×q) = (p-1)(q-1)</strong></p>
+<pre class="codebox"><code>φ(15) = φ(3×5) = (3-1)(5-1) = 2×4 = 8
+
+Verify: Numbers 1-15 coprime with 15: 1,2,4,7,8,11,13,14 → Count = 8 ✓</code></pre>
+<blockquote>💡 <strong>This formula is THE KEY to RSA!</strong><br>In RSA, n = p × q (two secret primes)<br>φ(n) = (p-1)(q-1) is used to generate keys<br>Without knowing p and q, computing φ(n) is as hard as factoring n!</blockquote>
+</section>
+<section class="ebook-section reveal" id="rule-3-multiplicative-property"><h5>Rule 3: Multiplicative property:</h5>
+<p><strong>φ(m×n) = φ(m) × φ(n) if gcd(m,n) = 1</strong></p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="32-eulers-theorem"><h3>3.2 — Euler's Theorem</h3>
+</section>
+<section class="ebook-section reveal" id="the-theorem"><h4>The Theorem</h4>
+<blockquote><strong>Euler's Theorem:</strong> If gcd(a, n) = 1, then:<br><br><strong>a^φ(n) ≡ 1 (mod n)</strong></blockquote>
+<p>In words: "a raised to the power of φ(n), modulo n, always equals 1!"</p>
+<p><strong>Examples:</strong></p>
+<pre class="codebox"><code>n = 7 (prime), φ(7) = 6
+gcd(3, 7) = 1
+
+Euler's theorem: 3^6 ≡ 1 (mod 7)
+
+Let's verify: 3^6 = 729
+729 mod 7 = 729 - 104×7 = 729 - 728 = 1 ✓
+
+
+
+n = 10, φ(10) = 4
+gcd(3, 10) = 1
+
+3^4 = 81
+81 mod 10 = 1 ✓</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="how-rsa-uses-eulers-theorem"><h4>How RSA Uses Euler's Theorem</h4>
+<p>RSA encryption: C = M^e (mod n)<br>RSA decryption: M = C^d (mod n)</p>
+<p>For RSA to work, we need: M^(ed) ≡ M (mod n)</p>
+<p>Using Euler's theorem:</p>
+<pre class="codebox"><code>If ed ≡ 1 (mod φ(n))
+Then ed = 1 + k×φ(n) for some integer k
+So M^(ed) = M^(1 + k×φ(n)) = M × (M^φ(n))^k ≡ M × 1^k = M (mod n) ✓</code></pre>
+<p>This is the mathematical PROOF that RSA works!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="33-fermats-little-theorem"><h3>3.3 — Fermat's Little Theorem</h3>
+</section>
+<section class="ebook-section reveal" id="the-theorem-2"><h4>The Theorem</h4>
+<blockquote><strong>Fermat's Little Theorem:</strong> If p is prime and gcd(a, p) = 1, then:<br><br><strong>a^(p-1) ≡ 1 (mod p)</strong></blockquote>
+<p>This is a special case of Euler's theorem when n = p (prime), since φ(p) = p-1.</p>
+<p><strong>Equivalent form:</strong> a^p ≡ a (mod p) for any integer a</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="examples"><h4>Examples:</h4>
+<pre class="codebox"><code>p = 7, a = 3:
+3^6 ≡ 1 (mod 7)
+3^7 ≡ 3 (mod 7)
+
+Verify 3^7 = 2187
+2187 mod 7 = 2187 - 312×7 = 2187 - 2184 = 3 ✓
+
+p = 13, a = 5:
+5^12 ≡ 1 (mod 13)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="why-fermats-theorem-matters"><h4>Why Fermat's Theorem Matters</h4>
+</section>
+<section class="ebook-section reveal" id="1-computing-modular-inverses"><h5>1. Computing Modular Inverses:</h5>
+<p>If p is prime: a^(p-1) ≡ 1 (mod p)<br>→ a × a^(p-2) ≡ 1 (mod p)<br>→ <strong>a⁻¹ ≡ a^(p-2) (mod p)</strong></p>
+<p>Much simpler than Extended Euclidean for prime moduli!</p>
+<pre class="codebox"><code>Example: Find 3⁻¹ (mod 7)
+3⁻¹ ≡ 3^(7-2) = 3^5 = 243 mod 7 = 5
+
+Verify: 3 × 5 = 15 ≡ 1 (mod 7) ✓</code></pre>
+</section>
+<section class="ebook-section reveal" id="2-primality-testing"><h5>2. Primality Testing:</h5>
+<p>If a^(p-1) ≢ 1 (mod p), then p is definitely NOT prime!<br>(We'll see this in the next section)</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="34-primality-testing"><h3>3.4 — Primality Testing</h3>
+</section>
+<section class="ebook-section reveal" id="why-we-need-primality-testing"><h4>Why We Need Primality Testing</h4>
+<p>RSA requires <strong>very large prime numbers</strong> (hundreds of digits long).</p>
+<p>We can't just divide by every number up to √n — that would take longer than the universe has existed for 2048-bit numbers!</p>
+<p>We need <strong>probabilistic primality tests</strong> — fast algorithms that determine if a number is "probably prime" with very high confidence.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="method-1-trial-division-simple-but-slow"><h4>Method 1: Trial Division (Simple but slow)</h4>
+<p>Test if n is divisible by any prime up to √n.</p>
+<pre class="codebox"><code>Is 97 prime?
+√97 ≈ 9.8
+Test: 97÷2=48.5, 97÷3=32.3, 97÷5=19.4, 97÷7=13.9
+None divide evenly → 97 is prime!</code></pre>
+<p><strong>Problem:</strong> For 1024-bit numbers, √n ≈ 2^512 — impossibly many divisors to check!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="method-2-fermat-primality-test"><h4>Method 2: Fermat Primality Test</h4>
+<p><strong>Based on:</strong> If p is prime, then a^(p-1) ≡ 1 (mod p) for all a coprime to p.</p>
+<p><strong>Algorithm:</strong></p>
+<pre class="codebox"><code>Fermat_Primality_Test(n, k):
+  For i = 1 to k:
+    Pick random a in range [2, n-2]
+    If a^(n-1) mod n ≠ 1:
+      Return "COMPOSITE" (definitely not prime)
+  Return "PROBABLY PRIME"</code></pre>
+<p><strong>Example:</strong></p>
+<p>Is 561 prime? Test with a = 2:</p>
+<pre class="codebox"><code>2^560 mod 561 = ?
+
+Let's check: 561 = 3 × 11 × 17 (it's actually composite!)
+
+Amazingly: 2^560 ≡ 1 (mod 561) !!
+
+So Fermat test with a=2 says "probably prime" — but it's WRONG!</code></pre>
+<p><strong>Problem:</strong> <strong>Carmichael Numbers!</strong></p>
+<p>These are composite numbers that pass the Fermat test for ALL values of a. Example: 561, 1105, 1729...</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="method-3-miller-rabin-primality-test-used-in-practice"><h4>Method 3: Miller-Rabin Primality Test ⭐ (Used in Practice)</h4>
+<p>This is an <strong>improved Fermat test</strong> that also detects Carmichael numbers.</p>
+<p><strong>Key Idea:</strong> Uses additional properties of primes.</p>
+<p><strong>The math behind it:</strong></p>
+<p>If n is prime and n-1 = 2^s × d (write n-1 as a power of 2 times an odd number):</p>
+<p>Then for any a coprime to n, either:</p>
+<ul>
+<li>a^d ≡ 1 (mod n), OR</li>
+<li>a^(2^r × d) ≡ -1 (mod n) for some r in {0, 1, ..., s-1}</li>
+</ul>
+<p>If neither holds, n is composite!</p>
+<p><strong>Algorithm:</strong></p>
+<pre class="codebox"><code>Miller_Rabin(n, k):
+  Write n-1 = 2^s × d (find s and d)
+  
+  For i = 1 to k:
+    Choose random a in [2, n-2]
+    x = a^d mod n
+    
+    If x == 1 or x == n-1: continue to next iteration
+    
+    For r = 1 to s-1:
+      x = x^2 mod n
+      If x == n-1: break to next iteration
+    
+    If x != n-1: return "COMPOSITE"
+  
+  Return "PROBABLY PRIME"</code></pre>
+<p><strong>Error probability:</strong> &lt; 4^(-k) after k iterations</p>
+<ul>
+<li>k=40 iterations: error probability &lt; 4^(-40) ≈ 10^(-24)</li>
+<li>Practically, this is considered certain!</li>
+</ul>
+<p><strong>Example:</strong></p>
+<p>Test if n = 221 is prime using a = 174:</p>
+<pre class="codebox"><code>n - 1 = 220 = 4 × 55 = 2² × 55
+So s = 2, d = 55
+
+x = 174^55 mod 221
+
+174^55 mod 221 = 47
+
+47 ≠ 1 and 47 ≠ 220
+
+r = 1: x = 47^2 mod 221 = 2209 mod 221 = 220 = n-1 ✓
+
+So 221 MIGHT be prime...
+
+(Actually 221 = 13 × 17, so it's composite! But this particular test didn't catch it.
+Running with more values of a would catch it.)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="35-chinese-remainder-theorem-crt"><h3>3.5 — Chinese Remainder Theorem (CRT)</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-the-chinese-remainder-theorem"><h4>What is the Chinese Remainder Theorem?</h4>
+<blockquote><strong>CRT</strong> provides a way to solve systems of <strong>simultaneous modular equations</strong>.</blockquote>
+<blockquote><strong>Historical story:</strong> An ancient Chinese general wanted to count his soldiers without having them stand together. He had them:<br>1. Line up in rows of 3 → 2 left over<br>2. Line up in rows of 5 → 3 left over<br>3. Line up in rows of 7 → 2 left over<br>How many soldiers? CRT solves this!</blockquote>
+<p><strong>The Problem:</strong><br>Given a system of congruences:</p>
+<pre class="codebox"><code>x ≡ r1 (mod m1)
+x ≡ r2 (mod m2)
+x ≡ r3 (mod m3)
+...</code></pre>
+<p>where m1, m2, m3... are pairwise coprime (gcd of any pair = 1).</p>
+<p><strong>CRT guarantees:</strong> There exists a unique solution x in [0, M) where M = m1 × m2 × m3 × ...</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="crt-algorithm"><h4>CRT Algorithm</h4>
+<p><strong>Problem:</strong> Solve:</p>
+<pre class="codebox"><code>x ≡ 2 (mod 3)
+x ≡ 3 (mod 5)
+x ≡ 2 (mod 7)</code></pre>
+<p><strong>Step 1:</strong> M = 3 × 5 × 7 = 105</p>
+<p><strong>Step 2:</strong> Compute Mi = M/mi for each i:</p>
+<pre class="codebox"><code>M1 = 105/3 = 35
+M2 = 105/5 = 21
+M3 = 105/7 = 15</code></pre>
+<p><strong>Step 3:</strong> Compute yi = Mi⁻¹ (mod mi) for each i:</p>
+<pre class="codebox"><code>y1 = 35⁻¹ (mod 3): 35 mod 3 = 2, need 2⁻¹ mod 3 = 2 (since 2×2=4≡1 mod 3) → y1 = 2
+y2 = 21⁻¹ (mod 5): 21 mod 5 = 1, need 1⁻¹ mod 5 = 1 → y2 = 1
+y3 = 15⁻¹ (mod 7): 15 mod 7 = 1, need 1⁻¹ mod 7 = 1 → y3 = 1</code></pre>
+<p><strong>Step 4:</strong> Compute x:</p>
+<pre class="codebox"><code>x = (r1×M1×y1 + r2×M2×y2 + r3×M3×y3) mod M
+x = (2×35×2 + 3×21×1 + 2×15×1) mod 105
+x = (140 + 63 + 30) mod 105
+x = 233 mod 105
+x = 23</code></pre>
+<p><strong>Verify:</strong></p>
+<pre class="codebox"><code>23 mod 3 = 2 ✓
+23 mod 5 = 3 ✓
+23 mod 7 = 2 ✓</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="crt-in-cryptography-rsa-speedup"><h4>CRT in Cryptography (RSA Speedup)</h4>
+<p><strong>CRT makes RSA decryption ~4 times faster!</strong></p>
+<p>In RSA, decryption computes: M = C^d (mod n) where n = p × q</p>
+<p>Using CRT, instead of computing C^d mod n directly:</p>
+<pre class="codebox"><code>Compute:
+Mp = C^d mod p   (smaller modulus → faster!)
+Mq = C^d mod q   (smaller modulus → faster!)
+
+Then combine using CRT to get M mod pq</code></pre>
+<p>Further optimization using Fermat's theorem:</p>
+<pre class="codebox"><code>dp = d mod (p-1)
+dq = d mod (q-1)
+
+Mp = C^dp mod p   (even smaller exponent!)
+Mq = C^dq mod q   (even smaller exponent!)</code></pre>
+<p>This is how RSA is implemented in real software (OpenSSL, etc.) for efficiency.</p>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-4-public-key-cryptography"><h2 class="chapter-title">📌 CHAPTER 4: PUBLIC KEY CRYPTOGRAPHY</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="41-the-key-distribution-problem"><h3>4.1 — The Key Distribution Problem</h3>
+</section>
+<section class="ebook-section reveal" id="why-public-key-cryptography-was-invented"><h4>Why Public Key Cryptography Was Invented</h4>
+<p>With symmetric encryption (AES, DES), both parties need the <strong>same secret key</strong>.</p>
+<p><strong>The Problem:</strong></p>
+<pre class="codebox"><code>Alice wants to send Bob a secure message.
+She needs to share the secret key with Bob first.
+But how?
+
+Option 1: Send key over email → Hacker intercepts email → Key stolen!
+Option 2: Send key by post → Takes too long, might be intercepted
+Option 3: Meet in person → Not practical for internet communication!
+
+This is the KEY DISTRIBUTION PROBLEM.</code></pre>
+<p><strong>Real Scale of the Problem:</strong><br>If 1 million people want to communicate securely with each other:</p>
+<ul>
+<li>Each pair needs a shared key</li>
+<li>Number of keys needed = n(n-1)/2 = 1,000,000 × 999,999 / 2 ≈ <strong>500 billion keys!</strong></li>
+<li>Completely impractical!</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-brilliant-solution-public-key-cryptography-1976"><h4>The Brilliant Solution: Public Key Cryptography (1976)</h4>
+<p>In <strong>1976</strong>, Whitfield Diffie and Martin Hellman published one of the most revolutionary papers in computer science:</p>
+<p><em>"New Directions in Cryptography"</em></p>
+<p><strong>The revolutionary idea:</strong></p>
+<blockquote>What if we have <strong>TWO KEYS</strong> — one public, one private?<br>- <strong>Public Key:</strong> Share with everyone. Used to ENCRYPT.<br>- <strong>Private Key:</strong> Keep absolutely secret. Used to DECRYPT.</blockquote>
+<p><strong>The Magic:</strong></p>
+<ul>
+<li>What you encrypt with public key, ONLY the private key can decrypt</li>
+<li>What you sign with private key, anyone can VERIFY with the public key</li>
+</ul>
+<p>This completely solves the key distribution problem!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="42-the-discrete-logarithm-problem-dlp"><h3>4.2 — The Discrete Logarithm Problem (DLP)</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-dlp"><h4>What is DLP?</h4>
+<blockquote><strong>Discrete Logarithm Problem:</strong> Given a prime p, a generator g, and a value y, find x such that:<br><br><strong>g^x ≡ y (mod p)</strong></blockquote>
+<blockquote><strong>Analogy:</strong> Mix paint colors.<br>- Easy: Mix red paint + blue paint → get purple paint<br>- Hard: Given purple paint → determine exactly how much red and blue was mixed<br><br>Forward direction (exponentiation): <strong>very fast to compute</strong><br>Reverse direction (discrete log): <strong>computationally infeasible</strong> for large numbers!</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="dlp-example"><h4>DLP Example</h4>
+<p><strong>Easy direction (computing power):</strong></p>
+<pre class="codebox"><code>g = 2, x = 10, p = 11
+y = 2^10 mod 11 = 1024 mod 11 = 1024 - 93×11 = 1024 - 1023 = 1
+
+So y = 1
+(Computed in microseconds)</code></pre>
+<p><strong>Hard direction (discrete log):</strong></p>
+<pre class="codebox"><code>Given: g = 2, y = 6, p = 11
+Find x such that: 2^x ≡ 6 (mod 11)
+
+Try x=1: 2^1 = 2
+Try x=2: 2^2 = 4
+Try x=3: 2^3 = 8
+Try x=4: 2^4 = 16 mod 11 = 5
+Try x=5: 2^5 = 32 mod 11 = 10
+Try x=6: 2^6 = 64 mod 11 = 9
+Try x=7: 2^7 = 128 mod 11 = 7
+Try x=8: 2^8 = 256 mod 11 = 3
+Try x=9: 2^9 = 512 mod 11 = 6 ✓
+
+x = 9 is the discrete log.</code></pre>
+<p>For small numbers, brute force works. But for 2048-bit primes, no known efficient algorithm exists!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="dlp-in-diffie-hellman-key-exchange"><h4>DLP in Diffie-Hellman Key Exchange</h4>
+<p><strong>The genius protocol (1976):</strong></p>
+<pre class="codebox"><code>Public knowledge: prime p = 23, generator g = 5
+
+Alice chooses secret: a = 6
+Bob chooses secret:   b = 15
+
+Alice sends: A = g^a mod p = 5^6 mod 23 = 15625 mod 23 = 8
+Bob sends:   B = g^b mod p = 5^15 mod 23 = 30517578125 mod 23 = 19
+
+Alice computes: s = B^a mod p = 19^6 mod 23 = 2
+Bob computes:   s = A^b mod p = 8^15 mod 23 = 2
+
+Both got s = 2! This is the shared secret key!</code></pre>
+<p><strong>Why is this secure?</strong><br>Hacker sees: p=23, g=5, A=8, B=19 (all public)<br>To find s, hacker needs a or b → requires solving Discrete Log Problem!</p>
+<pre class="codebox"><code>Find a such that 5^a ≡ 8 (mod 23) → Computationally infeasible for large p!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="43-principles-of-public-key-cryptosystems"><h3>4.3 — Principles of Public Key Cryptosystems</h3>
+</section>
+<section class="ebook-section reveal" id="requirements-for-a-public-key-system"><h4>Requirements for a Public Key System</h4>
+<p>A public key cryptosystem must satisfy:</p>
+</section>
+<section class="ebook-section reveal" id="1-key-generation"><h5>1. Key Generation</h5>
+<ul>
+<li>Easy to generate a matched key pair (public key, private key)</li>
+<li>Computationally infeasible to derive private key from public key</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="2-encryption"><h5>2. Encryption</h5>
+<ul>
+<li>Easy to encrypt: C = E(PU, M) where PU = public key</li>
+<li>Computationally infeasible to decrypt without private key</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="3-decryption"><h5>3. Decryption</h5>
+<ul>
+<li>Easy to decrypt with private key: M = D(PR, C) where PR = private key</li>
+<li>D(PR, E(PU, M)) = M (correct decryption)</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="4-trapdoor-one-way-function"><h5>4. Trapdoor One-Way Function</h5>
+<ul>
+<li>Easy to compute in forward direction</li>
+<li>Hard to reverse WITHOUT special information (the private key = "trapdoor")</li>
+<li>The trapdoor is the private key!</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="how-public-key-encryption-works"><h4>How Public Key Encryption Works</h4>
+<pre class="codebox"><code>BOB generates:
+┌─────────────────────────────────────────┐
+│ PUBLIC KEY  (PU_bob) → Share with world │
+│ PRIVATE KEY (PR_bob) → Keep SECRET      │
+└─────────────────────────────────────────┘
+
+ALICE wants to send secret to BOB:
+1. Alice gets Bob's public key (PU_bob)
+2. Alice encrypts: C = E(PU_bob, M)
+3. Alice sends C over internet (even if hacker sees C, useless without PR_bob)
+4. Bob decrypts: M = D(PR_bob, C)
+
+HACKER sees: C, PU_bob
+CANNOT get: M (because hacker doesn't have PR_bob)</code></pre>
+</section>
+<section class="ebook-section reveal" id="digital-signature-reverse-use"><h4>Digital Signature (Reverse Use)</h4>
+<pre class="codebox"><code>ALICE wants to SIGN a message (prove it came from her):
+1. Alice encrypts with her PRIVATE KEY: S = E(PR_alice, M)
+2. Alice sends M + S
+3. Anyone can verify: M' = D(PU_alice, S)
+   If M' == M → Signature is valid (only Alice has PR_alice)
+
+This provides: Authentication + Non-repudiation!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="symmetric-vs-asymmetric-encryption"><h4>Symmetric vs Asymmetric Encryption</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Symmetric (AES, DES)</th><th>Asymmetric (RSA)</th></tr></thead>
+<tbody>
+<tr><td>Keys</td><td>One shared secret key</td><td>Two keys (public + private)</td></tr>
+<tr><td>Speed</td><td>Very fast</td><td>Much slower (100-1000×)</td></tr>
+<tr><td>Key distribution</td><td>Difficult problem</td><td>Solved!</td></tr>
+<tr><td>Usage</td><td>Bulk data encryption</td><td>Key exchange, digital signatures</td></tr>
+<tr><td>Key size</td><td>128-256 bits</td><td>2048-4096 bits</td></tr>
+<tr><td>Examples</td><td>AES, DES, 3DES</td><td>RSA, Diffie-Hellman, ECC</td></tr>
+</tbody>
+</table></div>
+<blockquote>💡 <strong>In practice:</strong> Both are used TOGETHER!<br>- RSA encrypts and exchanges a symmetric key<br>- AES then encrypts actual data with that key<br>- This is exactly what HTTPS/TLS does!</blockquote>
+<pre class="codebox"><code>HTTPS Connection:
+1. Browser ←──── Server sends RSA Public Key
+2. Browser generates random AES key
+3. Browser ────► AES key encrypted with RSA public key → Server
+4. Server decrypts AES key using RSA private key
+5. Both sides now have the same AES key
+6. All data encrypted with AES (fast!)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="44-rsa-algorithm"><h3>4.4 — RSA Algorithm</h3>
+</section>
+<section class="ebook-section reveal" id="the-story-of-rsa"><h4>The Story of RSA</h4>
+<p><strong>RSA</strong> was invented by <strong>Ron Rivest, Adi Shamir, and Leonard Adleman</strong> at MIT in <strong>1977</strong>.</p>
+<p>(Interestingly, a British mathematician Clifford Cocks had discovered the same algorithm in 1973 while working for GCHQ — British intelligence — but it was classified top secret until 1997!)</p>
+<p>RSA was the first practical public key cryptosystem and remains the most widely used asymmetric algorithm today.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="rsa-security-foundation"><h4>RSA Security Foundation</h4>
+<p>RSA's security is based on the <strong>Integer Factorization Problem</strong>:</p>
+<blockquote><strong>Given a very large number n = p × q (product of two large primes), find p and q.</strong></blockquote>
+<pre class="codebox"><code>EASY:   p = 61, q = 53
+        n = p × q = 3233
+        (Multiplication: instant)
+
+HARD:   Given n = 3233, find p and q
+        (For small numbers: try divisors)
+        (For 2048-bit n: computationally infeasible!)</code></pre>
+<p>For 2048-bit RSA:</p>
+<ul>
+<li>n has ~617 decimal digits</li>
+<li>Best factoring algorithms would take longer than the universe's age!</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="rsa-algorithm-complete-step-by-step"><h4>RSA Algorithm — Complete Step by Step</h4>
+</section>
+<section class="ebook-section reveal" id="phase-1-key-generation"><h5>PHASE 1: KEY GENERATION</h5>
+<p><strong>Step 1:</strong> Choose two large distinct prime numbers p and q</p>
+<pre class="codebox"><code>Example (small for illustration):
+p = 61
+q = 53</code></pre>
+<blockquote>In real RSA: p and q each have 1024+ bits (309+ decimal digits)!</blockquote>
+<p><strong>Step 2:</strong> Compute n = p × q</p>
+<pre class="codebox"><code>n = 61 × 53 = 3233</code></pre>
+<p>n is the <strong>modulus</strong> — used in both public and private keys.</p>
+<p><strong>Step 3:</strong> Compute Euler's Totient: φ(n) = (p-1)(q-1)</p>
+<pre class="codebox"><code>φ(3233) = (61-1)(53-1) = 60 × 52 = 3120</code></pre>
+<blockquote><strong>Critical:</strong> Keep p, q, and φ(n) SECRET! Once you have n, reveal only n.</blockquote>
+<p><strong>Step 4:</strong> Choose public exponent e such that:</p>
+<ul>
+<li>1 &lt; e &lt; φ(n)</li>
+<li>gcd(e, φ(n)) = 1 (e and φ(n) must be coprime)</li>
+</ul>
+<pre class="codebox"><code>e = 17 (common choice; also 65537 is popular in real RSA)
+gcd(17, 3120) = 1 ✓ (17 is prime and doesn't divide 3120)</code></pre>
+<p><strong>Step 5:</strong> Compute private exponent d such that:</p>
+<ul>
+<li>d × e ≡ 1 (mod φ(n))</li>
+<li>d = e⁻¹ (mod φ(n)) — use Extended Euclidean Algorithm!</li>
+</ul>
+<pre class="codebox"><code>Find d such that: 17d ≡ 1 (mod 3120)
+
+Using Extended Euclidean Algorithm on gcd(17, 3120):
+3120 = 183 × 17 + 9
+17   = 1 × 9 + 8
+9    = 1 × 8 + 1
+8    = 8 × 1 + 0
+
+GCD = 1 ✓
+
+Back substitution:
+1 = 9 - 1×8
+1 = 9 - 1×(17 - 1×9) = 2×9 - 17
+1 = 2×(3120 - 183×17) - 17 = 2×3120 - 366×17 - 17
+1 = 2×3120 - 367×17
+
+So: -367×17 ≡ 1 (mod 3120)
+d = -367 mod 3120 = 3120 - 367 = 2753
+
+Verify: 17 × 2753 = 46801 = 15×3120 + 1 ≡ 1 (mod 3120) ✓
+
+d = 2753</code></pre>
+<p><strong>Step 6:</strong> Keys are ready!</p>
+<pre class="codebox"><code>PUBLIC KEY:  (e, n) = (17, 3233)    ← Share with everyone!
+PRIVATE KEY: (d, n) = (2753, 3233)  ← Keep absolutely secret!
+
+Discard/destroy: p=61, q=53, φ(n)=3120</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="phase-2-encryption"><h5>PHASE 2: ENCRYPTION</h5>
+<p>Anyone who wants to send a message to the key owner:</p>
+<p><strong>Convert message to number M where 0 ≤ M &lt; n</strong></p>
+<pre class="codebox"><code>Example: M = 65 (representing letter 'A' in ASCII... wait, let's use a simple number)
+M = 65</code></pre>
+<p><strong>Encrypt:</strong></p>
+<pre class="codebox"><code>C = M^e mod n
+C = 65^17 mod 3233
+
+(Using fast modular exponentiation)
+C = 2790</code></pre>
+<p>Sender sends C = 2790 over the internet.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="phase-3-decryption"><h5>PHASE 3: DECRYPTION</h5>
+<p>Only the key owner (with private key d) can decrypt:</p>
+<pre class="codebox"><code>M = C^d mod n
+M = 2790^2753 mod 3233
+
+(Using fast modular exponentiation)
+M = 65 ✓</code></pre>
+<p>The original message 65 is recovered!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="rsa-summary-diagram"><h4>RSA Summary Diagram</h4>
+<pre class="codebox"><code>KEY GENERATION:
+Pick p, q (prime) → n = pq → φ(n) = (p-1)(q-1) → Choose e → d = e⁻¹ mod φ(n)
+Public: (e, n) | Private: (d, n)
+
+ENCRYPTION (anyone can do):
+Plaintext M → C = M^e mod n → Ciphertext C
+
+DECRYPTION (only key owner):
+Ciphertext C → M = C^d mod n → Plaintext M
+
+THE MATH PROOF (why it works):
+C^d = (M^e)^d = M^(ed) mod n
+Since ed ≡ 1 (mod φ(n)) and by Euler's theorem M^φ(n) ≡ 1 (mod n):
+M^(ed) = M^(1 + k×φ(n)) = M × (M^φ(n))^k ≡ M × 1 = M (mod n) ✓</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="rsa-for-digital-signature"><h4>RSA for Digital Signature</h4>
+<pre class="codebox"><code>SIGNING (only key owner can do):
+Message M → S = M^d mod n → Signature S
+
+VERIFICATION (anyone can do):
+M' = S^e mod n
+If M' == M → Signature is valid!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="complete-rsa-example-exam-ready"><h4>Complete RSA Example (Exam-Ready)</h4>
+<pre class="codebox"><code>Given: p = 3, q = 11
+Step 1: n = 3 × 11 = 33
+Step 2: φ(n) = (3-1)(11-1) = 2 × 10 = 20
+Step 3: Choose e = 7 (gcd(7, 20) = 1 ✓)
+Step 4: Find d: 7d ≡ 1 (mod 20)
+        7 × 3 = 21 ≡ 1 (mod 20) → d = 3
+
+Public Key:  (7, 33)
+Private Key: (3, 33)
+
+Encrypt M = 2:
+C = 2^7 mod 33 = 128 mod 33 = 128 - 3×33 = 128 - 99 = 29
+C = 29
+
+Decrypt C = 29:
+M = 29^3 mod 33 = 24389 mod 33
+24389 ÷ 33 = 739 remainder 2
+M = 2 ✓</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="45-security-of-rsa"><h3>4.5 — Security of RSA</h3>
+</section>
+<section class="ebook-section reveal" id="how-secure-is-rsa"><h4>How Secure is RSA?</h4>
+<p>RSA's security relies on multiple mathematical hard problems:</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="attack-1-factoring-n-main-attack"><h4>Attack 1: Factoring n (Main Attack)</h4>
+<p>If attacker can factor n = p × q:<br>→ Gets p and q<br>→ Computes φ(n) = (p-1)(q-1)<br>→ Computes d = e⁻¹ mod φ(n)<br>→ Breaks RSA completely!</p>
+<p><strong>Current state:</strong></p>
+<pre class="codebox"><code>Key Size    Security Level    Factoring Difficulty
+─────────────────────────────────────────────────
+512 bits    BROKEN            Factored in hours (1999!)
+768 bits    BROKEN            Factored in 2009
+1024 bits   WEAK              Possibly breakable soon
+2048 bits   SECURE            Safe until ~2030+
+3072 bits   SECURE            Safe until ~2040+
+4096 bits   VERY SECURE       Long-term security</code></pre>
+<p><strong>Recommendation:</strong> Use RSA-2048 minimum, RSA-4096 for sensitive data.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="attack-2-computing-φn-directly"><h4>Attack 2: Computing φ(n) Directly</h4>
+<p>If attacker computes φ(n) without factoring n:<br>→ Can find d = e⁻¹ mod φ(n)</p>
+<p>However, computing φ(n) from n (without knowing p, q) is <strong>equivalent in difficulty to factoring n</strong>. So no shortcut!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="attack-3-computing-d-directly"><h4>Attack 3: Computing d Directly</h4>
+<p>If attacker finds d from (e, n):<br>→ Can decrypt any ciphertext</p>
+<p>This is also computationally equivalent to factoring n for large keys.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="attack-4-chosen-ciphertext-attack-cca"><h4>Attack 4: Chosen Ciphertext Attack (CCA)</h4>
+<p><strong>The Problem:</strong><br>RSA without padding is <strong>deterministic</strong> — same message always produces same ciphertext!</p>
+<pre class="codebox"><code>M = 65 → C = 2790 (always!)
+So attacker can build a dictionary of M→C mappings for common messages!</code></pre>
+<p><strong>Solution: RSA-OAEP (Optimal Asymmetric Encryption Padding)</strong></p>
+<p>Before encrypting, add random padding to M:</p>
+<pre class="codebox"><code>M = "Hello"
+Padded M = random_bytes + "Hello" + more_padding (formatted carefully)
+Now encryption is randomized — same M gives different C each time!</code></pre>
+<p>All modern RSA implementations use OAEP padding.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="attack-5-small-e-attack"><h4>Attack 5: Small e Attack</h4>
+<p>If e is too small (like e = 3) and messages are small:</p>
+<pre class="codebox"><code>If M^3 &lt; n (message cubed is less than n):
+C = M^3 mod n = M^3 (no modular reduction!)
+Then M = cube_root(C) — simple arithmetic, no modular math needed!</code></pre>
+<p><strong>Solution:</strong> Always use e = 65537 (2^16 + 1) — large enough, but still efficient.<br>65537 is prime, large, and has only two 1-bits in binary (efficient computation).</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="attack-6-common-modulus-attack"><h4>Attack 6: Common Modulus Attack</h4>
+<p>Never use the same n with different e values for different users!</p>
+<p>If two users have (e1, n) and (e2, n) with gcd(e1, e2) = 1:<br>An attacker who intercepts the same message M encrypted with both keys can recover M without knowing either private key!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="attack-7-timing-attack-side-channel"><h4>Attack 7: Timing Attack (Side-Channel)</h4>
+<p>By carefully measuring how long RSA decryption takes:</p>
+<ul>
+<li>Different bits of d cause different timing patterns</li>
+<li>Attacker statistically determines d bit by bit</li>
+</ul>
+<p><strong>Solution:</strong> </p>
+<ul>
+<li>Add random delays</li>
+<li>Use Montgomery multiplication (constant-time algorithms)</li>
+<li>This is why cryptographic code is very carefully written!</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="attack-8-quantum-computer-attack"><h4>Attack 8: Quantum Computer Attack</h4>
+<p><strong>Shor's Algorithm</strong> (1994) — a quantum algorithm that can:</p>
+<ul>
+<li>Factor n in polynomial time!</li>
+<li>Break RSA completely!</li>
+</ul>
+<p>If large quantum computers become practical:</p>
+<ul>
+<li>2048-bit RSA broken in hours</li>
+<li>RSA becomes obsolete</li>
+</ul>
+<p><strong>Post-Quantum Cryptography:</strong><br>NIST is standardizing new quantum-resistant algorithms:</p>
+<ul>
+<li>CRYSTALS-Kyber (for key encapsulation)</li>
+<li>CRYSTALS-Dilithium (for digital signatures)</li>
+<li>FALCON</li>
+<li>SPHINCS+</li>
+</ul>
+<p>These will replace RSA when quantum computers mature.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="rsa-security-best-practices"><h4>RSA Security Best Practices</h4>
+<pre class="codebox"><code>✅ DO:
+- Use key size ≥ 2048 bits (4096 for sensitive data)
+- Always use OAEP padding for encryption
+- Use PSS padding for signatures
+- Use e = 65537 (standard choice)
+- Generate p and q independently and randomly
+- Store private key securely (HSM, encrypted)
+- Regularly rotate keys
+
+❌ DON'T:
+- Use e = 3 or very small e values
+- Use same n for multiple users
+- Use RSA for encrypting large data (use AES for data, RSA for key exchange)
+- Use textbook RSA (without padding) in production
+- Reuse key pairs indefinitely
+- Derive p and q from weak random sources</code></pre>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="unit-2-complete-revision-notes"><h2 class="chapter-title">📚 UNIT 2 — COMPLETE REVISION NOTES</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="quick-revision-key-concepts"><h3>⚡ Quick Revision — Key Concepts</h3>
+</section>
+<section class="ebook-section reveal" id="mathematical-foundations"><h4>Mathematical Foundations:</h4>
+<pre class="codebox"><code>GROUP (G, ★): Closure, Associativity, Identity, Inverse
+  + Commutativity = Abelian Group
+
+FIELD (F, +, ×): Two operations, both form groups + Distributivity
+  Finite Field = Field with finite elements = GF(p) or GF(2^n)
+
+GF(p): {0, 1, ..., p-1} with operations mod p
+  Used in RSA key generation calculations
+
+GF(2^8): 256-byte elements, XOR for add, poly mult for multiply
+  Used internally in AES MixColumns!
+
+MODULAR ARITHMETIC:
+  a ≡ b (mod n) means n divides (a-b)
+  (a+b) mod n = ((a mod n) + (b mod n)) mod n
+  Inverse of a (mod n) exists iff gcd(a,n) = 1
+
+PRIMES: Divisible only by 1 and itself
+COPRIME: gcd(a,b) = 1 (no shared factors)
+
+GCD:
+  Euclidean: gcd(a,b) = gcd(b, a mod b) until remainder = 0
+  Extended Euclidean: finds ax + by = gcd(a,b)
+  → Used to find: modular multiplicative inverse (key for RSA!)</code></pre>
+</section>
+<section class="ebook-section reveal" id="aes"><h4>AES:</h4>
+<pre class="codebox"><code>Block: 128 bits (4×4 byte State matrix)
+Keys:  128/192/256 bits → 10/12/14 rounds
+NOT Feistel — uses Substitution-Permutation Network
+
+4 TRANSFORMATIONS (per round):
+  1. SubBytes   → Non-linear substitution using S-Box (CONFUSION)
+  2. ShiftRows  → Rotate rows left (DIFFUSION)
+  3. MixColumns → Matrix multiply in GF(2^8) (DIFFUSION) [skip last round]
+  4. AddRoundKey→ XOR with round key (KEY MIXING)
+
+Key Schedule: 1 master key → 11 round keys via RotWord + SubWord + XOR + Rcon
+
+Security: 2^128 to 2^256 — effectively unbreakable by brute force</code></pre>
+</section>
+<section class="ebook-section reveal" id="number-theory"><h4>Number Theory:</h4>
+<pre class="codebox"><code>Euler's Totient φ(n):
+  φ(p) = p-1 (p prime)
+  φ(pq) = (p-1)(q-1) (p,q distinct primes) ← CRITICAL FOR RSA
+
+Euler's Theorem: a^φ(n) ≡ 1 (mod n)  if gcd(a,n)=1
+
+Fermat's Little Theorem: a^(p-1) ≡ 1 (mod p)  if p prime
+  → Corollary: a^(-1) ≡ a^(p-2) (mod p)
+
+Primality Testing:
+  Trial division: Slow for large numbers
+  Fermat test: Fast but fails for Carmichael numbers
+  Miller-Rabin: Probabilistic, very reliable (used in practice)
+
+CRT: System of congruences x≡ri (mod mi) has unique solution mod M=∏mi
+  Used to speed up RSA decryption by ~4x</code></pre>
+</section>
+<section class="ebook-section reveal" id="public-key-cryptography-rsa"><h4>Public Key Cryptography &amp; RSA:</h4>
+<pre class="codebox"><code>KEY DISTRIBUTION PROBLEM → Solved by Public Key Crypto (Diffie-Hellman, 1976)
+
+DISCRETE LOG PROBLEM (DLP):
+  Given g^x ≡ y (mod p), find x
+  Forward (g^x mod p): EASY
+  Reverse (find x given g^x mod p): HARD → Security basis
+
+RSA KEY GENERATION:
+  1. Pick large primes p, q
+  2. n = pq
+  3. φ(n) = (p-1)(q-1)
+  4. Choose e: 1&lt;e&lt;φ(n), gcd(e,φ(n))=1
+  5. d = e⁻¹ mod φ(n) (Extended Euclidean!)
+  Public: (e,n) | Private: (d,n)
+
+RSA ENCRYPTION:   C = M^e mod n
+RSA DECRYPTION:   M = C^d mod n
+RSA SIGNATURE:    S = M^d mod n
+RSA VERIFY:       M = S^e mod n
+
+SECURITY BASIS: Factoring n = pq (Integer Factorization Problem)
+ATTACKS: Brute force (impractical), small e, no padding, timing, quantum (Shor's)
+BEST PRACTICES: 2048+ bits, OAEP padding, e=65537, random p,q</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="top-interview-questions-with-answers"><h3>🎯 Top Interview Questions with Answers</h3>
+<p><strong>Q1: What is the difference between a Group and a Field?</strong></p>
+<p>A: A Group has one operation satisfying closure, associativity, identity, and inverse. A Field has TWO operations (addition and multiplication), where both form abelian groups (multiplication excluding 0), and multiplication distributes over addition. Examples: Integers under addition form a group; real numbers under +/× form a field.</p>
+<hr>
+<p><strong>Q2: What is GF(2^8) and why does AES use it?</strong></p>
+<p>A: GF(2^8) is a Galois Field with 2^8 = 256 elements (all possible byte values 0-255). AES uses it because computers naturally process bytes (8-bit units). In GF(2^8), addition is XOR (fast bitwise operation) and all multiplication results stay within one byte. This makes AES perfectly suited for hardware and software implementation. Specifically, AES's MixColumns uses GF(2^8) matrix multiplication.</p>
+<hr>
+<p><strong>Q3: Explain Euler's theorem and how it proves RSA works.</strong></p>
+<p>A: Euler's theorem states that if gcd(a,n)=1, then a^φ(n) ≡ 1 (mod n). In RSA, we choose d such that ed ≡ 1 (mod φ(n)), meaning ed = 1 + k×φ(n). When we decrypt: C^d = (M^e)^d = M^(ed) = M^(1+k×φ(n)) = M × (M^φ(n))^k ≡ M × 1 = M (mod n). This mathematically proves that RSA decryption recovers the original message.</p>
+<hr>
+<p><strong>Q4: What is the Discrete Logarithm Problem and which cryptosystems rely on it?</strong></p>
+<p>A: DLP: Given prime p, generator g, and y, find x such that g^x ≡ y (mod p). Forward computation (g^x mod p) is fast; reverse (finding x) is computationally infeasible for large primes. Systems based on DLP: Diffie-Hellman key exchange, ElGamal encryption, DSA (Digital Signature Algorithm), and Elliptic Curve Cryptography.</p>
+<hr>
+<p><strong>Q5: Explain RSA key generation with an example.</strong></p>
+<p>A: (Full process with p=3, q=11, as shown in section 4.4 above.) The critical steps: choose primes p,q; compute n=pq; compute φ(n)=(p-1)(q-1); choose e coprime to φ(n); compute d=e⁻¹ mod φ(n) using Extended Euclidean Algorithm. Public key=(e,n), Private key=(d,n).</p>
+<hr>
+<p><strong>Q6: Why is RSA slow for encrypting large data?</strong></p>
+<p>A: RSA involves modular exponentiation with very large numbers (2048+ bits), which requires hundreds of multiplications of huge integers. AES, by contrast, uses simple XOR, shifts, and lookups on small byte values. RSA is typically 1000× slower than AES. In practice, RSA only encrypts a small symmetric key (e.g., 256-bit AES key), then AES handles the actual data. This is called "hybrid encryption."</p>
+<hr>
+<p><strong>Q7: What are the four transformations in AES and what security property does each provide?</strong></p>
+<p>A: SubBytes — non-linear byte substitution using S-box → provides Confusion. ShiftRows — cyclic left shift of each row → provides Diffusion between columns. MixColumns — matrix multiplication in GF(2^8) → provides strong Diffusion within columns. AddRoundKey — XOR state with round key → provides key mixing (ties ciphertext to the key).</p>
+<hr>
+<p><strong>Q8: What is the Chinese Remainder Theorem and how does it speed up RSA?</strong></p>
+<p>A: CRT states that a system of congruences x≡ri (mod mi) with pairwise coprime moduli has a unique solution mod M=∏mi. In RSA decryption (M = C^d mod n where n=pq), CRT allows computing M mod p and M mod q separately (faster due to smaller moduli), then combining. Combined with reduced exponents dp=d mod (p-1) and dq=d mod (q-1), this gives approximately 4× speedup.</p>
+<hr>
+<p><strong>Q9: What is OAEP and why is it necessary for RSA?</strong></p>
+<p>A: OAEP (Optimal Asymmetric Encryption Padding) adds randomized padding before RSA encryption. Without padding, RSA is deterministic (same message → same ciphertext) and malleable (attacker can manipulate ciphertext in predictable ways). OAEP makes encryption probabilistic (same message gives different ciphertext each time) and provides security against chosen-ciphertext attacks. All modern RSA implementations must use OAEP or similar padding schemes.</p>
+<hr>
+<p><strong>Q10: What would quantum computers do to RSA security?</strong></p>
+<p>A: Shor's Algorithm, running on a large quantum computer, can factor large integers in polynomial time (vs exponential time classically). This would break RSA completely. For 2048-bit RSA, a large quantum computer could factor n in hours. Post-quantum cryptographic algorithms (like CRYSTALS-Kyber, CRYSTALS-Dilithium) are being standardized by NIST to replace RSA in the quantum era.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="most-expected-exam-questions"><h3>📝 Most Expected Exam Questions</h3>
+<ol>
+<li>Explain with example: Group, Abelian Group, Field, Galois Field GF(p)</li>
+<li>Explain modular arithmetic with all four operations and properties</li>
+<li>What is Euler's Totient function? Calculate φ(n) for n=10, 15, 35</li>
+<li>State and prove Fermat's Little Theorem with example</li>
+<li>Explain the Extended Euclidean Algorithm with complete example — find 17⁻¹ (mod 43)</li>
+<li>Describe all four AES transformations with diagrams</li>
+<li>Compare AES with DES (block size, key size, rounds, structure, security)</li>
+<li>What is the Key Distribution Problem? How does public key cryptography solve it?</li>
+<li>Explain RSA key generation, encryption, and decryption with full example (p=3, q=11, e=7)</li>
+<li>What is the Discrete Logarithm Problem? Why is it computationally hard?</li>
+<li>State Chinese Remainder Theorem. Solve: x≡2(mod 3), x≡3(mod 5), x≡2(mod 7)</li>
+<li>Explain Miller-Rabin primality test with algorithm</li>
+<li>What are the security vulnerabilities of RSA? How are they mitigated?</li>
+<li>Why is MixColumns skipped in the last round of AES?</li>
+<li>Explain how the AES key schedule generates round keys</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="practice-questions"><h3>💪 Practice Questions</h3>
+</section>
+<section class="ebook-section reveal" id="basic-level"><h4>Basic Level:</h4>
+<ol>
+<li>Calculate φ(21), φ(36), φ(100)</li>
+<li>Find gcd(48, 36) using Euclidean Algorithm</li>
+<li>Find 5⁻¹ (mod 11) using Fermat's Little Theorem</li>
+<li>Solve: 3^100 mod 7 (use Fermat's theorem!)</li>
+<li>In AES, how many bytes are in the State? How is it organized?</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="medium-level"><h4>Medium Level:</h4>
+<ol>
+<li>RSA: p=5, q=11, e=3. Find d. Encrypt M=9. Decrypt to verify.</li>
+<li>Find 3⁻¹ (mod 17) using Extended Euclidean Algorithm. Show all steps.</li>
+<li>Solve the CRT system: x≡1 (mod 5), x≡2 (mod 7), x≡3 (mod 11)</li>
+<li>Apply Miller-Rabin test to n=341 with a=2. Is it prime?</li>
+<li>For AES SubBytes: if a byte value is 0x53, look up the S-box value. (Row=5, Col=3)</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="advanced-level"><h4>Advanced Level:</h4>
+<ol>
+<li>Prove that RSA decryption works using Euler's theorem.</li>
+<li>Explain why Double RSA (encrypting twice with different public keys) is NOT necessarily more secure.</li>
+<li>Show that Carmichael number 561 passes the Fermat primality test for a=2.</li>
+<li>If RSA uses p=61, q=53, e=17, demonstrate why the same modulus with different e values for two users creates a security vulnerability.</li>
+<li>Calculate the number of 1024-bit primes approximately (use Prime Number Theorem: π(n) ≈ n/ln(n)).</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="scenario-based"><h4>Scenario-Based:</h4>
+<ol>
+<li>A company wants to implement RSA for 1 million users communicating with a central server. Design the key management system. What key size, padding, and protocols should they use?</li>
+<li>An RSA private key is stolen. What does the attacker now know and what can they do? What immediate steps should be taken?</li>
+<li>Compare using RSA-2048 vs AES-256 for encrypting a 1GB file. Which should be used and why?</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="practical-security-exercises"><h3>🛠️ Practical Security Exercises</h3>
+</section>
+<section class="ebook-section reveal" id="exercise-1-rsa-by-hand"><h4>Exercise 1: RSA by Hand</h4>
+<pre class="codebox"><code>p = 7, q = 11
+1. Compute n and φ(n)
+2. Choose e (check gcd condition)
+3. Compute d using Extended Euclidean
+4. Encrypt M = 4
+5. Decrypt to verify</code></pre>
+</section>
+<section class="ebook-section reveal" id="exercise-2-modular-arithmetic-drill"><h4>Exercise 2: Modular Arithmetic Drill</h4>
+<pre class="codebox"><code>Compute:
+a) 7^15 mod 11 (use Fermat's: 7^10 ≡ 1 mod 11, so 7^15 = 7^10 × 7^5)
+b) 2^100 mod 13 (Fermat: 2^12 ≡ 1 mod 13, 100 = 8×12 + 4)
+c) Find 9⁻¹ mod 26 (Extended Euclidean)
+d) Solve: 3x ≡ 7 (mod 11)</code></pre>
+</section>
+<section class="ebook-section reveal" id="exercise-3-aes-trace"><h4>Exercise 3: AES Trace</h4>
+<pre class="codebox"><code>Given State (in hex):
+19 a0 9a e0
+3d f4 e6 c6
+26 f2 96 68
+0a 12 75 d9
+
+1. Apply SubBytes (use S-box)
+2. Apply ShiftRows
+3. Verify avalanche effect: change one byte in original state,
+   trace how many bytes differ after SubBytes + ShiftRows + MixColumns</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="mini-assignment"><h3>🏆 Mini Assignment</h3>
+<p><strong>"Design Your Own RSA System" Project</strong></p>
+<p>Design a mini RSA implementation plan:</p>
+<ul>
+<li><strong>Key Generation:</strong></li>
+<li>Choose p = 23, q = 29</li>
+<li>Compute n, φ(n)</li>
+<li>Choose suitable e (justify your choice)</li>
+<li>Compute d using Extended Euclidean Algorithm (show ALL steps)</li>
+</ul>
+<ul>
+<li><strong>Encrypt a Message:</strong></li>
+<li>Message: Convert "HI" to numbers (H=8, I=9)</li>
+<li>Encrypt each number</li>
+<li>Present the ciphertext</li>
+</ul>
+<ul>
+<li><strong>Decrypt and Verify:</strong></li>
+<li>Decrypt your ciphertext</li>
+<li>Verify you got original numbers back</li>
+</ul>
+<ul>
+<li><strong>Security Analysis:</strong></li>
+<li>How many bits is your n? (Is this secure?)</li>
+<li>What attacks apply to such small RSA?</li>
+<li>What minimum key size would you recommend for real use?</li>
+</ul>
+<ul>
+<li><strong>Write a Report Answering:</strong></li>
+<li>Why can't the same key be used for both encryption and signing?</li>
+<li>What happens if p = q?</li>
+<li>Why must gcd(e, φ(n)) = 1?</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="memory-tricks"><h3>🧠 Memory Tricks</h3>
+<pre class="codebox"><code>🔑 RSA Key Generation Steps: "n(Nice) φ(Forever) ed(Encrypted Daily)"
+   n = pq | φ(n) = (p-1)(q-1) | gcd(e,φ(n))=1 | d = e⁻¹ mod φ(n)
+
+🔑 RSA Formulas: "Encrypt: power e | Decrypt: power d"
+   C = M^e mod n  (e for Encrypt)
+   M = C^d mod n  (d for Decrypt)
+
+🔑 AES Transformations: "Students Should Mix And"
+   S = SubBytes
+   S = ShiftRows
+   M = MixColumns
+   A = AddRoundKey
+
+🔑 AES vs DES:
+   DES: 6, 5, 16 (64-bit block, 56-bit key, 16 rounds)
+   AES: 12, 8, 10 (128-bit block, 128/192/256 key, 10/12/14 rounds)
+
+🔑 Fermat's Little Theorem:
+   "Prime Power Minus One = One" 
+   a^(p-1) ≡ 1 (mod p)
+
+🔑 Euler's Theorem:
+   "a to the phi = 1"
+   a^φ(n) ≡ 1 (mod n)
+
+🔑 Group Properties: "CIA-Inverse"
+   C = Closure
+   I = Identity
+   A = Associativity
+   Inverse
+
+🔑 DLP: "Easy forward, Hard backward"
+   g^x mod p = y → EASY (multiply)
+   Find x from y → HARD (discrete log)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="real-world-use-cases"><h3>🌍 Real-World Use Cases</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Concept</th><th>Real-World Application</th></tr></thead>
+<tbody>
+<tr><td>GF(2^8) arithmetic</td><td>AES MixColumns (inside every TLS connection)</td></tr>
+<tr><td>Modular exponentiation</td><td>RSA encryption in SSL/TLS handshake</td></tr>
+<tr><td>Prime numbers</td><td>RSA key generation for banking, HTTPS</td></tr>
+<tr><td>Extended Euclidean</td><td>Computing RSA private key d</td></tr>
+<tr><td>Euler's Theorem</td><td>Mathematical proof that RSA is correct</td></tr>
+<tr><td>Fermat's Test</td><td>Used in prime generation for RSA keys</td></tr>
+<tr><td>Miller-Rabin</td><td>OpenSSL, Java's BigInteger.isProbablePrime()</td></tr>
+<tr><td>CRT</td><td>Speeding up RSA in OpenSSL, GnuTLS</td></tr>
+<tr><td>DLP (Diffie-Hellman)</td><td>HTTPS key exchange (TLS), Signal Protocol</td></tr>
+<tr><td>AES-128</td><td>WhatsApp, iMessage, WPA2 WiFi</td></tr>
+<tr><td>AES-256</td><td>Military communications, VeraCrypt</td></tr>
+<tr><td>RSA-2048</td><td>Code signing, email (PGP/S/MIME), HTTPS certificates</td></tr>
+<tr><td>Public Key Infra</td><td>SSL certificates for every HTTPS website</td></tr>
+</tbody>
+</table></div>
+<hr>
+<p><em>🎓 End of Unit 2 — You now understand the complete mathematical foundation of modern cryptography, AES internals, and the brilliant RSA system that secures the internet!</em></p>
+<p><em>In Unit 3, we'll explore Hash Functions, Digital Signatures, Key Management, and more advanced security protocols!</em></p>
+</section>
+    </main>
+  </div>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="../script.js"></script>
+</body>
+</html>

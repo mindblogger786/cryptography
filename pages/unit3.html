@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔐 UNIT 3: Message Authentication Codes &amp; Digital Signatures</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="sidebar-toggle" type="button" aria-label="Open sidebar">☰</button>
+    <a class="brand" href="../index.html"><span class="brand-icon">🔐</span><span>Cyber Notes</span></a>
+    <nav class="top-actions">
+      <a class="nav-link " href="unit1.html">Unit 1</a>
+<a class="nav-link " href="unit2.html">Unit 2</a>
+<a class="nav-link active" href="unit3.html">Unit 3</a>
+<a class="nav-link " href="unit4.html">Unit 4</a>
+<a class="nav-link " href="unit5.html">Unit 5</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="sidebar">
+      <div class="sidebar-unit-nav">
+        <a class="unit-nav-btn" href="unit2.html">← Previous Unit</a>
+        <a class="unit-nav-btn primary" href="unit4.html">Next Unit →</a>
+      </div>
+      <p class="sidebar-title">Unit 3 Table of Contents</p>
+      <nav class="toc-list">
+        <a href="#top">Top</a>
+        <a href="#unit-roadmap-what-you-will-learn">🗺️ UNIT ROADMAP — What You Will Learn</a>
+<a href="#how-these-topics-connect">🔗 How These Topics Connect</a>
+<a href="#chapter-1-authentication-fundamentals">📌 CHAPTER 1: AUTHENTICATION FUNDAMENTALS</a>
+<a href="#11-the-story-why-authentication-exists">1.1 — The Story: Why Authentication Exists</a>
+<a href="#a-real-world-crisis">A Real-World Crisis</a>
+<a href="#12-authentication-requirements">1.2 — Authentication Requirements</a>
+<a href="#what-must-an-authentication-system-achieve">What Must an Authentication System Achieve?</a>
+<a href="#threat-1-disclosure">Threat 1: 🎭 Disclosure</a>
+<a href="#threat-2-content-modification">Threat 2: ✏️ Content Modification</a>
+<a href="#threat-3-sequence-modification">Threat 3: 🔄 Sequence Modification</a>
+<a href="#threat-4-timing-modification">Threat 4: ⏱️ Timing Modification</a>
+<a href="#threat-5-source-repudiation-sender-denial">Threat 5: 🎭 Source Repudiation (Sender denial)</a>
+<a href="#threat-6-destination-repudiation-receiver-denial">Threat 6: 🎭 Destination Repudiation (Receiver denial)</a>
+<a href="#summary-of-authentication-requirements">Summary of Authentication Requirements</a>
+<a href="#13-authentication-functions">1.3 — Authentication Functions</a>
+<a href="#three-approaches-to-authentication">Three Approaches to Authentication</a>
+<a href="#approach-1-hash-function-one-way-function">Approach 1: Hash Function (One-Way Function)</a>
+<a href="#approach-2-message-authentication-code-mac-using-shared-key">Approach 2: Message Authentication Code (MAC) — Using Shared Key</a>
+<a href="#approach-3-digital-signature-using-publicprivate-key">Approach 3: Digital Signature — Using Public/Private Key</a>
+<a href="#comparison-of-three-approaches">Comparison of Three Approaches</a>
+<a href="#chapter-2-message-authentication-code-mac">📌 CHAPTER 2: MESSAGE AUTHENTICATION CODE (MAC)</a>
+<a href="#21-what-is-a-mac">2.1 — What is a MAC?</a>
+<a href="#22-how-mac-works-detailed">2.2 — How MAC Works (Detailed)</a>
+<a href="#sending-side">Sending Side:</a>
+<a href="#receiving-side">Receiving Side:</a>
+<a href="#visual-diagram">Visual Diagram:</a>
+<a href="#23-why-mac-is-better-than-just-hashing">2.3 — Why MAC is Better Than Just Hashing</a>
+<a href="#24-mac-security-requirements">2.4 — MAC Security Requirements</a>
+<a href="#1-computation-resistance">1. Computation Resistance</a>
+<a href="#2-uniformity">2. Uniformity</a>
+<a href="#3-key-non-disclosure">3. Key Non-disclosure</a>
+<a href="#4-fixed-output-size">4. Fixed Output Size</a>
+<a href="#25-properties-of-mac-what-mac-provides">2.5 — Properties of MAC (What MAC Provides)</a>
+<a href="#26-hmac-hash-based-message-authentication-code">2.6 — HMAC (Hash-based Message Authentication Code)</a>
+<a href="#what-is-hmac">What is HMAC?</a>
+<a href="#hmac-construction-explained">HMAC Construction Explained</a>
+<a href="#why-hmac-is-secure">Why HMAC is Secure</a>
+<a href="#hmac-in-real-world">HMAC in Real World</a>
+<a href="#27-mac-vs-encryption-vs-digital-signature">2.7 — MAC vs Encryption vs Digital Signature</a>
+<a href="#chapter-3-hash-functions">📌 CHAPTER 3: HASH FUNCTIONS</a>
+<a href="#31-what-is-a-hash-function">3.1 — What is a Hash Function?</a>
+<a href="#the-story">The Story</a>
+<a href="#definition">Definition</a>
+<a href="#32-properties-of-a-cryptographic-hash-function">3.2 — Properties of a Cryptographic Hash Function</a>
+<a href="#property-1-variable-input-length">Property 1: Variable Input Length</a>
+<a href="#property-2-fixed-output-length">Property 2: Fixed Output Length</a>
+<a href="#property-3-efficiency">Property 3: Efficiency</a>
+<a href="#property-4-pre-image-resistance-one-way">Property 4: Pre-image Resistance (One-Way)</a>
+<a href="#property-5-second-pre-image-resistance-weak-collision-resistance">Property 5: Second Pre-image Resistance (Weak Collision Resistance)</a>
+<a href="#property-6-collision-resistance-strong-collision-resistance">Property 6: Collision Resistance (Strong Collision Resistance)</a>
+<a href="#the-6-properties-summarized">The 6 Properties Summarized:</a>
+<a href="#33-birthday-attack-on-hash-functions">3.3 — Birthday Attack on Hash Functions</a>
+<a href="#what-is-the-birthday-problem">What is the Birthday Problem?</a>
+<a href="#the-birthday-paradox-mathematics">The Birthday Paradox Mathematics</a>
+<a href="#birthday-attack-on-hash-functions">Birthday Attack on Hash Functions</a>
+<a href="#practical-birthday-attack">Practical Birthday Attack</a>
+<a href="#how-birthday-attack-affects-security-design">How Birthday Attack Affects Security Design</a>
+<a href="#34-security-of-hash-functions">3.4 — Security of Hash Functions</a>
+<a href="#known-hash-attacks">Known Hash Attacks</a>
+<a href="#1-brute-force-preimage-attack">1. Brute Force / Preimage Attack</a>
+<a href="#2-birthday-attack-collision-attack">2. Birthday Attack (Collision Attack)</a>
+<a href="#3-rainbow-table-attack-on-passwords">3. Rainbow Table Attack (on passwords)</a>
+<a href="#4-length-extension-attack">4. Length Extension Attack</a>
+<a href="#current-status-of-hash-functions">Current Status of Hash Functions</a>
+<a href="#35-secure-hash-algorithm-sha-family">3.5 — Secure Hash Algorithm (SHA) Family</a>
+<a href="#sha-1-now-broken-historical-importance">SHA-1 (Now Broken — Historical Importance)</a>
+<a href="#sha-256-the-current-standard">SHA-256 — The Current Standard ⭐</a>
+<a href="#sha-256-complete-algorithm">SHA-256 Complete Algorithm</a>
+<a href="#step-1-padding">Step 1: Padding</a>
+<a href="#step-2-initial-hash-values-h0-h7">Step 2: Initial Hash Values (H0-H7)</a>
+<a href="#step-3-round-constants-k0-k63">Step 3: Round Constants (K0-K63)</a>
+<a href="#step-4-message-schedule">Step 4: Message Schedule</a>
+<a href="#step-5-compression-function-64-rounds">Step 5: Compression Function (64 Rounds)</a>
+<a href="#step-6-final-hash">Step 6: Final Hash</a>
+<a href="#sha-256-architecture-diagram">SHA-256 Architecture Diagram</a>
+<a href="#sha-512">SHA-512</a>
+<a href="#sha-family-comparison">SHA Family Comparison</a>
+<a href="#chapter-4-digital-signatures">📌 CHAPTER 4: DIGITAL SIGNATURES</a>
+<a href="#41-what-is-a-digital-signature">4.1 — What is a Digital Signature?</a>
+<a href="#the-story-why-we-need-digital-signatures">The Story: Why We Need Digital Signatures</a>
+<a href="#definition-2">Definition</a>
+<a href="#what-a-digital-signature-provides">What a Digital Signature Provides</a>
+<a href="#42-how-digital-signatures-work">4.2 — How Digital Signatures Work</a>
+<a href="#the-core-idea">The Core Idea</a>
+<a href="#digital-signature-step-by-step">Digital Signature: Step-by-Step</a>
+<a href="#signing-done-by-sender">SIGNING (Done by Sender):</a>
+<a href="#verification-done-by-receiver">VERIFICATION (Done by Receiver):</a>
+<a href="#complete-digital-signature-diagram">Complete Digital Signature Diagram</a>
+<a href="#43-elgamal-digital-signature">4.3 — ElGamal Digital Signature</a>
+<a href="#background">Background</a>
+<a href="#mathematical-foundation">Mathematical Foundation</a>
+<a href="#elgamal-key-generation">ElGamal Key Generation</a>
+<a href="#elgamal-signature-generation">ElGamal Signature Generation</a>
+<a href="#elgamal-signature-verification">ElGamal Signature Verification</a>
+<a href="#why-elgamal-verification-works-mathematical-proof">Why ElGamal Verification Works (Mathematical Proof)</a>
+<a href="#critical-security-warning-never-reuse-k">Critical Security Warning: Never Reuse k!</a>
+<a href="#44-digital-signature-standard-dss">4.4 — Digital Signature Standard (DSS)</a>
+<a href="#history-of-dss">History of DSS</a>
+<a href="#dss-vs-rsa-for-signatures">DSS vs RSA for Signatures</a>
+<a href="#dss-system-parameters">DSS System Parameters</a>
+<a href="#dsa-key-generation">DSA Key Generation</a>
+<a href="#dsa-signature-generation">DSA Signature Generation</a>
+<a href="#dsa-signature-verification">DSA Signature Verification</a>
+<a href="#dsa-complete-example">DSA Complete Example</a>
+<a href="#45-proof-of-dsa-signature-algorithm">4.5 — Proof of DSA Signature Algorithm</a>
+<a href="#mathematical-proof-that-dsa-verification-is-correct">Mathematical Proof That DSA Verification is Correct</a>
+<a href="#the-algebraic-steps-in-plain-english">The Algebraic Steps in Plain English:</a>
+<a href="#46-comparison-elgamal-vs-dsa-vs-rsa-signatures">4.6 — Comparison: ElGamal vs DSA vs RSA Signatures</a>
+<a href="#47-digital-signature-applications">4.7 — Digital Signature Applications</a>
+<a href="#unit-3-complete-revision-notes">📚 UNIT 3 — COMPLETE REVISION NOTES</a>
+<a href="#quick-revision-key-concepts">⚡ Quick Revision — Key Concepts</a>
+<a href="#top-interview-questions-with-answers">🎯 Top Interview Questions with Answers</a>
+<a href="#most-expected-exam-questions">📝 Most Expected Exam Questions</a>
+<a href="#practice-questions">💪 Practice Questions</a>
+<a href="#basic-level">Basic Level:</a>
+<a href="#medium-level">Medium Level:</a>
+<a href="#advanced-level">Advanced Level:</a>
+<a href="#scenario-based">Scenario-Based:</a>
+<a href="#practical-security-exercises">🛠️ Practical Security Exercises</a>
+<a href="#exercise-1-hash-analysis">Exercise 1: Hash Analysis</a>
+<a href="#exercise-2-mac-simulation-paper">Exercise 2: MAC Simulation (Paper)</a>
+<a href="#exercise-3-dsa-trace">Exercise 3: DSA Trace</a>
+<a href="#mini-assignment">🏆 Mini Assignment</a>
+<a href="#memory-tricks">🧠 Memory Tricks</a>
+<a href="#real-world-use-cases">🌍 Real-World Use Cases</a>
+      </nav>
+    </aside>
+
+    <main class="reader-main markdown-body">
+      <section class="note-hero reveal" id="top">
+        <p class="eyebrow">Unit 3</p>
+        <h1>🔐 UNIT 3: Message Authentication Codes &amp; Digital Signatures</h1>
+        <p class="hero-text"><em>From Zero to Expert — Your Complete Personal Cybersecurity Masterclass</em></p>
+      </section>
+      <hr>
+<section class="ebook-section reveal" id="unit-roadmap-what-you-will-learn"><h2 class="chapter-title">🗺️ UNIT ROADMAP — What You Will Learn</h2>
+<pre class="codebox"><code>UNIT 3 LEARNING PATH
+=====================
+📌 CHAPTER 1: Authentication Foundations
+    ├── Why Authentication Exists
+    ├── Authentication Requirements
+    ├── Authentication Functions
+    └── Types of Authentication Mechanisms
+
+📌 CHAPTER 2: Message Authentication Code (MAC)
+    ├── What is MAC?
+    ├── How MAC Works
+    ├── MAC Algorithms (HMAC)
+    └── MAC vs Encryption
+
+📌 CHAPTER 3: Hash Functions
+    ├── What is Hashing?
+    ├── Properties of Hash Functions
+    ├── Birthday Attack
+    ├── Security of Hash Functions
+    └── SHA (Secure Hash Algorithm) Family
+        ├── SHA-1
+        ├── SHA-256
+        └── SHA-512
+
+📌 CHAPTER 4: Digital Signatures
+    ├── What is a Digital Signature?
+    ├── Why We Need Digital Signatures
+    ├── How Digital Signatures Work
+    ├── ElGamal Digital Signature
+    ├── DSS (Digital Signature Standard)
+    └── Proof of DSA Algorithm</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="how-these-topics-connect"><h2 class="chapter-title">🔗 How These Topics Connect</h2>
+<pre class="codebox"><code>THE CORE PROBLEM: 
+"How do I know this message is REAL and UNCHANGED?"
+                │
+                ▼
+    ┌───────────┴────────────┐
+    │                        │
+    ▼                        ▼
+WITH KEY (shared secret)   WITHOUT KEY (public)
+    │                        │
+    ▼                        ▼
+   MAC                 Digital Signature
+(Message Auth Code)    (RSA/DSA based)
+    │                        │
+    ▼                        ▼
+Uses: Hash Function     Uses: Hash Function
+      + Secret Key            + Private Key
+
+HASH FUNCTIONS underpin EVERYTHING:
+  ├── MAC uses hash internally (HMAC)
+  ├── Digital Signatures hash the message first
+  ├── Password storage uses hash
+  └── Blockchain uses hash (Bitcoin!)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-1-authentication-fundamentals"><h2 class="chapter-title">📌 CHAPTER 1: AUTHENTICATION FUNDAMENTALS</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="11-the-story-why-authentication-exists"><h3>1.1 — The Story: Why Authentication Exists</h3>
+</section>
+<section class="ebook-section reveal" id="a-real-world-crisis"><h4>A Real-World Crisis</h4>
+<p>Imagine you receive this message on your phone:</p>
+<blockquote><em>"Hi, this is your bank. Your account has been compromised. Please transfer your savings to account 99887766 immediately for safety. — Bank Manager"</em></blockquote>
+<p><strong>Questions racing through your mind:</strong></p>
+<ol>
+<li>Is this really from my bank? <em>(Authentication)</em></li>
+<li>Was this message changed after being sent? <em>(Integrity)</em></li>
+<li>Did the bank actually send this, or can they deny it? <em>(Non-repudiation)</em></li>
+</ol>
+<p>Without answers to these three questions, you can't trust ANY message on the internet!</p>
+<p><strong>Authentication</strong> is the science of answering: <strong>"Is this message REALLY from who it claims to be from, and is it UNCHANGED?"</strong></p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="12-authentication-requirements"><h3>1.2 — Authentication Requirements</h3>
+</section>
+<section class="ebook-section reveal" id="what-must-an-authentication-system-achieve"><h4>What Must an Authentication System Achieve?</h4>
+<p>A complete message authentication system must protect against:</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="threat-1-disclosure"><h4>Threat 1: 🎭 Disclosure</h4>
+<p><strong>What:</strong> Message content revealed to unauthorized parties</p>
+<p><strong>Example:</strong> Your encrypted prescription leaked to competitors</p>
+<p><strong>Solution:</strong> Encryption (confidentiality)</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="threat-2-content-modification"><h4>Threat 2: ✏️ Content Modification</h4>
+<p><strong>What:</strong> Message content altered (additions, deletions, changes)</p>
+<p><strong>Example:</strong> </p>
+<pre class="codebox"><code>Original: "Transfer ₹1,000 to account 12345"
+Modified: "Transfer ₹1,00,000 to account 99999"</code></pre>
+<p><strong>Solution:</strong> MAC or Digital Signature</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="threat-3-sequence-modification"><h4>Threat 3: 🔄 Sequence Modification</h4>
+<p><strong>What:</strong> Messages reordered, replayed, or deleted</p>
+<p><strong>Example:</strong> </p>
+<pre class="codebox"><code>Alice sends: 1. "Buy 100 shares" 2. "Sell 100 shares"
+Hacker replays: 1. "Buy 100 shares" (sent again!)
+Result: Alice unknowingly buys shares twice!</code></pre>
+<p><strong>Solution:</strong> Sequence numbers + timestamps + MAC</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="threat-4-timing-modification"><h4>Threat 4: ⏱️ Timing Modification</h4>
+<p><strong>What:</strong> Messages delayed or replayed at wrong time</p>
+<p><strong>Example:</strong></p>
+<pre class="codebox"><code>Morning: "The market is rising — BUY!"
+(Hacker delays message until market is falling)
+Evening: You receive message and BUY → Lose money!</code></pre>
+<p><strong>Solution:</strong> Timestamps + MAC</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="threat-5-source-repudiation-sender-denial"><h4>Threat 5: 🎭 Source Repudiation (Sender denial)</h4>
+<p><strong>What:</strong> Sender denies having sent a message</p>
+<p><strong>Example:</strong></p>
+<pre class="codebox"><code>Vendor sends: "Price confirmed: ₹5,000 per unit"
+Later vendor says: "I never sent that! Price is ₹50,000"</code></pre>
+<p><strong>Solution:</strong> Digital Signatures (non-repudiation)</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="threat-6-destination-repudiation-receiver-denial"><h4>Threat 6: 🎭 Destination Repudiation (Receiver denial)</h4>
+<p><strong>What:</strong> Receiver denies having received a message</p>
+<p><strong>Example:</strong></p>
+<pre class="codebox"><code>Bank sends: "Your loan is approved"
+Bank later claims: "We never approved any loan"</code></pre>
+<p><strong>Solution:</strong> Digital Signatures + receipts</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="summary-of-authentication-requirements"><h4>Summary of Authentication Requirements</h4>
+<pre class="codebox"><code>REQUIREMENT          PROTECTS AGAINST          MECHANISM
+────────────────────────────────────────────────────────
+Message Integrity    Content modification      MAC / Hash
+Source Authentication Impersonation            MAC / Signature
+Non-repudiation      Sender/receiver denial    Digital Signature
+Replay prevention    Sequence attacks          Timestamps + seqno
+Timeliness           Timing attacks            Timestamps</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="13-authentication-functions"><h3>1.3 — Authentication Functions</h3>
+</section>
+<section class="ebook-section reveal" id="three-approaches-to-authentication"><h4>Three Approaches to Authentication</h4>
+<p>There are three fundamental types of functions used for authentication:</p>
+<pre class="codebox"><code>AUTHENTICATION FUNCTIONS
+├── 1. Hash Functions (no key)
+├── 2. Message Authentication Code — MAC (shared secret key)
+└── 3. Digital Signatures (public/private key pair)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="approach-1-hash-function-one-way-function"><h4>Approach 1: Hash Function (One-Way Function)</h4>
+<blockquote>A <strong>Hash Function</strong> takes input of ANY size and produces a fixed-size "fingerprint" (digest).</blockquote>
+<pre class="codebox"><code>"Hello World" ──► [HASH FUNCTION] ──► 2ef7bde608ce5404e97d5f042f95f89f1c232871
+(11 characters)                        (40 hex chars = 160 bits = fixed size!)
+
+"Hello World!" ──► [HASH FUNCTION] ──► d3486ae9136e7856bc42212385ea797094475802
+(12 characters)                        (completely different!)</code></pre>
+<p><strong>Key Properties:</strong></p>
+<ul>
+<li>Same input ALWAYS gives same output</li>
+<li>Tiny input change → completely different output (avalanche!)</li>
+<li>Can NOT reverse the hash back to input</li>
+<li>Very fast to compute</li>
+</ul>
+<p><strong>Authentication Use:</strong></p>
+<pre class="codebox"><code>Sender sends: [Message + Hash(Message)]
+Receiver:     Compute Hash(received message)
+              Compare with received hash
+              If match → Message not tampered ✓
+              If different → TAMPERED! ✗</code></pre>
+<p><strong>Problem:</strong> What if hacker changes BOTH the message AND its hash? You can't tell!</p>
+<p><strong>Solution:</strong> Use a KEY → leads to MAC</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="approach-2-message-authentication-code-mac-using-shared-key"><h4>Approach 2: Message Authentication Code (MAC) — Using Shared Key</h4>
+<blockquote>A <strong>MAC</strong> is like a hash function but uses a <strong>shared secret key</strong>.</blockquote>
+<p>Only someone with the key can create a valid MAC. If the MAC matches, message is authentic.</p>
+<pre class="codebox"><code>Sender:   MAC = MAC_function(Key, Message)
+          Sends: [Message + MAC]
+
+Receiver: Compute: MAC' = MAC_function(Key, Message_received)
+          Compare MAC' with received MAC
+          If match → Authentic ✓ (only key-holder could create this MAC)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="approach-3-digital-signature-using-publicprivate-key"><h4>Approach 3: Digital Signature — Using Public/Private Key</h4>
+<blockquote>Uses <strong>asymmetric key pair</strong> — proves identity without sharing a secret key.</blockquote>
+<pre class="codebox"><code>Sender signs:     S = Sign(Private_Key, Hash(Message))
+Sends:            [Message + S]
+
+Receiver verifies: H = Verify(Public_Key, S) = Hash(Message)?
+                   If H matches Hash(message) → Authentic ✓</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="comparison-of-three-approaches"><h4>Comparison of Three Approaches</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Hash Only</th><th>MAC</th><th>Digital Signature</th></tr></thead>
+<tbody>
+<tr><td>Key used</td><td>None</td><td>Shared secret</td><td>Private/Public key pair</td></tr>
+<tr><td>Authentication</td><td>❌ (no key = anyone can fake)</td><td>✅ (key holders only)</td><td>✅ (private key holder only)</td></tr>
+<tr><td>Non-repudiation</td><td>❌</td><td>❌ (both parties have key)</td><td>✅ (only signer has private key)</td></tr>
+<tr><td>Speed</td><td>Fastest</td><td>Fast</td><td>Slower</td></tr>
+<tr><td>Example</td><td>MD5, SHA</td><td>HMAC-SHA256</td><td>RSA-SHA256, ECDSA</td></tr>
+<tr><td>Used for</td><td>Integrity only</td><td>Integrity + Auth</td><td>Integrity + Auth + Non-repudiation</td></tr>
+</tbody>
+</table></div>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-2-message-authentication-code-mac"><h2 class="chapter-title">📌 CHAPTER 2: MESSAGE AUTHENTICATION CODE (MAC)</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="21-what-is-a-mac"><h3>2.1 — What is a MAC?</h3>
+<blockquote><strong>MAC (Message Authentication Code)</strong> = A short fixed-size value computed from a message AND a secret key, used to verify both the <strong>integrity</strong> and <strong>authenticity</strong> of a message.</blockquote>
+<blockquote><strong>Real Life Analogy:</strong> Imagine a <strong>wax seal</strong> on a medieval letter.<br>- The king puts his unique wax seal on every letter<br>- Only the king has the royal seal stamp<br>- Any recipient can visually verify the seal<br>- If the seal is broken/different → message was tampered with<br>- If the seal matches → message is genuine from the king<br><br>The wax seal = MAC<br>The king's stamp = Secret Key<br>Verifying the seal = MAC verification</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="22-how-mac-works-detailed"><h3>2.2 — How MAC Works (Detailed)</h3>
+</section>
+<section class="ebook-section reveal" id="sending-side"><h4>Sending Side:</h4>
+<pre class="codebox"><code>Step 1: Sender and Receiver SHARE a secret key K
+        (exchanged securely beforehand)
+
+Step 2: Sender computes:
+        MAC_value = MAC(K, Message)
+
+Step 3: Sender transmits:
+        [Message || MAC_value]
+        (|| means "concatenated with")</code></pre>
+</section>
+<section class="ebook-section reveal" id="receiving-side"><h4>Receiving Side:</h4>
+<pre class="codebox"><code>Step 4: Receiver receives: [Message* || MAC*]
+        (* means "potentially modified by attacker")
+
+Step 5: Receiver computes:
+        MAC_value' = MAC(K, Message*)
+
+Step 6: Receiver compares:
+        If MAC_value' == MAC*  → Message authentic and unmodified ✓
+        If MAC_value' ≠  MAC*  → ALERT! Message tampered or fake ✗</code></pre>
+</section>
+<section class="ebook-section reveal" id="visual-diagram"><h4>Visual Diagram:</h4>
+<pre class="codebox"><code>SENDER:                          RECEIVER:
+         Secret Key K                      Secret Key K
+              │                                 │
+Message ──────┤                    Message* ────┤
+              ▼                                 ▼
+         [MAC Function]               [MAC Function]
+              │                                 │
+         MAC_value ────────────►  Compare ◄── MAC_value'
+                                     │
+                         ┌───────────┴──────────┐
+                         │                       │
+                    MAC Match             MAC Mismatch
+                    Authentic! ✓          Tampered! ✗</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="23-why-mac-is-better-than-just-hashing"><h3>2.3 — Why MAC is Better Than Just Hashing</h3>
+<pre class="codebox"><code>WITHOUT MAC (just hash):
+Hacker intercepts [Message + Hash(Message)]
+Hacker modifies message to Message'
+Hacker recomputes Hash(Message') = Hash'
+Hacker sends [Message' + Hash'] ← You can't tell it was changed!
+
+WITH MAC (hash + secret key):
+Hacker intercepts [Message + MAC(K, Message)]
+Hacker modifies message to Message'
+Hacker CANNOT compute MAC(K, Message') ← Doesn't have key K!
+Hacker sends [Message' + (same old MAC)] ← Verification FAILS!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="24-mac-security-requirements"><h3>2.4 — MAC Security Requirements</h3>
+<p>A MAC function must satisfy:</p>
+</section>
+<section class="ebook-section reveal" id="1-computation-resistance"><h5>1. Computation Resistance</h5>
+<p>Given pairs (Mi, MAC(K, Mi)), it should be computationally infeasible to compute MAC(K, M) for any new message M.</p>
+</section>
+<section class="ebook-section reveal" id="2-uniformity"><h5>2. Uniformity</h5>
+<p>MAC values should be uniformly distributed — no bias.</p>
+</section>
+<section class="ebook-section reveal" id="3-key-non-disclosure"><h5>3. Key Non-disclosure</h5>
+<p>From observed (Message, MAC) pairs, attacker cannot determine key K.</p>
+</section>
+<section class="ebook-section reveal" id="4-fixed-output-size"><h5>4. Fixed Output Size</h5>
+<p>Always produces fixed-length output regardless of input length.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="25-properties-of-mac-what-mac-provides"><h3>2.5 — Properties of MAC (What MAC Provides)</h3>
+<pre class="codebox"><code>✅ Message Integrity — detects any modification
+✅ Message Authentication — proves message from key-holder
+✅ Replay Detection — with sequence numbers/timestamps
+❌ Confidentiality — MAC doesn't encrypt! Use encryption separately.
+❌ Non-repudiation — both parties have same key, either could have created MAC</code></pre>
+<blockquote>💡 <strong>Important Misunderstanding:</strong> MAC ≠ Encryption!<br><br>MAC authenticates a message but does NOT hide it.<br>The message travels in PLAINTEXT with a MAC tag attached.<br>For privacy + authentication: ENCRYPT the message, THEN apply MAC.</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="26-hmac-hash-based-message-authentication-code"><h3>2.6 — HMAC (Hash-based Message Authentication Code)</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-hmac"><h4>What is HMAC?</h4>
+<blockquote><strong>HMAC</strong> = A specific, standardized way to build a MAC using a cryptographic hash function.</blockquote>
+<p>HMAC was designed because naive ways of combining keys with hash functions have weaknesses:</p>
+<p><strong>Naive approach (WRONG):</strong></p>
+<pre class="codebox"><code>MAC = Hash(Key || Message)  ← Vulnerable to length extension attack!
+MAC = Hash(Message || Key)  ← Vulnerable to birthday attack!</code></pre>
+<p><strong>HMAC (CORRECT):</strong></p>
+<pre class="codebox"><code>HMAC(K, M) = Hash((K ⊕ opad) || Hash((K ⊕ ipad) || M))</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="hmac-construction-explained"><h4>HMAC Construction Explained</h4>
+<p><strong>Constants:</strong></p>
+<pre class="codebox"><code>ipad = 0x36 repeated (inner padding) = 00110110 00110110 ...
+opad = 0x5C repeated (outer padding) = 01011100 01011100 ...
+B = block size of hash function (64 bytes for SHA-256)</code></pre>
+<p><strong>Step 1:</strong> Prepare the key</p>
+<pre class="codebox"><code>If |K| &gt; B:  K = Hash(K)  (hash the key if too long)
+If |K| &lt; B:  K = K || 0x00...  (pad with zeros if too short)
+Result: B-byte key</code></pre>
+<p><strong>Step 2:</strong> Create inner key and outer key</p>
+<pre class="codebox"><code>K_ipad = K XOR ipad  (XOR key with inner padding)
+K_opad = K XOR opad  (XOR key with outer padding)</code></pre>
+<p><strong>Step 3:</strong> Compute HMAC</p>
+<pre class="codebox"><code>HMAC(K, M) = Hash(K_opad || Hash(K_ipad || M))</code></pre>
+<p><strong>Visually:</strong></p>
+<pre class="codebox"><code>               K ──────────────────────┐
+               │                       │
+           XOR ipad                XOR opad
+               │                       │
+               ▼                       │
+         [K_ipad || M]                 │
+               │                       │
+          [Hash Function]              │
+               │                       │
+          Inner Hash H1                │
+               │                       │
+               └──────────────► [K_opad || H1]
+                                       │
+                                [Hash Function]
+                                       │
+                                  HMAC Output</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="why-hmac-is-secure"><h4>Why HMAC is Secure</h4>
+<ol>
+<li><strong>Two-level hashing</strong> prevents length extension attacks</li>
+<li><strong>Different keys (ipad/opad)</strong> for inner and outer hash</li>
+<li><strong>Security reduces to hash function security</strong> — proven mathematically</li>
+<li>If hash function is secure → HMAC is secure</li>
+<li>Resistant to birthday attacks (we'll explain this soon)</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="hmac-in-real-world"><h4>HMAC in Real World</h4>
+<pre class="codebox"><code>USAGE                    ALGORITHM         OUTPUT SIZE
+─────────────────────────────────────────────────────
+TLS 1.2 (HTTPS)         HMAC-SHA256       32 bytes
+API Authentication      HMAC-SHA256       32 bytes
+JWT Tokens (web apps)   HMAC-SHA256       32 bytes
+Git commit signing      HMAC-SHA1         20 bytes
+AWS API signatures      HMAC-SHA256       32 bytes
+IPsec VPN              HMAC-SHA256/384   32/48 bytes</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="27-mac-vs-encryption-vs-digital-signature"><h3>2.7 — MAC vs Encryption vs Digital Signature</h3>
+<pre class="codebox"><code>GOAL             USE              HOW
+──────────────────────────────────────────────────────────
+Privacy only     Encryption       AES-CBC, AES-GCM
+Integrity only   Hash             SHA-256
+Auth + Integrity MAC              HMAC-SHA256
+Auth + Non-rep   Digital Sig      RSA-SHA256, ECDSA
+All three        Authenticated    AES-GCM or
+                 Encryption       Encrypt-then-MAC</code></pre>
+<blockquote>💡 <strong>Golden Rule in Cryptography:</strong><br>"Encrypt-then-MAC" — First encrypt the message, then MAC the ciphertext.<br>This provides BOTH confidentiality AND authentication.</blockquote>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-3-hash-functions"><h2 class="chapter-title">📌 CHAPTER 3: HASH FUNCTIONS</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="31-what-is-a-hash-function"><h3>3.1 — What is a Hash Function?</h3>
+</section>
+<section class="ebook-section reveal" id="the-story"><h4>The Story</h4>
+<p>You have a library of 1 million books. You need to know instantly if any book has been changed even by one word.</p>
+<p>Checking all million books word by word = impractical!</p>
+<p><strong>Solution:</strong> Create a "fingerprint" of each book — a short summary that uniquely represents its content. If the book changes even slightly, the fingerprint changes completely!</p>
+<p>This is exactly what a <strong>hash function</strong> does with data.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="definition"><h4>Definition</h4>
+<blockquote>A <strong>Hash Function H</strong> takes an input (message) of <strong>arbitrary length</strong> and produces an output (hash/digest) of <strong>fixed length</strong>.</blockquote>
+<pre class="codebox"><code>H: {0,1}* → {0,1}^n
+
+Any input      Fixed n-bit output</code></pre>
+<p><strong>Examples:</strong></p>
+<pre class="codebox"><code>"Hello" ──────────────► a4ab0108e2b976efbe4b8f3...  (SHA-256, 64 hex chars)
+"Hello!" ─────────────► 334d016f755cd6dc58c53a8...  (completely different!)
+"The entire content    
+ of this 1000-page 
+ book..."  ────────────► 7f83b1657ff1fc53b92dc18...  (still 64 hex chars!)</code></pre>
+<hr>
+<blockquote><strong>Analogy: Human Fingerprint 🖐️</strong><br><br>- Every person has unique fingerprints<br>- Short compact representation of a whole person<br>- You can't reconstruct the person from fingerprints<br>- Even identical twins have different fingerprints<br>- Quick to take, impossible to reverse<br><br>Similarly, hash = digital fingerprint of data!</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="32-properties-of-a-cryptographic-hash-function"><h3>3.2 — Properties of a Cryptographic Hash Function</h3>
+<p>For a hash function to be <strong>cryptographically secure</strong>, it MUST satisfy these 6 properties:</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="property-1-variable-input-length"><h4>Property 1: Variable Input Length</h4>
+<p><strong>H can accept any size input</strong> — a single byte or a terabyte file.</p>
+<pre class="codebox"><code>H("A") = some hash  ← 1 byte input
+H(1GB_movie_file)  ← 1,073,741,824 bytes input → same length hash!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="property-2-fixed-output-length"><h4>Property 2: Fixed Output Length</h4>
+<p><strong>H always produces the same size output</strong> regardless of input.</p>
+<pre class="codebox"><code>SHA-256: always produces 256 bits (32 bytes = 64 hex characters)
+SHA-512: always produces 512 bits (64 bytes = 128 hex characters)
+MD5:     always produces 128 bits (16 bytes = 32 hex characters)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="property-3-efficiency"><h4>Property 3: Efficiency</h4>
+<p><strong>H(M) must be easy and fast to compute</strong> for any message M.</p>
+<p>If hashing were slow, downloading + verifying a file would take forever!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="property-4-pre-image-resistance-one-way"><h4>Property 4: Pre-image Resistance (One-Way)</h4>
+<p><strong>Given hash h, it must be computationally infeasible to find M such that H(M) = h.</strong></p>
+<blockquote><strong>Analogy:</strong> You can easily grind a diamond into dust. But you cannot reconstruct the original diamond from the dust!<br><br>Forward: Diamond → Dust (easy, fast)<br>Reverse: Dust → Diamond (impossible)</blockquote>
+<pre class="codebox"><code>Given: h = "a4ab0108e2b97..."
+Find: M such that SHA-256(M) = h
+
+Brute force: Try all possible M values
+With SHA-256: 2^256 possibilities → Universe age × many times</code></pre>
+<p><strong>Why it matters:</strong></p>
+<pre class="codebox"><code>Passwords stored as hashes:
+Database stores: Hash("mypassword123") = "5e8ff9bf55ba3508199d22e984129be6..."
+Even if database is stolen, attacker can't reverse hash to get "mypassword123"!
+
+(Unless they use brute force / rainbow tables — discussed later)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="property-5-second-pre-image-resistance-weak-collision-resistance"><h4>Property 5: Second Pre-image Resistance (Weak Collision Resistance)</h4>
+<p><strong>Given M1, it must be computationally infeasible to find M2 ≠ M1 such that H(M1) = H(M2).</strong></p>
+<pre class="codebox"><code>Given: Message = "Pay ₹1000 to Ravi"
+       Hash = "abc123..."
+
+Find: Another message that hashes to "abc123..."
+
+Example attack goal: 
+  Find "Pay ₹1,00,000 to Hacker" that gives same hash "abc123..."
+  Then substitute message — receiver thinks hash is valid!</code></pre>
+<p>This must be impossible for a secure hash function.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="property-6-collision-resistance-strong-collision-resistance"><h4>Property 6: Collision Resistance (Strong Collision Resistance)</h4>
+<p><strong>It must be computationally infeasible to find ANY two messages M1 ≠ M2 such that H(M1) = H(M2).</strong></p>
+<blockquote><strong>Important distinction:</strong><br>- Second pre-image: Attacker FIXED M1, tries to find M2<br>- Collision: Attacker finds ANY pair (M1, M2) — MORE flexibility!</blockquote>
+<blockquote><strong>Analogy:</strong> <br>Second pre-image: "Find someone else with YOUR fingerprint" (very hard)<br>Collision: "Find ANY two people with the SAME fingerprint" (still hard, but more possible)</blockquote>
+<pre class="codebox"><code>Collision exists theoretically (always — infinite inputs, finite outputs)
+but must be:
+- Computationally infeasible to FIND
+- Not practically achievable in reasonable time
+
+MD5 COLLISION FOUND! (not secure for security use)
+SHA-1 COLLISION FOUND! (not secure for security use)
+SHA-256: No collision found yet ← Still SECURE</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-6-properties-summarized"><h4>The 6 Properties Summarized:</h4>
+<pre class="codebox"><code>PROPERTY               DESCRIPTION               SECURITY GOAL
+──────────────────────────────────────────────────────────────
+Variable input         Any input length          Flexibility
+Fixed output           Same output length        Predictability
+Efficiency             Fast to compute           Practicality
+Pre-image resistance   Can't reverse hash        Password security
+2nd pre-image resist.  Can't find M2 given M1   Signature security
+Collision resistance   Can't find any M1=M2      Integrity security</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="33-birthday-attack-on-hash-functions"><h3>3.3 — Birthday Attack on Hash Functions</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-the-birthday-problem"><h4>What is the Birthday Problem?</h4>
+<p>Before understanding the birthday attack, let's understand the famous <strong>Birthday Paradox</strong>:</p>
+<blockquote><strong>Question:</strong> How many people do you need in a room before there's a 50% chance that TWO of them share the same birthday?</blockquote>
+<blockquote><strong>Intuitive guess:</strong> About 183 (half of 365)</blockquote>
+<blockquote><strong>Actual answer:</strong> Only <strong>23 people!</strong> 🎂</blockquote>
+<p>This seems wrong! Let's understand why...</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-birthday-paradox-mathematics"><h4>The Birthday Paradox Mathematics</h4>
+<p><strong>Why does it work?</strong></p>
+<p>Instead of asking "does someone share MY birthday?", ask "does ANYONE share birthday with ANYONE ELSE?"</p>
+<p>With 23 people, there are <strong>23 × 22 / 2 = 253 possible pairs</strong> to check!</p>
+<p>Each pair has a 1/365 chance of matching. With 253 pairs:</p>
+<pre class="codebox"><code>Probability of NO match = (364/365)^253 ≈ 0.499
+Probability of match = 1 - 0.499 ≈ 0.501 = 50%!</code></pre>
+<p><strong>General formula:</strong><br>For n items and m possible values, collision probability ≈ 50% when n ≈ <strong>1.17 × √m</strong></p>
+<pre class="codebox"><code>m = 365 days, need n ≈ 1.17 × √365 ≈ 22.3 ≈ 23 people ✓</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="birthday-attack-on-hash-functions"><h4>Birthday Attack on Hash Functions</h4>
+<p><strong>Now apply to hashing:</strong></p>
+<p>If hash output is n bits, there are <strong>2^n</strong> possible hash values.</p>
+<p><strong>Brute force attack</strong> to find a pre-image: needs <strong>2^n</strong> trials (try every possible input)</p>
+<p><strong>Birthday attack</strong> to find a COLLISION: needs only <strong>2^(n/2)</strong> trials!</p>
+<pre class="codebox"><code>HASH SIZE    BRUTE FORCE        BIRTHDAY ATTACK
+─────────────────────────────────────────────────
+128-bit MD5  2^128 ops          2^64 ops ← FEASIBLE! (broken!)
+160-bit SHA1 2^160 ops          2^80 ops ← Becoming feasible (broken!)
+256-bit SHA2 2^256 ops          2^128 ops ← Still secure
+512-bit SHA3 2^512 ops          2^256 ops ← Very secure</code></pre>
+<p><strong>Why 2^(n/2)?</strong><br>Same birthday paradox math: with 2^(n/2) random messages, probability of two having the same hash ≈ 50%.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="practical-birthday-attack"><h4>Practical Birthday Attack</h4>
+<p><strong>Goal:</strong> Create a collision for MD5 (128-bit → 2^64 operations)</p>
+<pre class="codebox"><code>Generate 2^64 variations of "Legitimate Contract"
+Generate 2^64 variations of "Fraudulent Contract"
+Find pair where Hash(Legitimate) = Hash(Fraudulent)
+
+With today's computers:
+2^64 ≈ 18 quintillion operations
+At 10 billion ops/second → ~58 years
+
+BUT with distributed computing, GPU clusters → HOURS!</code></pre>
+<p><strong>Real MD5 Collision (demonstrated 2004):</strong></p>
+<pre class="codebox"><code>Two different inputs that produce SAME MD5 hash:
+d131dd02c5e6eec4693d9a0698aff95c 2fcab58712467eab4004583eb8fb7f89
+55ad340609f4b30283e488832571415a 085125e8f7cdc99fd91dbdf280373c5b
+d8823e3156348f5bae6dacd436c919c6
+dd53e2b487da03fd02396306d248cda0
+e99f33420f577ee8ce54b67080a80d1e c69821bcb6a8839396f9652b6ff72a70
+
+↕ different from ↕
+
+d131dd02c5e6eec4693d9a0698aff95c 2fcab50712467eab4004583eb8fb7f89
+55ad340609f4b30283e4888325f1415a 085125e8f7cdc99fd91dbd7280373c5b
+d8823e3156348f5bae6dacd436c919c6
+dd53e2b487da03fd02396306d248cda0
+e99f33420f577ee8ce54b67080280d1e c69821bcb6a8839396f965ab6ff72a70
+
+Both produce the SAME MD5 hash!</code></pre>
+<p>This is why MD5 is <strong>broken for security purposes</strong>.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="how-birthday-attack-affects-security-design"><h4>How Birthday Attack Affects Security Design</h4>
+<p><strong>Consequence:</strong> A hash function with n-bit output provides only <strong>n/2 bits of collision resistance</strong>.</p>
+<p><strong>So to achieve 128-bit security level, you need a 256-bit hash!</strong></p>
+<pre class="codebox"><code>SECURITY LEVEL    REQUIRED HASH SIZE
+─────────────────────────────────────
+80-bit            160-bit hash (SHA-1 — no longer recommended!)
+112-bit           224-bit hash
+128-bit           256-bit hash (SHA-256 ← Current standard)
+192-bit           384-bit hash
+256-bit           512-bit hash (SHA-512)</code></pre>
+<p>This is why NIST deprecated SHA-1 (birthday attack needs only 2^80 operations) and moved to SHA-256.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="34-security-of-hash-functions"><h3>3.4 — Security of Hash Functions</h3>
+</section>
+<section class="ebook-section reveal" id="known-hash-attacks"><h4>Known Hash Attacks</h4>
+</section>
+<section class="ebook-section reveal" id="1-brute-force-preimage-attack"><h5>1. Brute Force / Preimage Attack</h5>
+<ul>
+<li>Try random inputs until one hashes to the target value</li>
+<li>Difficulty: 2^n for n-bit hash</li>
+<li>Mitigation: Use large hash (SHA-256 minimum)</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="2-birthday-attack-collision-attack"><h5>2. Birthday Attack (Collision Attack)</h5>
+<ul>
+<li>Find any two inputs with same hash</li>
+<li>Difficulty: 2^(n/2)</li>
+<li>Mitigation: Use large hash (256-bit minimum)</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="3-rainbow-table-attack-on-passwords"><h5>3. Rainbow Table Attack (on passwords)</h5>
+<p><strong>What:</strong> Precomputed table of (hash → password) pairs</p>
+<pre class="codebox"><code>Rainbow Table (precomputed):
+Hash("password")   = "5f4dcc3b5aa765d61d83..." → "password"
+Hash("123456")     = "e10adc3949ba59abbe56..." → "123456"
+Hash("admin")      = "21232f297a57a5a743894..." → "admin"
+...
+(billions of entries)</code></pre>
+<p>Attacker steals password hashes → looks up table → instant passwords!</p>
+<p><strong>Defense: Password Salting!</strong></p>
+<pre class="codebox"><code>Salt = random unique value per user (e.g., "xK9#mL2")
+
+Stored: salt + Hash(salt + password)
+= "xK9#mL2" + Hash("xK9#mL2" + "password")
+= "xK9#mL2" + "8a4c7f3..."
+
+Rainbow table is USELESS because table was built without the salt!
+Attacker must rebuild table for EACH user's unique salt → impossible!</code></pre>
+</section>
+<section class="ebook-section reveal" id="4-length-extension-attack"><h5>4. Length Extension Attack</h5>
+<ul>
+<li>Against hash constructions like Hash(key || message)</li>
+<li>If H(M) is known, attacker can compute H(M || extra) without knowing M</li>
+<li><strong>HMAC specifically designed to prevent this!</strong></li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="current-status-of-hash-functions"><h4>Current Status of Hash Functions</h4>
+<pre class="codebox"><code>HASH FUNCTION  OUTPUT   STATUS           NOTES
+─────────────────────────────────────────────────────────────
+MD5            128-bit  ❌ BROKEN         Collisions found easily
+SHA-1          160-bit  ❌ BROKEN         Collision found 2017
+SHA-224        224-bit  ⚠️  DEPRECATED    Too small per birthday
+SHA-256        256-bit  ✅ SECURE         Current standard
+SHA-384        384-bit  ✅ SECURE         High security apps
+SHA-512        512-bit  ✅ VERY SECURE    Maximum security
+SHA-3 (Keccak) 224-512  ✅ SECURE         New design, backup standard
+BLAKE2         256-512  ✅ VERY SECURE    Fast, modern</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="35-secure-hash-algorithm-sha-family"><h3>3.5 — Secure Hash Algorithm (SHA) Family</h3>
+</section>
+<section class="ebook-section reveal" id="sha-1-now-broken-historical-importance"><h4>SHA-1 (Now Broken — Historical Importance)</h4>
+<p><strong>Designed by:</strong> NSA  <br><strong>Published:</strong> 1995  <br><strong>Output:</strong> 160 bits (40 hex characters)  <br><strong>Status:</strong> BROKEN (collision found February 2017 by Google CWI)</p>
+<p><strong>SHA-1 Overview:</strong></p>
+<ul>
+<li>Processes message in 512-bit blocks</li>
+<li>80 rounds of operations</li>
+<li>Uses logical functions, shifts, additions</li>
+<li>Output: 5 × 32-bit words = 160 bits</li>
+</ul>
+<p><strong>SHA-1 Algorithm (Simplified):</strong></p>
+<pre class="codebox"><code>Step 1: PADDING
+  Message padded to length ≡ 448 (mod 512)
+  Append bit '1'
+  Append '0' bits
+  Append 64-bit representation of original message length
+  Final length: multiple of 512 bits
+
+Step 2: INITIALIZE hash values (fixed constants):
+  H0 = 67452301 (hex)
+  H1 = EFCDAB89
+  H2 = 98BADCFE
+  H3 = 10325476
+  H4 = C3D2E1F0
+
+Step 3: PROCESS each 512-bit block:
+  Split block into 16 × 32-bit words W0...W15
+  Expand to 80 words using:
+    Wt = ROTL(1, W(t-3) XOR W(t-8) XOR W(t-14) XOR W(t-16))
+  
+  Initialize a, b, c, d, e = H0, H1, H2, H3, H4
+
+  For t = 0 to 79:
+    Temp = ROTL(5, a) + F(t, b, c, d) + e + Wt + Kt
+    e = d; d = c; c = ROTL(30, b); b = a; a = Temp
+
+  Update: H0+=a, H1+=b, H2+=c, H3+=d, H4+=e
+
+Step 4: OUTPUT: H0 || H1 || H2 || H3 || H4 = 160 bits</code></pre>
+<p><strong>Round Functions F(t) in SHA-1:</strong></p>
+<pre class="codebox"><code>t = 0-19:   F = (b AND c) OR ((NOT b) AND d)    K = 5A827999
+t = 20-39:  F = b XOR c XOR d                    K = 6ED9EBA1
+t = 40-59:  F = (b AND c) OR (b AND d) OR (c AND d)  K = 8F1BBCDC
+t = 60-79:  F = b XOR c XOR d                    K = CA62C1D6</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="sha-256-the-current-standard"><h4>SHA-256 — The Current Standard ⭐</h4>
+<p><strong>Designed by:</strong> NSA  <br><strong>Published:</strong> 2001 (part of SHA-2 family)  <br><strong>Output:</strong> 256 bits (64 hex characters)  <br><strong>Status:</strong> ✅ SECURE — Current Standard</p>
+<p><strong>SHA-256 is used in:</strong></p>
+<ul>
+<li>Bitcoin (proof of work)</li>
+<li>TLS 1.3 certificates</li>
+<li>Code signing (macOS, Windows)</li>
+<li>Git (file integrity, switching from SHA-1)</li>
+<li>Password hashing (bcrypt internally uses it)</li>
+<li>AWS, Google Cloud APIs</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="sha-256-complete-algorithm"><h4>SHA-256 Complete Algorithm</h4>
+</section>
+<section class="ebook-section reveal" id="step-1-padding"><h5>Step 1: Padding</h5>
+<pre class="codebox"><code>Original message: M (any length)
+
+1. Append bit '1' after message
+2. Append '0' bits until length ≡ 448 (mod 512)
+3. Append original message length as 64-bit big-endian integer
+
+Final padded message: multiple of 512 bits</code></pre>
+<p><strong>Example:</strong></p>
+<pre class="codebox"><code>"abc" = 3 bytes = 24 bits
+
+After padding:
+01100001 01100010 01100011 1  (message + 1-bit)
+00000...0                     (zero padding to 448 bits)
+00000000 00000000 ... 011000  (64-bit length = 24)
+= 512 bits total</code></pre>
+</section>
+<section class="ebook-section reveal" id="step-2-initial-hash-values-h0-h7"><h5>Step 2: Initial Hash Values (H0-H7)</h5>
+<p>SHA-256 uses <strong>8 initial hash values</strong> — first 32 bits of fractional parts of square roots of first 8 primes:</p>
+<pre class="codebox"><code>H0 = 6a09e667  (from √2)
+H1 = bb67ae85  (from √3)
+H2 = 3c6ef372  (from √5)
+H3 = a54ff53a  (from √7)
+H4 = 510e527f  (from √11)
+H5 = 9b05688c  (from √13)
+H6 = 1f83d9ab  (from √17)
+H7 = 5be0cd19  (from √19)</code></pre>
+<blockquote>💡 <strong>Why these values?</strong> Using fractional parts of square roots ensures these are "nothing up my sleeve numbers" — no one chose them for backdoor purposes, they come directly from mathematics!</blockquote>
+</section>
+<section class="ebook-section reveal" id="step-3-round-constants-k0-k63"><h5>Step 3: Round Constants (K0-K63)</h5>
+<p>64 constants — first 32 bits of fractional parts of cube roots of first 64 primes:</p>
+<pre class="codebox"><code>K[0]  = 428a2f98   K[1]  = 71374491   K[2]  = b5c0fbcf
+K[3]  = e9b5dba5   K[4]  = 3956c25b   K[5]  = 59f111f1
+...
+K[63] = c67178f2</code></pre>
+</section>
+<section class="ebook-section reveal" id="step-4-message-schedule"><h5>Step 4: Message Schedule</h5>
+<p>For each 512-bit block, create 64 words W[0..63]:</p>
+<pre class="codebox"><code>W[i] = block_word[i]                    for i = 0 to 15 (original 16 words)
+
+W[i] = σ1(W[i-2]) + W[i-7] + σ0(W[i-15]) + W[i-16]   for i = 16 to 63</code></pre>
+<p>Where:</p>
+<pre class="codebox"><code>σ0(x) = ROTR²(x) XOR ROTR¹⁸(x) XOR SHR³(x)
+σ1(x) = ROTR¹⁷(x) XOR ROTR¹⁹(x) XOR SHR¹⁰(x)
+
+ROTR^n = rotate right by n bits
+SHR^n  = shift right by n bits</code></pre>
+</section>
+<section class="ebook-section reveal" id="step-5-compression-function-64-rounds"><h5>Step 5: Compression Function (64 Rounds)</h5>
+<pre class="codebox"><code>Initialize working variables:
+a,b,c,d,e,f,g,h = H0,H1,H2,H3,H4,H5,H6,H7
+
+For i = 0 to 63:
+    T1 = h + Σ1(e) + Ch(e,f,g) + K[i] + W[i]
+    T2 = Σ0(a) + Maj(a,b,c)
+    
+    h = g
+    g = f
+    f = e
+    e = d + T1
+    d = c
+    c = b
+    b = a
+    a = T1 + T2
+
+Update hash values:
+H0 = H0 + a
+H1 = H1 + b
+H2 = H2 + c
+H3 = H3 + d
+H4 = H4 + e
+H5 = H5 + f
+H6 = H6 + g
+H7 = H7 + h</code></pre>
+<p><strong>The Functions Used:</strong></p>
+<pre class="codebox"><code>Ch(e,f,g)   = (e AND f) XOR ((NOT e) AND g)
+              "Choose" — if e=1, output f; if e=0, output g
+
+Maj(a,b,c)  = (a AND b) XOR (a AND c) XOR (b AND c)
+              "Majority" — output most common bit
+
+Σ0(a) = ROTR²(a) XOR ROTR¹³(a) XOR ROTR²²(a)
+Σ1(e) = ROTR⁶(e) XOR ROTR¹¹(e) XOR ROTR²⁵(e)</code></pre>
+</section>
+<section class="ebook-section reveal" id="step-6-final-hash"><h5>Step 6: Final Hash</h5>
+<p>After processing all blocks:</p>
+<pre class="codebox"><code>Final Hash = H0 || H1 || H2 || H3 || H4 || H5 || H6 || H7
+           = 8 × 32 bits = 256 bits</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="sha-256-architecture-diagram"><h4>SHA-256 Architecture Diagram</h4>
+<pre class="codebox"><code>                    512-bit Message Block
+                           │
+              ┌────────────▼───────────────┐
+              │     Message Schedule        │
+              │   W[0]...W[63] generated    │
+              └────────────┬───────────────┘
+                           │
+    H0-H7 ───────────────► │
+    (Initial/Previous)     ▼
+                    ┌─────────────┐
+                    │  a b c d    │ ◄── 8 working variables
+                    │  e f g h    │
+                    └──────┬──────┘
+                           │
+                    ┌──────▼──────┐
+                    │  Round 0    │ ◄── W[0], K[0]
+                    └──────┬──────┘
+                           │
+                    ┌──────▼──────┐
+                    │  Round 1    │ ◄── W[1], K[1]
+                    └──────┬──────┘
+                          ...
+                    ┌──────▼──────┐
+                    │  Round 63   │ ◄── W[63], K[63]
+                    └──────┬──────┘
+                           │
+                    ┌──────▼──────┐
+                    │  Add to H0-H7│ (modular addition)
+                    └──────┬──────┘
+                           │
+                  Updated H0-H7
+                  (input to next block
+                   or final output)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="sha-512"><h4>SHA-512</h4>
+<p><strong>Designed for:</strong> 64-bit systems (faster on 64-bit hardware)  <br><strong>Output:</strong> 512 bits  <br><strong>Differences from SHA-256:</strong></p>
+<pre class="codebox"><code>FEATURE          SHA-256              SHA-512
+─────────────────────────────────────────────────
+Word size        32-bit words         64-bit words
+Block size       512 bits             1024 bits
+Hash output      256 bits             512 bits
+Rounds           64                   80
+Initial values   √ of primes 2-19     √ of primes 2-19 (64-bit)
+Round constants  64 constants         80 constants</code></pre>
+<p><strong>Used in:</strong> High-security applications, some cryptocurrencies, digital certificates</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="sha-family-comparison"><h4>SHA Family Comparison</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Algorithm</th><th>Output</th><th>Block</th><th>Rounds</th><th>Speed</th><th>Security</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>MD5</td><td>128-bit</td><td>512-bit</td><td>64</td><td>Fast</td><td>❌ Broken</td><td>Deprecated</td></tr>
+<tr><td>SHA-1</td><td>160-bit</td><td>512-bit</td><td>80</td><td>Fast</td><td>❌ Broken</td><td>Deprecated</td></tr>
+<tr><td>SHA-224</td><td>224-bit</td><td>512-bit</td><td>64</td><td>Fast</td><td>⚠️ Weak</td><td>Avoid</td></tr>
+<tr><td>SHA-256</td><td>256-bit</td><td>512-bit</td><td>64</td><td>Fast</td><td>✅ Secure</td><td>Standard</td></tr>
+<tr><td>SHA-384</td><td>384-bit</td><td>1024-bit</td><td>80</td><td>Medium</td><td>✅ Secure</td><td>High security</td></tr>
+<tr><td>SHA-512</td><td>512-bit</td><td>1024-bit</td><td>80</td><td>Slower</td><td>✅ Very Secure</td><td>Max security</td></tr>
+<tr><td>SHA-3</td><td>Variable</td><td>Variable</td><td>24</td><td>Medium</td><td>✅ Secure</td><td>Alternative</td></tr>
+</tbody>
+</table></div>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-4-digital-signatures"><h2 class="chapter-title">📌 CHAPTER 4: DIGITAL SIGNATURES</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="41-what-is-a-digital-signature"><h3>4.1 — What is a Digital Signature?</h3>
+</section>
+<section class="ebook-section reveal" id="the-story-why-we-need-digital-signatures"><h4>The Story: Why We Need Digital Signatures</h4>
+<p>Imagine you receive an email from your professor:</p>
+<blockquote><em>"The exam is cancelled. No need to come tomorrow. — Prof. Sharma"</em></blockquote>
+<p>How do you know:</p>
+<ol>
+<li>This email is actually from Prof. Sharma?</li>
+<li>The email wasn't modified after being sent?</li>
+<li>Prof. Sharma can't later deny sending it?</li>
+</ol>
+<p>With a regular email — you <strong>can't know any of these things!</strong></p>
+<p><strong>Digital Signatures solve ALL three!</strong></p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="definition-2"><h4>Definition</h4>
+<blockquote>A <strong>Digital Signature</strong> is an electronic "stamp" created by the sender using their <strong>private key</strong>. Anyone can verify it using the sender's <strong>public key</strong>.</blockquote>
+<blockquote><strong>Real Life Analogy — The Royal Seal + Handwritten Signature Combo 🔏</strong><br><br>When a king signs a royal decree:<br>- The <strong>handwriting</strong> is unique to the king (like a private key)<br>- Anyone can <strong>recognize</strong> the king's signature (like a public key)<br>- The signature <strong>can't be forged</strong> without the king's hand<br>- The signature is <strong>part of the document</strong> — changing the document invalidates the signature<br>- King <strong>can't deny</strong> signing later — the signature is proof!<br><br>Digital signature works EXACTLY the same way, mathematically!</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="what-a-digital-signature-provides"><h4>What a Digital Signature Provides</h4>
+<pre class="codebox"><code>PROPERTY              MEANING
+─────────────────────────────────────────────────────────────
+Authentication        Proves message came from the signer
+Integrity             Proves message wasn't changed after signing
+Non-repudiation       Signer cannot deny having signed</code></pre>
+<blockquote>💡 <strong>Important:</strong> Digital signatures do NOT provide confidentiality (privacy).<br>The message is still readable by everyone!<br>For privacy, you'd ALSO encrypt the message.</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="42-how-digital-signatures-work"><h3>4.2 — How Digital Signatures Work</h3>
+</section>
+<section class="ebook-section reveal" id="the-core-idea"><h4>The Core Idea</h4>
+<pre class="codebox"><code>BASIC PROBLEM: We want to sign a message M
+
+NAIVE APPROACH: Encrypt M with private key
+                Anyone with public key can decrypt = "verify"
+                But: M might be huge! Expensive to encrypt.
+
+SMART APPROACH: Hash the message first!
+                Sign only the hash (small, fixed size)
+                Much faster + equally secure</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="digital-signature-step-by-step"><h4>Digital Signature: Step-by-Step</h4>
+</section>
+<section class="ebook-section reveal" id="signing-done-by-sender"><h5>SIGNING (Done by Sender):</h5>
+<pre class="codebox"><code>Step 1: Compute Hash of message
+        h = SHA-256(Message)
+        
+Step 2: Encrypt hash with PRIVATE KEY
+        Signature = Encrypt(PrivateKey, h)
+        
+Step 3: Send both
+        Transmit: [Message || Signature]</code></pre>
+</section>
+<section class="ebook-section reveal" id="verification-done-by-receiver"><h5>VERIFICATION (Done by Receiver):</h5>
+<pre class="codebox"><code>Step 4: Receive [Message* || Signature*]
+
+Step 5: Decrypt signature with SENDER'S PUBLIC KEY
+        h' = Decrypt(PublicKey, Signature*)
+        
+Step 6: Compute hash of received message
+        h'' = SHA-256(Message*)
+        
+Step 7: Compare
+        If h' == h'' → Signature VALID ✓
+                       (Message authentic and unmodified)
+        If h' ≠  h'' → Signature INVALID ✗
+                       (Tampered or wrong signer)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="complete-digital-signature-diagram"><h4>Complete Digital Signature Diagram</h4>
+<pre class="codebox"><code>SENDER (Alice):
+                    Alice's
+                  Private Key
+                      │
+Message ──► [SHA-256] ──► hash ──► [Encrypt] ──► Signature
+                                                      │
+                                Message ──────────────┤
+                                                      ▼
+                                             [Message + Signature]
+                                                      │
+                                           ── Internet ──
+                                                      │
+RECEIVER (Bob):                                       ▼
+                                             [Message + Signature]
+                                                      │
+                              ┌───────────────────────┤
+                              │                       │
+                         Message              Signature
+                              │                       │
+                         [SHA-256]          Alice's   │
+                              │           Public Key  │
+                              │                ▼      │
+                              │          [Decrypt] ◄──┘
+                              │                │
+                           hash''            hash'
+                              │                │
+                              └────► Compare ◄─┘
+                                        │
+                             ┌──────────┴───────────┐
+                             │                       │
+                          Equal                  Not Equal
+                       VALID SIG ✓             INVALID SIG ✗</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="43-elgamal-digital-signature"><h3>4.3 — ElGamal Digital Signature</h3>
+</section>
+<section class="ebook-section reveal" id="background"><h4>Background</h4>
+<p><strong>ElGamal</strong> signature scheme was invented by <strong>Taher ElGamal</strong> in <strong>1985</strong>.</p>
+<p>It's based on the <strong>Discrete Logarithm Problem</strong> (which we studied in Unit 2).</p>
+<p>The <strong>DSS (Digital Signature Standard)</strong> is derived directly from ElGamal, so understanding ElGamal first makes DSS clear.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="mathematical-foundation"><h4>Mathematical Foundation</h4>
+<p><strong>Security basis:</strong> Given g^x ≡ y (mod p), finding x from y (discrete log) is computationally infeasible for large primes.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="elgamal-key-generation"><h4>ElGamal Key Generation</h4>
+<pre class="codebox"><code>Step 1: Choose a large prime p
+        (e.g., 512-bit or larger prime)
+
+Step 2: Choose a generator g
+        (g is a primitive root of p, meaning g^k covers all values mod p)
+
+Step 3: Choose private key x
+        Random integer x in range [1, p-2]
+        Keep x SECRET!
+
+Step 4: Compute public key y
+        y = g^x mod p
+
+PRIVATE KEY: x
+PUBLIC KEY:  (p, g, y)</code></pre>
+<p><strong>Example (small numbers for illustration):</strong></p>
+<pre class="codebox"><code>p = 23 (prime)
+g = 5  (generator)
+x = 6  (private key — keep secret!)
+y = 5^6 mod 23 = 15625 mod 23 = 8
+
+Private Key: 6
+Public Key: (p=23, g=5, y=8)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="elgamal-signature-generation"><h4>ElGamal Signature Generation</h4>
+<p><strong>Signing a message M:</strong></p>
+<pre class="codebox"><code>Step 1: Choose random k
+        k is random integer in [1, p-2]
+        gcd(k, p-1) = 1 (k and p-1 are coprime)
+        k must be UNIQUE for each signature! (Critical!)
+
+Step 2: Compute r
+        r = g^k mod p
+
+Step 3: Compute s
+        s = k^(-1) × (H(M) - x×r) mod (p-1)
+        
+        Where:
+        H(M) = hash of message
+        x = private key
+        k^(-1) = modular inverse of k mod (p-1)
+
+Step 4: Signature = (r, s)
+
+Send: [Message M, Signature (r, s)]</code></pre>
+<p><strong>Example:</strong></p>
+<pre class="codebox"><code>Message M (hash): H(M) = 14
+p = 23, g = 5, x = 6 (private), y = 8 (public)
+
+Choose k = 3 (random, gcd(3, 22) = 1 ✓)
+
+r = g^k mod p = 5^3 mod 23 = 125 mod 23 = 10
+
+k^(-1) mod (p-1):
+Find k^(-1) mod 22: 3 × k^(-1) ≡ 1 (mod 22)
+3 × 15 = 45 = 2×22 + 1 ≡ 1 (mod 22)
+k^(-1) = 15
+
+s = k^(-1) × (H(M) - x×r) mod (p-1)
+s = 15 × (14 - 6×10) mod 22
+s = 15 × (14 - 60) mod 22
+s = 15 × (-46) mod 22
+s = 15 × (-46 mod 22) mod 22
+-46 mod 22 = -46 + 3×22 = -46 + 66 = 20
+s = 15 × 20 mod 22 = 300 mod 22 = 300 - 13×22 = 300 - 286 = 14
+
+Signature: (r, s) = (10, 14)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="elgamal-signature-verification"><h4>ElGamal Signature Verification</h4>
+<p><strong>Verifying signature (r, s) for message M:</strong></p>
+<pre class="codebox"><code>Step 1: Check validity
+        1 ≤ r ≤ p-1 (r must be in valid range)
+
+Step 2: Compute verification value
+        V1 = y^r × r^s mod p
+        V2 = g^(H(M)) mod p
+
+Step 3: Compare
+        If V1 == V2 → Signature VALID ✓
+        If V1 ≠  V2 → Signature INVALID ✗</code></pre>
+<p><strong>Example verification:</strong></p>
+<pre class="codebox"><code>Signature: (r, s) = (10, 14)
+Public key: (p=23, g=5, y=8)
+H(M) = 14
+
+V1 = y^r × r^s mod p
+   = 8^10 × 10^14 mod 23
+
+8^10 mod 23:
+8^2 = 64 mod 23 = 18
+8^4 = 18^2 = 324 mod 23 = 2
+8^8 = 2^2 = 4
+8^10 = 8^8 × 8^2 = 4 × 18 = 72 mod 23 = 3
+
+10^14 mod 23:
+10^2 = 100 mod 23 = 8
+10^4 = 8^2 = 64 mod 23 = 18
+10^8 = 18^2 = 324 mod 23 = 2
+10^14 = 10^8 × 10^4 × 10^2 = 2 × 18 × 8 = 288 mod 23 = 288 - 12×23 = 288-276 = 12
+
+V1 = 3 × 12 mod 23 = 36 mod 23 = 13
+
+V2 = g^H(M) mod p = 5^14 mod 23
+
+5^2 = 25 mod 23 = 2
+5^4 = 2^2 = 4
+5^8 = 4^2 = 16
+5^14 = 5^8 × 5^4 × 5^2 = 16 × 4 × 2 = 128 mod 23 = 128 - 5×23 = 128 - 115 = 13
+
+V1 = V2 = 13 ✓ Signature VALID!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="why-elgamal-verification-works-mathematical-proof"><h4>Why ElGamal Verification Works (Mathematical Proof)</h4>
+<pre class="codebox"><code>We need to show: if signature was created correctly, then V1 = V2
+
+V1 = y^r × r^s mod p
+
+Substitute y = g^x mod p and r = g^k mod p:
+V1 = (g^x)^r × (g^k)^s mod p
+   = g^(xr) × g^(ks) mod p
+   = g^(xr + ks) mod p
+
+Now, s was computed as:
+s = k^(-1) × (H(M) - xr) mod (p-1)
+→ ks ≡ H(M) - xr (mod p-1)
+→ xr + ks ≡ H(M) (mod p-1)
+
+So: V1 = g^(xr + ks) mod p = g^H(M) mod p = V2 ✓
+
+(The last step uses Fermat's Little Theorem: g^(p-1) ≡ 1 mod p,
+ so exponents that differ by multiples of (p-1) give same result)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="critical-security-warning-never-reuse-k"><h4>Critical Security Warning: Never Reuse k!</h4>
+<blockquote>⚠️ <strong>THE MOST DANGEROUS MISTAKE IN ELGAMAL/DSA:</strong><br><br>If you sign TWO different messages with the <strong>SAME k value</strong>:<br><br>```<br>Signature 1: (r, s1) where s1 = k^(-1)(H(M1) - xr) mod (p-1)<br>Signature 2: (r, s2) where s2 = k^(-1)(H(M2) - xr) mod (p-1)<br><br>Note: Same k → SAME r!<br><br>Attacker sees: (r, s1), (r, s2), M1, M2<br>Computes: s1 - s2 = k^(-1)(H(M1) - H(M2)) mod (p-1)<br>→ k = (H(M1) - H(M2)) × (s1 - s2)^(-1) mod (p-1)<br>→ x = (H(M1) - k×r) × s1^(-1) mod (p-1)<br><br>PRIVATE KEY x COMPROMISED! 😱<br>```</blockquote>
+<p><strong>Real World Example:</strong> Sony PlayStation 3 was hacked in 2010 because Sony's ECDSA implementation used a <strong>fixed k value</strong> for every signature. Hackers extracted the private signing key from just two signatures!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="44-digital-signature-standard-dss"><h3>4.4 — Digital Signature Standard (DSS)</h3>
+</section>
+<section class="ebook-section reveal" id="history-of-dss"><h4>History of DSS</h4>
+<p>In <strong>1991</strong>, NIST proposed the <strong>DSS (Digital Signature Standard)</strong>.</p>
+<p>Officially published as <strong>FIPS PUB 186</strong> in 1994.</p>
+<p>The actual algorithm inside DSS is called <strong>DSA (Digital Signature Algorithm)</strong>.</p>
+<p>DSS/DSA is based on ElGamal but designed to be:</p>
+<ul>
+<li>More efficient (smaller signatures)</li>
+<li>Specifically for <strong>signing</strong> (not encryption — unlike RSA)</li>
+<li>Provably secure under discrete log assumption</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="dss-vs-rsa-for-signatures"><h4>DSS vs RSA for Signatures</h4>
+<pre class="codebox"><code>FEATURE           RSA SIGNATURE         DSA SIGNATURE
+─────────────────────────────────────────────────────────
+Security basis    Integer factorization  Discrete logarithm
+Key size          2048-4096 bits         1024-3072 bits
+Signature size    Same as key size       320-512 bits (smaller!)
+Speed (sign)      Slower                 Faster
+Speed (verify)    Faster                 Slower
+Used for          Sign + Encrypt         Sign ONLY
+Standard          RSA PKCS#1            FIPS 186-4</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="dss-system-parameters"><h4>DSS System Parameters</h4>
+<p>DSS uses <strong>three public parameters</strong> shared by all users:</p>
+<pre class="codebox"><code>p: large prime
+   Typically 1024, 2048, or 3072 bits
+
+q: prime factor of (p-1)
+   Typically 160, 224, or 256 bits
+   q divides (p-1)
+
+g: generator
+   g = h^((p-1)/q) mod p for some h where 1 &lt; h &lt; p-1
+   g has order q (meaning g^q ≡ 1 mod p)</code></pre>
+<p><strong>The clever design:</strong> Working in a <strong>subgroup of order q</strong> (much smaller than p) makes computations faster while maintaining security!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="dsa-key-generation"><h4>DSA Key Generation</h4>
+<pre class="codebox"><code>Step 1: Select private key x
+        Random x in [1, q-1]
+        Keep x SECRET!
+
+Step 2: Compute public key y
+        y = g^x mod p
+
+PRIVATE KEY: x
+PUBLIC KEY:  (p, q, g, y)  ←also includes shared parameters</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="dsa-signature-generation"><h4>DSA Signature Generation</h4>
+<p><strong>Signing message M:</strong></p>
+<pre class="codebox"><code>Step 1: Choose random k
+        k is random in [1, q-1]
+        k must be UNIQUE and RANDOM for each signature!
+
+Step 2: Compute r
+        r = (g^k mod p) mod q
+        If r = 0, choose different k
+
+Step 3: Compute k^(-1) mod q
+        (Using Extended Euclidean Algorithm)
+
+Step 4: Compute s
+        s = k^(-1) × (H(M) + x×r) mod q
+        If s = 0, choose different k
+
+Step 5: Signature = (r, s)</code></pre>
+<p><strong>Note the differences from ElGamal:</strong></p>
+<ul>
+<li>Reduced mod q (not mod p-1) → smaller signature!</li>
+<li>H(M) + xr instead of H(M) - xr</li>
+<li>Uses subgroup of order q</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="dsa-signature-verification"><h4>DSA Signature Verification</h4>
+<p><strong>Verifying signature (r, s) for message M:</strong></p>
+<pre class="codebox"><code>Step 1: Check ranges
+        0 &lt; r &lt; q  AND  0 &lt; s &lt; q
+        (If either fails → INVALID immediately)
+
+Step 2: Compute w
+        w = s^(-1) mod q
+
+Step 3: Compute u1
+        u1 = H(M) × w mod q
+
+Step 4: Compute u2
+        u2 = r × w mod q
+
+Step 5: Compute v
+        v = (g^u1 × y^u2 mod p) mod q
+
+Step 6: Verify
+        If v == r → Signature VALID ✓
+        If v ≠  r → Signature INVALID ✗</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="dsa-complete-example"><h4>DSA Complete Example</h4>
+<p><strong>System Setup:</strong></p>
+<pre class="codebox"><code>q = 11  (small example!)
+p = 23  (p-1 = 22, and q=11 divides 22 ✓)
+h = 2
+g = h^((p-1)/q) mod p = 2^(22/11) mod 23 = 2^2 mod 23 = 4</code></pre>
+<p><strong>Key Generation:</strong></p>
+<pre class="codebox"><code>Private key x = 7
+Public key y = g^x mod p = 4^7 mod 23
+
+4^2 = 16
+4^4 = 16^2 = 256 mod 23 = 3
+4^7 = 4^4 × 4^2 × 4^1 = 3 × 16 × 4 = 192 mod 23 = 192 - 8×23 = 8
+
+y = 8
+Private: x = 7
+Public: (p=23, q=11, g=4, y=8)</code></pre>
+<p><strong>Signing:</strong></p>
+<pre class="codebox"><code>H(M) = 5 (assume message hashes to 5)
+k = 3 (random, in [1, q-1] = [1, 10])
+
+r = (g^k mod p) mod q = (4^3 mod 23) mod 11
+
+4^3 = 64 mod 23 = 64 - 2×23 = 18
+r = 18 mod 11 = 7
+
+k^(-1) mod q: need 3^(-1) mod 11
+3 × 4 = 12 ≡ 1 (mod 11) → k^(-1) = 4
+
+s = k^(-1) × (H(M) + x×r) mod q
+s = 4 × (5 + 7×7) mod 11
+s = 4 × (5 + 49) mod 11
+s = 4 × 54 mod 11
+54 mod 11 = 54 - 4×11 = 10
+s = 4 × 10 mod 11 = 40 mod 11 = 7
+
+Signature: (r, s) = (7, 7)</code></pre>
+<p><strong>Verification:</strong></p>
+<pre class="codebox"><code>Received: M with H(M)=5, signature (r,s) = (7,7)
+Public key: (p=23, q=11, g=4, y=8)
+
+Check: 0 &lt; r=7 &lt; 11 ✓  and  0 &lt; s=7 &lt; 11 ✓
+
+w = s^(-1) mod q = 7^(-1) mod 11
+7 × 8 = 56 = 5×11 + 1 ≡ 1 (mod 11) → w = 8
+
+u1 = H(M) × w mod q = 5 × 8 mod 11 = 40 mod 11 = 7
+u2 = r × w mod q = 7 × 8 mod 11 = 56 mod 11 = 1
+
+v = (g^u1 × y^u2 mod p) mod q
+  = (4^7 × 8^1 mod 23) mod 11
+
+4^7 mod 23:
+From before: 4^7 mod 23 = 8
+
+8^1 = 8
+
+v = (8 × 8 mod 23) mod 11
+  = (64 mod 23) mod 11
+  = 18 mod 11
+  = 7
+
+v = 7 = r ✓  SIGNATURE VALID!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="45-proof-of-dsa-signature-algorithm"><h3>4.5 — Proof of DSA Signature Algorithm</h3>
+</section>
+<section class="ebook-section reveal" id="mathematical-proof-that-dsa-verification-is-correct"><h4>Mathematical Proof That DSA Verification is Correct</h4>
+<p><strong>We need to prove:</strong> If signature (r, s) was generated correctly, then verification gives v = r.</p>
+<p><strong>Setup:</strong></p>
+<pre class="codebox"><code>r = (g^k mod p) mod q        ← from signing
+s = k^(-1)(H(M) + xr) mod q  ← from signing</code></pre>
+<p><strong>During verification:</strong></p>
+<pre class="codebox"><code>w = s^(-1) mod q
+u1 = H(M)·w mod q
+u2 = r·w mod q
+v = (g^u1 · y^u2 mod p) mod q</code></pre>
+<p><strong>The Proof:</strong></p>
+<pre class="codebox"><code>Start with v:
+v = (g^u1 · y^u2 mod p) mod q
+
+Substitute y = g^x mod p:
+v = (g^u1 · (g^x)^u2 mod p) mod q
+v = (g^u1 · g^(xu2) mod p) mod q
+v = (g^(u1 + xu2) mod p) mod q       ... [1]
+
+Now compute u1 + xu2:
+u1 + xu2 = H(M)·w + x·r·w
+         = w·(H(M) + xr)             ... [2]
+
+From signing: s = k^(-1)·(H(M) + xr) mod q
+So: H(M) + xr ≡ k·s (mod q)
+
+Substitute into [2]:
+u1 + xu2 = w·k·s mod q
+
+Since w = s^(-1):
+u1 + xu2 = s^(-1)·k·s mod q
+u1 + xu2 = k mod q                   ... [3]
+
+Substitute [3] into [1]:
+v = (g^k mod p) mod q
+
+But r = (g^k mod p) mod q from signing!
+
+Therefore: v = r ✓
+
+QED — DSA verification is mathematically correct!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-algebraic-steps-in-plain-english"><h4>The Algebraic Steps in Plain English:</h4>
+<pre class="codebox"><code>WHY DOES VERIFICATION WORK?
+
+1. Signer computes r from g^k
+2. Signer uses k to link r, the message hash, and private key in s
+3. Verifier reconstructs k's exponent effect using:
+   - The public key (y = g^x)
+   - The hash and the signature values
+4. Because the discrete log relationship holds:
+   Verifier ends up computing the SAME g^k they started with
+5. Reducing mod q gives back r — proof of valid signature!
+
+The mathematical magic:
+  s = k^(-1)(H(M) + xr) mod q
+  Rearranging: k = s^(-1)(H(M) + xr) mod q
+                 = w(H(M) + xr) mod q
+                 = H(M)w + xrw mod q
+                 = u1 + xu2 mod q
+
+So g^k = g^(u1+xu2) = g^u1 · (g^x)^u2 = g^u1 · y^u2 mod p</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="46-comparison-elgamal-vs-dsa-vs-rsa-signatures"><h3>4.6 — Comparison: ElGamal vs DSA vs RSA Signatures</h3>
+<pre class="codebox"><code>FEATURE           ELGAMAL           DSA                 RSA
+────────────────────────────────────────────────────────────────
+Security basis    DLP               DLP (subgroup)      Factoring
+Key size          Same as p         p: 1024-3072 bits   2048-4096 bits
+Signature size    2|p| bits         320-512 bits        |n| bits
+Randomness needed k per signature   k per signature     OAEP padding
+Speed             Moderate          Fast signing        Fast verify
+Encryption?       YES (ElGamal enc) NO                  YES
+Standard?         Basis for DSA     FIPS 186-4          PKCS#1
+Reuse of k?       CATASTROPHIC      CATASTROPHIC        N/A (no k)
+Used in practice? Limited           TLS, SSH, PGP       TLS, SSH, PGP</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="47-digital-signature-applications"><h3>4.7 — Digital Signature Applications</h3>
+<pre class="codebox"><code>APPLICATION              ALGORITHM           WHAT IT PROVES
+────────────────────────────────────────────────────────────────
+HTTPS Certificate        RSA/ECDSA           Website authenticity
+Email (S/MIME, PGP)      RSA/DSA             Email from real sender
+Code Signing (Apps)      RSA/ECDSA           Software from real developer
+PDF/Word Documents       RSA                 Document authenticity
+Legal e-contracts        RSA                 Legally binding signature
+Git commits              DSA/ECDSA (SHA-256) Code change authenticity
+Bitcoin transactions     ECDSA               Transaction authorization
+Smart contracts          ECDSA               Blockchain authenticity
+Software updates         RSA/ECDSA           Update from real developer
+SSH authentication       RSA/DSA/ECDSA       Server/client identity</code></pre>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="unit-3-complete-revision-notes"><h2 class="chapter-title">📚 UNIT 3 — COMPLETE REVISION NOTES</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="quick-revision-key-concepts"><h3>⚡ Quick Revision — Key Concepts</h3>
+<pre class="codebox"><code>AUTHENTICATION REQUIREMENTS:
+  - Integrity: message not modified
+  - Authentication: message from claimed sender
+  - Non-repudiation: sender can't deny
+  - Replay prevention: timestamp + sequence
+  - Protect against: disclosure, modification, masquerade, replay, DoS
+
+AUTHENTICATION FUNCTIONS (3 Types):
+  1. Hash alone → integrity only (no key)
+  2. MAC → integrity + authentication (shared key)
+  3. Digital signature → integrity + auth + non-repudiation (key pair)
+
+MAC:
+  - MAC = MAC_function(Key, Message)
+  - Both parties share same key
+  - HMAC = Hash((K⊕opad) || Hash((K⊕ipad) || M))
+  - Provides authentication, NOT confidentiality
+  - Does NOT provide non-repudiation
+
+HASH FUNCTION PROPERTIES:
+  - Variable input, fixed output
+  - Efficiency (fast)
+  - Pre-image resistance (can't reverse)
+  - 2nd pre-image resistance (can't find M2 given M1)
+  - Collision resistance (can't find any M1=M2)
+
+BIRTHDAY ATTACK:
+  - Find collision with 2^(n/2) ops (not 2^n)
+  - So n-bit hash gives only n/2 bits collision security
+  - Need 256-bit hash for 128-bit security level
+  - Broke MD5 (128-bit → 2^64) and SHA-1 (160-bit → 2^80)
+
+HASH STATUS:
+  MD5 (128) → BROKEN | SHA-1 (160) → BROKEN
+  SHA-256 ← CURRENT STANDARD | SHA-512 ← HIGH SECURITY
+
+SHA-256 INTERNALS:
+  - 512-bit blocks, 64 rounds
+  - 8 working variables (a-h)
+  - Message schedule: 64 words W[0..63]
+  - Functions: Ch, Maj, Σ0, Σ1, σ0, σ1
+  - "Nothing-up-my-sleeve" initial values from √primes
+
+DIGITAL SIGNATURES:
+  Signing:      S = Sign(PrivKey, Hash(M))
+  Verifying:    H' = Verify(PubKey, S); compare with Hash(M)
+  Provides:     Authentication + Integrity + Non-repudiation
+  NOT provides: Confidentiality
+
+ELGAMAL SIGNATURE:
+  Keygen: x=private, y=g^x mod p (public)
+  Sign:   r=g^k mod p, s=k^(-1)(H(M)-xr) mod (p-1)
+  Verify: V1=y^r·r^s mod p, V2=g^H(M) mod p; check V1=V2
+  ⚠️ NEVER reuse k! → private key compromised!
+
+DSA (Digital Signature Algorithm):
+  Parameters: p (large prime), q (factor of p-1), g (generator)
+  Keygen: x=private, y=g^x mod p (public)
+  Sign:   r=(g^k mod p) mod q, s=k^(-1)(H(M)+xr) mod q
+  Verify: w=s^(-1) mod q, u1=H(M)w mod q, u2=rw mod q
+          v=(g^u1·y^u2 mod p) mod q; check v=r
+
+DSA PROOF:
+  v = (g^(u1+xu2) mod p) mod q
+    = (g^k mod p) mod q    [since u1+xu2 = k mod q]
+    = r ✓</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="top-interview-questions-with-answers"><h3>🎯 Top Interview Questions with Answers</h3>
+<p><strong>Q1: What is the difference between MAC and Digital Signature?</strong></p>
+<p>A: Both provide authentication and integrity, but differ in key type and what they prove. MAC uses a shared secret key — both sender and receiver can create/verify MACs, so neither can prove to a third party who sent it (no non-repudiation). Digital signatures use a private/public key pair — only the private key holder can sign, but anyone with the public key can verify. This provides non-repudiation. MAC is faster; signatures are slower but legally binding.</p>
+<hr>
+<p><strong>Q2: Explain the Birthday Attack on hash functions.</strong></p>
+<p>A: The birthday paradox shows that in a group of 23 people, there's &gt;50% chance two share a birthday — despite 365 options. Applied to hashing: to find a collision (two inputs with same hash) in an n-bit hash, you only need 2^(n/2) attempts (not 2^n). For MD5 (128-bit), this means 2^64 operations — feasible! For SHA-256 (256-bit), it's 2^128 — currently infeasible. This is why minimum 256-bit hash is needed for 128-bit collision security.</p>
+<hr>
+<p><strong>Q3: What are the six properties of a cryptographic hash function?</strong></p>
+<p>A: Variable input length (any size input), Fixed output length (always same size), Efficiency (fast computation), Pre-image resistance (can't reverse the hash), Second pre-image resistance (can't find M2 with same hash as given M1), and Collision resistance (can't find any two messages with same hash). The last three are security properties; the first three are functional requirements.</p>
+<hr>
+<p><strong>Q4: Why is k reuse in ElGamal/DSA catastrophic?</strong></p>
+<p>A: If the same k is used for two signatures (r, s1) and (r, s2), note that same k gives same r. An attacker can compute: (s1 - s2) = k^(-1)(H(M1) - H(M2)), so k = (H(M1)-H(M2))/(s1-s2) mod (p-1). Once k is known, the private key x = (H(M1) - ks1) × r^(-1) mod (p-1) is directly computable. Sony PS3 was compromised in 2010 due to fixed k in their ECDSA implementation.</p>
+<hr>
+<p><strong>Q5: Explain HMAC and why it's better than simple Hash(Key||Message).</strong></p>
+<p>A: Simple Hash(Key||M) is vulnerable to length extension attacks — an attacker who knows H(Key||M) can compute H(Key||M||extra) without knowing the key. HMAC uses double hashing with different padded keys: HMAC(K,M) = Hash((K⊕opad) || Hash((K⊕ipad)||M)). The two-level hashing prevents length extension. Its security is mathematically reducible to the security of the underlying hash function.</p>
+<hr>
+<p><strong>Q6: What is the difference between pre-image resistance and collision resistance?</strong></p>
+<p>A: Pre-image resistance: given a hash value h, it's hard to find ANY input M such that H(M)=h. Second pre-image resistance: given a specific message M1, it's hard to find a DIFFERENT M2 with the same hash. Collision resistance: it's hard to find ANY two different messages M1, M2 with the same hash. Collision resistance is the strongest property — if a hash is collision resistant, it's also second pre-image resistant. Breaking collision resistance requires only 2^(n/2) work (birthday attack), making it the most vulnerable.</p>
+<hr>
+<p><strong>Q7: Walk through DSA signature verification mathematically.</strong></p>
+<p>A: The mathematical proof shows: V = (g^u1 · y^u2 mod p) mod q. Substituting y=g^x and using properties: V = g^(u1+xu2) mod p, mod q. Then u1+xu2 = w·H(M) + w·xr = w(H(M)+xr). Since w=s^(-1) and s=k^(-1)(H(M)+xr), we get w(H(M)+xr) = s^(-1)·ks = k. Therefore V = (g^k mod p) mod q = r. QED.</p>
+<hr>
+<p><strong>Q8: How does password salting protect against rainbow table attacks?</strong></p>
+<p>A: Rainbow tables are precomputed databases of (hash → password). Without salting, if two users have the same password, they have the same hash — and the attacker needs to crack it only once. With salting, each user gets a random unique salt; their stored hash = Hash(salt + password). Even identical passwords produce different hashes. The attacker cannot use precomputed rainbow tables because they were built without the user-specific salts. They'd have to rebuild the entire table for each salt — computationally impossible.</p>
+<hr>
+<p><strong>Q9: Why does SHA-256 use "nothing-up-my-sleeve" numbers?</strong></p>
+<p>A: The initial hash values (H0-H7) and round constants (K0-K63) in SHA-256 are derived from square roots and cube roots of the first few prime numbers respectively. Using these mathematically-derived constants proves the designers didn't choose special values that might create backdoors or weaknesses. Anyone can verify these values from scratch using basic mathematics. This transparency is crucial for public trust in security algorithms.</p>
+<hr>
+<p><strong>Q10: What makes DSA different from ElGamal signatures?</strong></p>
+<p>A: DSA improves on ElGamal by working in a subgroup of order q (where q &lt;&lt; p), giving much smaller signatures. ElGamal signatures have size proportional to p (the large prime); DSA signatures are 320-512 bits regardless of p's size. DSA uses (g^k mod p) mod q for r (double reduction) and H(M)+xr instead of H(M)-xr for s. DSA also doesn't support encryption — it's signing only. This specialization allows more efficient implementation.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="most-expected-exam-questions"><h3>📝 Most Expected Exam Questions</h3>
+<ol>
+<li>Explain authentication requirements with all threats and their countermeasures.</li>
+<li>What is MAC? How does HMAC work? Draw the HMAC construction diagram.</li>
+<li>List and explain all six properties of a cryptographic hash function.</li>
+<li>Explain the birthday attack. Calculate how many hash operations are needed to find a collision in SHA-256.</li>
+<li>Compare MD5, SHA-1, SHA-256, and SHA-512 in terms of output size, security, and application.</li>
+<li>Explain SHA-256 algorithm with padding, initial values, and round function.</li>
+<li>What are the four functions used in SHA-256 rounds? (Ch, Maj, Σ0, Σ1)</li>
+<li>What is a digital signature? How does it differ from a written signature?</li>
+<li>Explain ElGamal digital signature with key generation, signing, and verification.</li>
+<li>Prove that ElGamal signature verification is mathematically correct.</li>
+<li>Explain DSA algorithm completely (key generation, signing, verification).</li>
+<li>Prove mathematically that DSA verification works (v = r proof).</li>
+<li>Compare ElGamal vs DSA vs RSA for digital signatures.</li>
+<li>Why is reusing k in ElGamal/DSA dangerous? Explain the attack.</li>
+<li>What is password salting and how does it defeat rainbow table attacks?</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="practice-questions"><h3>💪 Practice Questions</h3>
+</section>
+<section class="ebook-section reveal" id="basic-level"><h4>Basic Level:</h4>
+<ol>
+<li>What is the output size of SHA-1, SHA-256, and SHA-512 in bits and bytes?</li>
+<li>If a hash function has 256-bit output, how many operations are needed for a birthday attack?</li>
+<li>Name three things a digital signature provides and one thing it does NOT.</li>
+<li>What is the difference between MAC and HMAC?</li>
+<li>In DSA, if r = 0 after computing (g^k mod p) mod q, what should you do?</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="medium-level"><h4>Medium Level:</h4>
+<ol>
+<li>ElGamal: Given p=19, g=2, x=6, sign message M with H(M)=8 and k=5. Compute (r, s).</li>
+<li>Verify the signature from Q6 using the corresponding public key.</li>
+<li>HMAC construction: Explain why Hash(key||message) is weaker than HMAC.</li>
+<li>SHA-256 padding: How would you pad a 100-byte message for SHA-256 processing?</li>
+<li>Birthday problem: How many hashes need to be computed to have 50% chance of collision in a 64-bit hash function?</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="advanced-level"><h4>Advanced Level:</h4>
+<ol>
+<li>If an attacker observes two DSA signatures (r, s1) and (r, s2) on different messages, show step-by-step how they extract the private key.</li>
+<li>Prove: collision resistance implies second pre-image resistance (but NOT vice versa).</li>
+<li>Design a simple challenge-response authentication protocol using HMAC. What attacks does it prevent?</li>
+<li>Why does DSA use mod q AFTER computing g^k mod p? What would be insecure without the second modular reduction?</li>
+<li>Compare the security of MAC-then-Encrypt vs Encrypt-then-MAC. Which is better and why?</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="scenario-based"><h4>Scenario-Based:</h4>
+<ol>
+<li>A hospital wants to implement a system where doctors can sign prescriptions digitally. Which algorithm should they use, and what infrastructure is needed?</li>
+<li>A software company releases code updates. How should they use digital signatures to ensure users get authentic, unmodified software?</li>
+<li>You are designing an API authentication system. Should you use HMAC or digital signatures? Justify your choice for different use cases.</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="practical-security-exercises"><h3>🛠️ Practical Security Exercises</h3>
+</section>
+<section class="ebook-section reveal" id="exercise-1-hash-analysis"><h4>Exercise 1: Hash Analysis</h4>
+<pre class="codebox"><code>Using any online SHA-256 tool:
+1. Hash "hello" and note the output
+2. Hash "Hello" (capital H) and compare
+3. Hash "hello " (with trailing space) and compare
+4. Count how many bits changed between "hello" and "Hello"
+5. Observe: &gt;50% bits changed? (Avalanche effect!)</code></pre>
+</section>
+<section class="ebook-section reveal" id="exercise-2-mac-simulation-paper"><h4>Exercise 2: MAC Simulation (Paper)</h4>
+<pre class="codebox"><code>Shared key K = "SECRET"
+Message M = "Transfer ₹1000 to Account 12345"
+
+Step 1: "Compute" (conceptually) HMAC(K, M) = TAG
+Step 2: Send [M, TAG] to receiver
+
+Attack simulation:
+Step 3: Attacker modifies M to "Transfer ₹10000 to Account 99999"
+Step 4: Attacker recomputes TAG' = HMAC(K, M_modified) ← CAN'T! No key!
+Step 5: Attacker sends [M_modified, TAG] (old tag)
+Step 6: Receiver verifies: HMAC(K, M_modified) ≠ TAG → DETECTED!</code></pre>
+</section>
+<section class="ebook-section reveal" id="exercise-3-dsa-trace"><h4>Exercise 3: DSA Trace</h4>
+<pre class="codebox"><code>System params: p=23, q=11, g=4
+Private key: x=7, Public key: y=8
+
+1. Sign message with H(M)=3, k=5:
+   - Compute r = (4^5 mod 23) mod 11
+   - Compute k^(-1) mod 11
+   - Compute s = k^(-1)(3 + 7r) mod 11
+
+2. Verify the signature:
+   - Compute w = s^(-1) mod 11
+   - Compute u1, u2
+   - Compute v and verify v = r</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="mini-assignment"><h3>🏆 Mini Assignment</h3>
+<p><strong>"Design a Secure Document Signing System"</strong></p>
+<p>Your company needs a system where:</p>
+<ul>
+<li>Sales team creates contracts</li>
+<li>Managers digitally sign contracts</li>
+<li>Clients can verify contracts</li>
+<li>No one can modify signed contracts</li>
+</ul>
+<p><strong>Design Tasks:</strong></p>
+<ul>
+<li><strong>Choose algorithms:</strong></li>
+<li>Which hash function? Why?</li>
+<li>Which signature algorithm? Why?</li>
+<li>What key sizes?</li>
+</ul>
+<ul>
+<li><strong>Design the workflow:</strong></li>
+<li>How is a contract created?</li>
+<li>How is it signed?</li>
+<li>How is signature stored with document?</li>
+<li>How does client verify?</li>
+</ul>
+<ul>
+<li><strong>Security analysis:</strong></li>
+<li>What if manager's private key is stolen?</li>
+<li>What if the hash function is broken?</li>
+<li>How would you handle key revocation?</li>
+</ul>
+<ol>
+<li><strong>Extension:</strong> Can the system prove WHEN a document was signed? (Hint: research Digital Timestamping)</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="memory-tricks"><h3>🧠 Memory Tricks</h3>
+<pre class="codebox"><code>🔑 Hash Properties (6) — "VFE-PPC"
+   V = Variable input length
+   F = Fixed output length
+   E = Efficiency
+   P = Pre-image resistance
+   P = Second Pre-image resistance
+   C = Collision resistance
+
+🔑 Birthday Attack shortcut:
+   "n-bit hash → n/2-bit collision security"
+   SHA-256 (256 bits) → 128-bit collision resistance ✓
+
+🔑 MAC vs Digital Signature:
+   "MAC = Mutual secret" (shared key, both can make it)
+   "Sig = Solo signing" (only private key holder can sign)
+
+🔑 HMAC formula reminder: "Outer wraps Inner"
+   Inner: Hash(K_inner || Message)
+   Outer: Hash(K_outer || Inner_hash)
+
+🔑 DSA vs ElGamal:
+   "DSA is Downsized ElGamal" (uses subgroup mod q → smaller!)
+
+🔑 DSA signing formula:
+   "r = Reduced power of k"
+   "s = k-inverse times (Hash plus xr)"
+   r = (g^k mod p) mod q
+   s = k^(-1) × (H(M) + x×r) mod q
+
+🔑 What each provides:
+   Hash alone: I (Integrity)
+   MAC: IA (Integrity + Authentication)
+   Signature: IAN (Integrity + Authentication + Non-repudiation)
+   
+   Remember: "I → IA → IAN" (building up!)
+
+🔑 SHA family status:
+   "MD5 and SHA-1 are Dead, SHA-256 is Alive!"
+   MD5 (DEAD) → SHA-1 (DEAD) → SHA-256 (ALIVE) ← Use this!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="real-world-use-cases"><h3>🌍 Real-World Use Cases</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Topic</th><th>Real-World Application</th></tr></thead>
+<tbody>
+<tr><td>HMAC-SHA256</td><td>AWS API request signing, JWT tokens, TLS 1.2</td></tr>
+<tr><td>SHA-256</td><td>Bitcoin proof-of-work, Git objects, SSL certificates</td></tr>
+<tr><td>SHA-512</td><td>Password hashing (bcrypt basis), high-security systems</td></tr>
+<tr><td>MD5</td><td>Non-security checksums (file downloads) — NOT for crypto!</td></tr>
+<tr><td>RSA Digital Sig</td><td>Code signing (Windows, macOS, iOS apps)</td></tr>
+<tr><td>ECDSA</td><td>TLS 1.3, Bitcoin transactions, SSH keys</td></tr>
+<tr><td>DSA</td><td>PGP email signing, SSH (legacy), some banking</td></tr>
+<tr><td>Password + Salt</td><td>Every modern login system (Django, bcrypt, Argon2)</td></tr>
+<tr><td>Rainbow Table</td><td>Why your password "password123" was in the breach list!</td></tr>
+<tr><td>Digital Timestamp</td><td>Legal documents, patent filing, blockchain</td></tr>
+<tr><td>Certificate (x.509)</td><td>Every HTTPS website (contains public key + signature)</td></tr>
+</tbody>
+</table></div>
+<hr>
+<p><em>🎓 End of Unit 3 — You now completely understand Message Authentication Codes, Hash Functions (including SHA-256 internals), Birthday Attacks, and Digital Signatures including the mathematical proof of DSA!</em></p>
+<p><em>These three units together form the complete foundation of modern cryptography. The security of every HTTPS connection, every Bitcoin transaction, every signed email, and every secure app you use today is built on exactly these principles!</em></p>
+</section>
+    </main>
+  </div>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="../script.js"></script>
+</body>
+</html>

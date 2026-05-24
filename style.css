@@ -1,0 +1,870 @@
+/*
+  E-Book Style Notes Website
+  Files: index.html, style.css, script.js, pages/unit1.html ... pages/unit5.html
+*/
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-soft: #eef4ff;
+  --text: #172033;
+  --muted: #667085;
+  --primary: #2457d6;
+  --primary-dark: #153a98;
+  --accent: #00a884;
+  --warning: #fff5db;
+  --border: #dfe6f3;
+  --shadow: 0 18px 55px rgba(22, 34, 51, 0.12);
+  --radius: 22px;
+  --sidebar-width: 310px;
+  --topbar-height: 72px;
+}
+
+body.dark {
+  --bg: #0d111b;
+  --surface: #151b28;
+  --surface-soft: #1d2637;
+  --text: #eef4ff;
+  --muted: #aeb8ca;
+  --primary: #7aa2ff;
+  --primary-dark: #9bb8ff;
+  --accent: #4ee1bc;
+  --warning: #332913;
+  --border: #2b364a;
+  --shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: radial-gradient(circle at top left, rgba(36, 87, 214, 0.13), transparent 34%), var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+a { color: inherit; text-decoration: none; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 26px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+body.dark .topbar { background: rgba(21, 27, 40, 0.82); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.1rem; }
+.brand-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 14px; background: var(--surface-soft); }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.nav-link { padding: 9px 12px; color: var(--muted); border-radius: 999px; font-weight: 700; font-size: 0.92rem; }
+.nav-link:hover, .nav-link.active { background: var(--surface-soft); color: var(--primary); }
+.theme-toggle, .sidebar-toggle, .toc-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  min-width: 42px;
+  height: 42px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.home-hero { min-height: 58vh; display: grid; place-items: center; padding: 70px 20px 40px; }
+.hero-card { width: min(920px, 100%); padding: 56px; text-align: center; background: linear-gradient(135deg, var(--surface), var(--surface-soft)); border: 1px solid var(--border); border-radius: 34px; box-shadow: var(--shadow); }
+.eyebrow { margin: 0 0 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.13em; font-size: 0.78rem; font-weight: 900; }
+h1 { font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.03; margin: 0 0 18px; letter-spacing: -0.05em; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.55rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.03em; }
+h3 { margin-top: 0; line-height: 1.25; }
+.hero-text { color: var(--muted); font-size: 1.15rem; max-width: 720px; margin: 0 auto 28px; }
+.hero-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 900; border: 1px solid var(--border); }
+.btn.primary { background: var(--primary); color: white; border-color: var(--primary); }
+.btn.secondary { background: var(--surface); }
+.unit-grid-section { width: min(1180px, 100%); margin: 0 auto; padding: 40px 20px 80px; }
+.section-heading { margin-bottom: 22px; }
+.unit-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.unit-card { padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 10px 28px rgba(22,34,51,0.08); transition: transform .2s ease, box-shadow .2s ease; }
+.unit-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.unit-number { display: inline-block; margin-bottom: 14px; color: var(--primary); font-weight: 900; }
+.unit-card p { color: var(--muted); margin-bottom: 0; }
+.available { border-color: rgba(36,87,214,.45); }
+.site-footer { text-align: center; color: var(--muted); padding: 30px; border-top: 1px solid var(--border); }
+
+/* Reader page */
+.reader-shell { display: grid; grid-template-columns: var(--sidebar-width) 1fr; min-height: calc(100vh - var(--topbar-height)); }
+.sidebar {
+  position: sticky;
+  top: var(--topbar-height);
+  align-self: start;
+  height: calc(100vh - var(--topbar-height));
+  overflow: auto;
+  padding: 22px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+.sidebar-title { margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+.toc-list { display: grid; gap: 8px; }
+.toc-list a { display: block; padding: 10px 12px; border-radius: 12px; color: var(--muted); font-weight: 750; font-size: 0.93rem; }
+.toc-list a:hover, .toc-list a.active { background: var(--surface-soft); color: var(--primary); }
+.reader-main { width: min(980px, 100%); margin: 0 auto; padding: 42px 24px 90px; }
+.note-hero { padding: 38px; background: linear-gradient(135deg, var(--surface), var(--surface-soft)); border: 1px solid var(--border); border-radius: 30px; box-shadow: var(--shadow); margin-bottom: 28px; }
+.note-hero h1 { font-size: clamp(2rem, 4vw, 3.8rem); }
+.chapter, .ebook-section { scroll-margin-top: 95px; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 30px; box-shadow: 0 10px 28px rgba(22,34,51,0.07); margin: 22px 0; }
+.chapter-title { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 22px; }
+.topic { margin: 22px 0; padding: 22px; border-radius: 18px; background: var(--surface-soft); border: 1px solid var(--border); }
+.topic h3 { color: var(--primary); }
+.highlight, blockquote { margin: 18px 0; padding: 18px 20px; border-left: 5px solid var(--accent); background: rgba(0,168,132,0.10); border-radius: 14px; }
+.warning { border-left-color: #ffb020; background: var(--warning); }
+ul, ol { padding-left: 24px; }
+li + li { margin-top: 8px; }
+.codebox, pre { overflow-x: auto; padding: 18px; background: #101828; color: #eaf1ff; border-radius: 16px; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.92rem; line-height: 1.55; }
+.table-wrap { overflow-x: auto; margin: 18px 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-soft); color: var(--primary); }
+.diagram { padding: 18px; border-radius: 16px; background: #0f172a; color: #dbeafe; overflow-x: auto; white-space: pre; font-family: Consolas, monospace; }
+.accordion { border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin: 16px 0; background: var(--surface); }
+.accordion button { width: 100%; text-align: left; padding: 16px 18px; border: 0; background: var(--surface-soft); color: var(--text); font-weight: 900; cursor: pointer; }
+.accordion-content { display: none; padding: 18px; }
+.accordion.open .accordion-content { display: block; }
+.back-to-top { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--primary); color: white; font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow); display: none; }
+.back-to-top.show { display: block; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1050px) {
+  .unit-grid { grid-template-columns: repeat(2, 1fr); }
+  .reader-shell { grid-template-columns: 1fr; }
+  .sidebar { position: fixed; left: -330px; top: var(--topbar-height); z-index: 999; width: 310px; transition: left .25s ease; box-shadow: var(--shadow); }
+  body.sidebar-open .sidebar { left: 0; }
+  .sidebar-toggle { display: inline-grid; place-items: center; }
+  .top-actions .nav-link { display: none; }
+}
+@media (min-width: 1051px) { .sidebar-toggle { display: none; } }
+@media (max-width: 640px) {
+  .topbar { padding: 0 14px; }
+  .hero-card, .note-hero, .chapter, .ebook-section { padding: 22px; border-radius: 22px; }
+  .unit-grid { grid-template-columns: 1fr; }
+  .reader-main { padding: 24px 14px 80px; }
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE FIX PATCH
+   This patch prevents wide diagrams, code blocks, tables, and
+   long words from pushing the mobile screen sideways.
+------------------------------------------------------------ */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.topbar, .reader-shell, .reader-main, .chapter, .ebook-section, .topic, .note-hero, .hero-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.reader-shell {
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+}
+
+.reader-main {
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.markdown-body section {
+  scroll-margin-top: 95px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 10px 28px rgba(22,34,51,0.07);
+  margin: 22px 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.markdown-body hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+.markdown-body code:not(pre code) {
+  padding: 2px 6px;
+  border-radius: 7px;
+  background: var(--surface-soft);
+  color: var(--primary);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+pre, .codebox, .diagram {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 16px;
+}
+
+.table-wrap table {
+  min-width: 620px;
+}
+
+img, svg, canvas, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.brand span:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1050px) {
+  .reader-shell {
+    display: block;
+  }
+
+  .sidebar {
+    max-width: calc(100vw - 28px);
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --topbar-height: 64px;
+  }
+
+  .topbar {
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: 0.98rem;
+    min-width: 0;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    flex: 0 0 auto;
+  }
+
+  .theme-toggle, .sidebar-toggle {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 12vw, 2.7rem);
+    letter-spacing: -0.035em;
+  }
+
+  h2 {
+    font-size: clamp(1.35rem, 7vw, 2rem);
+  }
+
+  h3 {
+    font-size: 1.12rem;
+  }
+
+  .home-hero {
+    min-height: auto;
+    padding: 34px 12px 24px;
+  }
+
+  .hero-card {
+    padding: 24px 16px;
+    border-radius: 22px;
+  }
+
+  .hero-text {
+    font-size: 1rem;
+  }
+
+  .unit-grid-section {
+    padding: 24px 12px 50px;
+  }
+
+  .reader-main {
+    width: 100%;
+    padding: 18px 10px 72px;
+  }
+
+  .note-hero, .chapter, .ebook-section, .markdown-body section {
+    padding: 18px 14px;
+    border-radius: 18px;
+    margin: 14px 0;
+  }
+
+  .topic {
+    padding: 15px 12px;
+    border-radius: 15px;
+  }
+
+  blockquote, .highlight {
+    padding: 14px;
+    margin: 14px 0;
+  }
+
+  pre, .codebox, .diagram {
+    padding: 13px;
+    border-radius: 13px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  th, td {
+    padding: 10px;
+    font-size: 0.88rem;
+  }
+
+  ul, ol {
+    padding-left: 19px;
+  }
+
+  .back-to-top {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .reader-main {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .note-hero, .chapter, .ebook-section, .markdown-body section {
+    padding: 16px 11px;
+  }
+
+  .topbar {
+    padding: 0 8px;
+  }
+
+  .brand span:last-child {
+    max-width: 135px;
+  }
+}
+
+/* ------------------------------------------------------------
+   SIDEBAR STICKY/FIXED PATCH
+   The sidebar is now fixed below the sticky topbar on desktop,
+   so it does not move upward while scrolling long unit pages.
+------------------------------------------------------------ */
+.reader-shell {
+  display: block;
+  min-height: calc(100vh - var(--topbar-height));
+}
+
+.sidebar {
+  position: fixed;
+  top: var(--topbar-height);
+  left: 0;
+  bottom: 0;
+  z-index: 900;
+  width: var(--sidebar-width);
+  height: auto;
+  max-height: calc(100vh - var(--topbar-height));
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.reader-main {
+  width: min(980px, calc(100vw - var(--sidebar-width) - 48px));
+  margin-left: calc(var(--sidebar-width) + 24px);
+  margin-right: 24px;
+}
+
+.sidebar-unit-nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.unit-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--primary);
+  font-weight: 900;
+  text-align: center;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.unit-nav-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(22, 34, 51, 0.10);
+}
+
+.unit-nav-btn.primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.unit-nav-btn.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.unit-nav-btn.disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+@media (min-width: 1400px) {
+  .reader-main {
+    margin-left: calc(var(--sidebar-width) + ((100vw - var(--sidebar-width) - 980px) / 2));
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 1050px) {
+  .sidebar {
+    left: -330px;
+    width: 310px;
+    max-width: calc(100vw - 28px);
+    transition: left .25s ease;
+  }
+
+  body.sidebar-open .sidebar {
+    left: 0;
+  }
+
+  .reader-main {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* ------------------------------------------------------------
+   FINAL PROFESSIONAL POLISH PATCH
+   Goals:
+   1. Make navbar truly fixed/sticky on every page.
+   2. Remove the strange empty top gap beside the sidebar.
+   3. Improve sidebar design.
+   4. Improve chapter spacing, typography, and mobile reading.
+------------------------------------------------------------ */
+
+/* Fixed navbar: it now always stays visible at the top. */
+body {
+  padding-top: var(--topbar-height);
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1200;
+  height: var(--topbar-height);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+}
+
+body.dark .topbar {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+/* Because the navbar is fixed now, the sidebar starts exactly below it. */
+.sidebar {
+  top: var(--topbar-height);
+  max-height: calc(100vh - var(--topbar-height));
+  padding: 18px 16px 22px;
+  background:
+    linear-gradient(180deg, rgba(36, 87, 214, 0.055), transparent 170px),
+    var(--surface);
+}
+
+/* Cleaner sidebar scrollbar. */
+.sidebar::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar,
+pre::-webkit-scrollbar,
+.codebox::-webkit-scrollbar,
+.diagram::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.table-wrap::-webkit-scrollbar-thumb,
+pre::-webkit-scrollbar-thumb,
+.codebox::-webkit-scrollbar-thumb,
+.diagram::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 38%, transparent);
+  border-radius: 999px;
+}
+
+.sidebar::-webkit-scrollbar-track,
+.table-wrap::-webkit-scrollbar-track,
+pre::-webkit-scrollbar-track,
+.codebox::-webkit-scrollbar-track,
+.diagram::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Better previous/next unit buttons. */
+.sidebar-unit-nav {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: -18px -16px 16px;
+  padding: 14px 14px 16px;
+  background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--surface) 86%, transparent));
+  backdrop-filter: blur(14px);
+}
+
+.unit-nav-btn {
+  min-height: 40px;
+  padding: 8px 9px;
+  border-radius: 13px;
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.sidebar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 12px;
+  font-size: 0.74rem;
+}
+
+.sidebar-title::before {
+  content: "📚";
+  font-size: 1rem;
+}
+
+.toc-list {
+  gap: 5px;
+}
+
+.toc-list a {
+  position: relative;
+  padding: 9px 10px 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  font-weight: 760;
+}
+
+.toc-list a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.toc-list a:hover {
+  border-color: var(--border);
+  transform: translateX(2px);
+}
+
+.toc-list a.active {
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+  box-shadow: 0 8px 18px rgba(36, 87, 214, 0.08);
+}
+
+.toc-list a.active::before {
+  background: var(--primary);
+}
+
+/* Better reading width and chapter rhythm. */
+.reader-main {
+  padding-top: 34px;
+  padding-bottom: 100px;
+}
+
+.note-hero {
+  margin-bottom: 34px;
+}
+
+.note-hero h1 {
+  max-width: 900px;
+}
+
+.markdown-body section,
+.chapter,
+.ebook-section {
+  line-height: 1.78;
+}
+
+.markdown-body section {
+  margin: 26px 0;
+  padding: 32px;
+}
+
+.markdown-body section[id*="chapter"],
+.markdown-body section[id^="chapter"],
+.chapter {
+  border-top: 4px solid color-mix(in srgb, var(--primary) 72%, transparent);
+}
+
+.markdown-body h2,
+.chapter h2,
+.ebook-section h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.markdown-body h3 {
+  margin-top: 24px;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.markdown-body h4 {
+  margin-top: 20px;
+  margin-bottom: 8px;
+  color: color-mix(in srgb, var(--text) 86%, var(--primary));
+  font-size: 1.03rem;
+}
+
+.markdown-body p {
+  margin: 12px 0;
+}
+
+.markdown-body strong {
+  color: color-mix(in srgb, var(--primary) 82%, var(--text));
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin-top: 12px;
+  margin-bottom: 14px;
+}
+
+.markdown-body li::marker {
+  color: var(--primary);
+  font-weight: 900;
+}
+
+/* Premium cards and blocks. */
+.topic,
+blockquote,
+.highlight,
+pre,
+.codebox,
+.diagram,
+.table-wrap table {
+  box-shadow: 0 8px 22px rgba(22, 34, 51, 0.055);
+}
+
+body.dark .topic,
+body.dark blockquote,
+body.dark .highlight,
+body.dark pre,
+body.dark .codebox,
+body.dark .diagram,
+body.dark .table-wrap table {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+}
+
+blockquote,
+.highlight {
+  border-left-width: 4px;
+}
+
+pre,
+.codebox,
+.diagram {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Better homepage polish after fixed navbar. */
+.home-hero {
+  padding-top: 46px;
+}
+
+.unit-card {
+  min-height: 210px;
+}
+
+/* Mobile readability and navigation polish. */
+@media (max-width: 1050px) {
+  .sidebar {
+    z-index: 1150;
+    top: var(--topbar-height);
+    bottom: 0;
+    max-height: calc(100vh - var(--topbar-height));
+    border-right: 1px solid var(--border);
+  }
+
+  body.sidebar-open::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--topbar-height);
+    bottom: 0;
+    z-index: 1100;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(2px);
+  }
+
+  body.sidebar-open .sidebar {
+    z-index: 1160;
+  }
+
+  .reader-main {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    padding-top: var(--topbar-height);
+    font-size: 15.5px;
+    line-height: 1.72;
+  }
+
+  .topbar {
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
+  }
+
+  .reader-main {
+    padding-top: 14px;
+    padding-bottom: 82px;
+  }
+
+  .note-hero {
+    margin-bottom: 18px;
+  }
+
+  .note-hero h1 {
+    font-size: clamp(1.65rem, 9.8vw, 2.35rem);
+    line-height: 1.08;
+  }
+
+  .hero-text {
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .markdown-body section,
+  .chapter,
+  .ebook-section {
+    margin: 14px 0;
+    padding: 18px 13px;
+    line-height: 1.72;
+  }
+
+  .markdown-body h2,
+  .chapter h2,
+  .ebook-section h2 {
+    font-size: clamp(1.25rem, 7vw, 1.72rem);
+    line-height: 1.2;
+    margin-bottom: 13px;
+  }
+
+  .markdown-body h3 {
+    font-size: 1.08rem;
+    line-height: 1.25;
+    margin-top: 18px;
+  }
+
+  .markdown-body h4 {
+    font-size: 1rem;
+  }
+
+  .markdown-body p {
+    margin: 10px 0;
+  }
+
+  .topic,
+  blockquote,
+  .highlight {
+    padding: 13px 12px;
+    border-radius: 14px;
+  }
+
+  .sidebar-unit-nav {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .toc-list a {
+    font-size: 0.84rem;
+  }
+
+  .unit-card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  body {
+    font-size: 15px;
+  }
+
+  .brand span:last-child {
+    max-width: 128px;
+  }
+
+  .sidebar {
+    width: min(310px, calc(100vw - 22px));
+    left: calc(-1 * min(310px, calc(100vw - 22px)) - 12px);
+  }
+
+  body.sidebar-open .sidebar {
+    left: 0;
+  }
+
+  .unit-nav-btn {
+    font-size: 0.72rem;
+    padding: 7px 6px;
+  }
+
+  .markdown-body section,
+  .chapter,
+  .ebook-section,
+  .note-hero {
+    border-radius: 16px;
+  }
+
+  pre,
+  .codebox,
+  .diagram {
+    font-size: 0.74rem;
+  }
+}

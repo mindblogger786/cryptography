@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔐 UNIT 5: IP Security, SSL/TLS, SET &amp; System Security</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="sidebar-toggle" type="button" aria-label="Open sidebar">☰</button>
+    <a class="brand" href="../index.html"><span class="brand-icon">🔐</span><span>Cyber Notes</span></a>
+    <nav class="top-actions">
+      <a class="nav-link " href="unit1.html">Unit 1</a>
+<a class="nav-link " href="unit2.html">Unit 2</a>
+<a class="nav-link " href="unit3.html">Unit 3</a>
+<a class="nav-link " href="unit4.html">Unit 4</a>
+<a class="nav-link active" href="unit5.html">Unit 5</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="sidebar">
+      <div class="sidebar-unit-nav">
+        <a class="unit-nav-btn" href="unit4.html">← Previous Unit</a>
+        <span class="unit-nav-btn disabled">Next Unit →</span>
+      </div>
+      <p class="sidebar-title">Unit 5 Table of Contents</p>
+      <nav class="toc-list">
+        <a href="#top">Top</a>
+        <a href="#unit-roadmap-what-you-will-learn">🗺️ UNIT ROADMAP — What You Will Learn</a>
+<a href="#how-all-topics-connect">🔗 How All Topics Connect</a>
+<a href="#chapter-1-ip-security-ipsec">📌 CHAPTER 1: IP SECURITY (IPSec)</a>
+<a href="#11-why-ip-security">1.1 — Why IP Security?</a>
+<a href="#the-story-the-naked-internet">The Story: The Naked Internet</a>
+<a href="#the-ip-vulnerabilities">The IP Vulnerabilities</a>
+<a href="#the-solution-ipsec">The Solution: IPSec</a>
+<a href="#12-ipsec-architecture-overview">1.2 — IPSec Architecture Overview</a>
+<a href="#ipsec-components">IPSec Components</a>
+<a href="#ipsec-modes">IPSec Modes</a>
+<a href="#13-security-associations-sa">1.3 — Security Associations (SA)</a>
+<a href="#what-is-a-security-association">What is a Security Association?</a>
+<a href="#security-association-databases">Security Association Databases</a>
+<a href="#security-policy-database-spd">Security Policy Database (SPD)</a>
+<a href="#security-association-database-sad">Security Association Database (SAD)</a>
+<a href="#14-authentication-header-ah">1.4 — Authentication Header (AH)</a>
+<a href="#what-is-ah">What is AH?</a>
+<a href="#ah-header-format">AH Header Format</a>
+<a href="#what-icv-covers-what-ah-protects">What ICV Covers (What AH Protects)</a>
+<a href="#ah-in-transport-mode">AH in Transport Mode</a>
+<a href="#ah-in-tunnel-mode">AH in Tunnel Mode</a>
+<a href="#anti-replay-protection">Anti-Replay Protection</a>
+<a href="#15-encapsulating-security-payload-esp">1.5 — Encapsulating Security Payload (ESP)</a>
+<a href="#what-is-esp">What is ESP?</a>
+<a href="#esp-header-and-trailer-format">ESP Header and Trailer Format</a>
+<a href="#esp-in-transport-mode">ESP in Transport Mode</a>
+<a href="#esp-in-tunnel-mode-most-common-used-in-vpns">ESP in Tunnel Mode ⭐ Most Common (Used in VPNs)</a>
+<a href="#ah-vs-esp-comparison">AH vs ESP Comparison</a>
+<a href="#16-combining-security-associations">1.6 — Combining Security Associations</a>
+<a href="#sa-bundles">SA Bundles</a>
+<a href="#combination-1-transport-transport-end-to-end-e2e">Combination 1: Transport-Transport (End-to-End + E2E)</a>
+<a href="#combination-2-transport-tunnel-gateway-vpn-with-end-to-end">Combination 2: Transport-Tunnel (Gateway VPN with End-to-End)</a>
+<a href="#combination-3-tunnel-tunnel-nested-tunnels">Combination 3: Tunnel-Tunnel (Nested Tunnels)</a>
+<a href="#17-ipsec-key-management-ike">1.7 — IPSec Key Management (IKE)</a>
+<a href="#the-problem-manual-key-configuration">The Problem: Manual Key Configuration</a>
+<a href="#solution-ike-internet-key-exchange">Solution: IKE (Internet Key Exchange)</a>
+<a href="#ike-phases">IKE Phases</a>
+<a href="#phase-1-establishing-the-ike-sa-security-management-channel">Phase 1: Establishing the IKE SA (Security Management Channel)</a>
+<a href="#phase-2-negotiating-ipsec-sas-quick-mode">Phase 2: Negotiating IPSec SAs (Quick Mode)</a>
+<a href="#ikev2-modern-version">IKEv2 (Modern Version)</a>
+<a href="#vpn-using-ipsec-real-world">VPN Using IPSec — Real World</a>
+<a href="#chapter-2-secure-socket-layer-ssltls">📌 CHAPTER 2: SECURE SOCKET LAYER (SSL/TLS)</a>
+<a href="#21-why-ssltls">2.1 — Why SSL/TLS?</a>
+<a href="#the-problem-with-http">The Problem with HTTP</a>
+<a href="#the-solution-ssl">The Solution: SSL</a>
+<a href="#22-ssl-architecture">2.2 — SSL Architecture</a>
+<a href="#ssl-protocol-stack">SSL Protocol Stack</a>
+<a href="#23-ssl-handshake-protocol-complete">2.3 — SSL Handshake Protocol (Complete)</a>
+<a href="#the-handshake-setting-up-secure-communication">The Handshake — Setting Up Secure Communication</a>
+<a href="#ssltls-12-handshake-detailed">SSL/TLS 1.2 Handshake (Detailed)</a>
+<a href="#understanding-the-pre-master-secret">Understanding the Pre-Master Secret</a>
+<a href="#tls-13-handshake-significantly-faster">TLS 1.3 Handshake — Significantly Faster!</a>
+<a href="#24-ssl-record-protocol">2.4 — SSL Record Protocol</a>
+<a href="#what-the-record-protocol-does">What the Record Protocol Does</a>
+<a href="#ssl-record-format">SSL Record Format</a>
+<a href="#25-ssl-vs-tls-differences">2.5 — SSL vs TLS Differences</a>
+<a href="#perfect-forward-secrecy-pfs">Perfect Forward Secrecy (PFS)</a>
+<a href="#chapter-3-secure-electronic-transaction-set">📌 CHAPTER 3: SECURE ELECTRONIC TRANSACTION (SET)</a>
+<a href="#31-the-problem-with-online-payments">3.1 — The Problem with Online Payments</a>
+<a href="#why-ssl-alone-isnt-enough-for-payments">Why SSL Alone Isn&#x27;t Enough for Payments</a>
+<a href="#32-what-is-set">3.2 — What is SET?</a>
+<a href="#33-set-participants">3.3 — SET Participants</a>
+<a href="#34-set-certificates">3.4 — SET Certificates</a>
+<a href="#35-set-protocol-flow">3.5 — SET Protocol Flow</a>
+<a href="#the-brilliant-dual-signature">The Brilliant Dual Signature</a>
+<a href="#complete-set-transaction-flow">Complete SET Transaction Flow</a>
+<a href="#36-set-vs-ssl">3.6 — SET vs SSL</a>
+<a href="#chapter-4-system-security">📌 CHAPTER 4: SYSTEM SECURITY</a>
+<a href="#41-introduction-to-intrusion">4.1 — Introduction to Intrusion</a>
+<a href="#what-is-an-intrusion">What is an Intrusion?</a>
+<a href="#types-of-intruders">Types of Intruders</a>
+<a href="#intruder-skill-levels">Intruder Skill Levels</a>
+<a href="#common-intrusion-techniques">Common Intrusion Techniques</a>
+<a href="#42-intrusion-detection-systems-ids">4.2 — Intrusion Detection Systems (IDS)</a>
+<a href="#what-is-ids">What is IDS?</a>
+<a href="#types-of-ids">Types of IDS</a>
+<a href="#detection-approaches">Detection Approaches</a>
+<a href="#approach-1-statistical-anomaly-detection-behavior-based">Approach 1: Statistical Anomaly Detection (Behavior-based)</a>
+<a href="#approach-2-rule-based-detection-signature-based">Approach 2: Rule-Based Detection (Signature-based)</a>
+<a href="#approach-3-hybrid-detection">Approach 3: Hybrid Detection</a>
+<a href="#ids-vs-ips">IDS vs IPS</a>
+<a href="#ids-alerts-types">IDS Alerts — Types</a>
+<a href="#43-viruses-and-related-threats">4.3 — Viruses and Related Threats</a>
+<a href="#what-is-a-virus">What is a Virus?</a>
+<a href="#virus-life-cycle-four-phases">Virus Life Cycle (Four Phases)</a>
+<a href="#types-of-viruses-classification">Types of Viruses (Classification)</a>
+<a href="#types-of-malware-beyond-viruses">Types of Malware (Beyond Viruses)</a>
+<a href="#antivirus-techniques">Antivirus Techniques</a>
+<a href="#technique-1-signature-scanning">Technique 1: Signature Scanning</a>
+<a href="#technique-2-heuristic-analysis">Technique 2: Heuristic Analysis</a>
+<a href="#technique-3-integrity-checking">Technique 3: Integrity Checking</a>
+<a href="#technique-4-behavioral-monitoring-next-gen-antivirus">Technique 4: Behavioral Monitoring (Next-Gen Antivirus)</a>
+<a href="#44-firewalls">4.4 — Firewalls</a>
+<a href="#what-is-a-firewall">What is a Firewall?</a>
+<a href="#what-firewalls-can-and-cannot-do">What Firewalls Can and Cannot Do</a>
+<a href="#firewall-types">Firewall Types</a>
+<a href="#type-1-packet-filtering-firewall-generation-1">Type 1: Packet Filtering Firewall (Generation 1)</a>
+<a href="#type-2-stateful-inspection-firewall-generation-2">Type 2: Stateful Inspection Firewall (Generation 2)</a>
+<a href="#type-3-application-gateway-proxy-firewall">Type 3: Application Gateway (Proxy Firewall)</a>
+<a href="#type-4-circuit-level-gateway">Type 4: Circuit-Level Gateway</a>
+<a href="#firewall-architectures">Firewall Architectures</a>
+<a href="#architecture-1-single-firewall-screened-host">Architecture 1: Single Firewall (Screened Host)</a>
+<a href="#architecture-2-dmz-demilitarized-zone-most-common">Architecture 2: DMZ (Demilitarized Zone) — Most Common! ⭐</a>
+<a href="#architecture-3-dual-homed-host">Architecture 3: Dual-Homed Host</a>
+<a href="#next-generation-firewall-ngfw">Next-Generation Firewall (NGFW)</a>
+<a href="#firewall-rules-best-practices">Firewall Rules Best Practices</a>
+<a href="#unit-5-complete-revision-notes">📚 UNIT 5 — COMPLETE REVISION NOTES</a>
+<a href="#quick-revision-key-concepts">⚡ Quick Revision — Key Concepts</a>
+<a href="#top-interview-questions-with-answers">🎯 Top Interview Questions with Answers</a>
+<a href="#most-expected-exam-questions">📝 Most Expected Exam Questions</a>
+<a href="#practice-questions">💪 Practice Questions</a>
+<a href="#basic-level">Basic Level:</a>
+<a href="#medium-level">Medium Level:</a>
+<a href="#advanced-level">Advanced Level:</a>
+<a href="#scenario-based">Scenario-Based:</a>
+<a href="#final-mini-assignment">🏆 Final Mini Assignment</a>
+<a href="#complete-network-security-design-capstone-project">**&quot;Complete Network Security Design&quot; — Capstone Project**</a>
+<a href="#memory-tricks">🧠 Memory Tricks</a>
+<a href="#real-world-use-cases">🌍 Real-World Use Cases</a>
+<a href="#complete-course-summary">📚 Complete Course Summary</a>
+      </nav>
+    </aside>
+
+    <main class="reader-main markdown-body">
+      <section class="note-hero reveal" id="top">
+        <p class="eyebrow">Unit 5</p>
+        <h1>🔐 UNIT 5: IP Security, SSL/TLS, SET &amp; System Security</h1>
+        <p class="hero-text"><em>From Zero to Expert — Your Complete Final Unit Cybersecurity Masterclass</em></p>
+      </section>
+      <hr>
+<section class="ebook-section reveal" id="unit-roadmap-what-you-will-learn"><h2 class="chapter-title">🗺️ UNIT ROADMAP — What You Will Learn</h2>
+<pre class="codebox"><code>UNIT 5 LEARNING PATH
+=====================
+📌 CHAPTER 1: IP Security (IPSec)
+    ├── Why IP Security Exists
+    ├── IPSec Architecture &amp; Overview
+    ├── Security Associations (SA)
+    ├── Authentication Header (AH)
+    │   ├── AH in Transport Mode
+    │   └── AH in Tunnel Mode
+    ├── Encapsulating Security Payload (ESP)
+    │   ├── ESP in Transport Mode
+    │   └── ESP in Tunnel Mode
+    ├── Combining Security Associations
+    └── IPSec Key Management (IKE)
+
+📌 CHAPTER 2: Secure Socket Layer (SSL/TLS)
+    ├── Why SSL/TLS?
+    ├── SSL Architecture &amp; Protocol Stack
+    ├── SSL Handshake Protocol (Complete)
+    ├── SSL Record Protocol
+    ├── TLS vs SSL Differences
+    └── HTTPS in Action
+
+📌 CHAPTER 3: Secure Electronic Transaction (SET)
+    ├── Why SET?
+    ├── SET Participants
+    ├── SET Certificates
+    ├── SET Protocol Flow
+    └── SET vs SSL for E-Commerce
+
+📌 CHAPTER 4: System Security
+    ├── Intrusion — Types &amp; Techniques
+    ├── Intrusion Detection Systems (IDS)
+    │   ├── Statistical Anomaly Detection
+    │   ├── Rule-Based Detection
+    │   └── IDS vs IPS
+    ├── Viruses and Related Threats
+    │   ├── Virus Life Cycle
+    │   ├── Types of Malware
+    │   └── Antivirus Techniques
+    └── Firewalls
+        ├── Packet Filtering
+        ├── Stateful Inspection
+        ├── Application Gateway
+        ├── Circuit-Level Gateway
+        └── Firewall Architectures</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="how-all-topics-connect"><h2 class="chapter-title">🔗 How All Topics Connect</h2>
+<pre class="codebox"><code>THE SECURITY LAYERS MODEL:
+════════════════════════════════════════════════════════
+
+Application Layer  │  PGP, S/MIME, Kerberos (Unit 4)
+───────────────────┼──────────────────────────────────
+Transport Layer    │  SSL/TLS ← THIS UNIT
+───────────────────┼──────────────────────────────────
+Network Layer      │  IPSec ← THIS UNIT
+───────────────────┼──────────────────────────────────
+Data Link Layer    │  WPA2, MAC security
+
+SYSTEM PROTECTION (Wraps everything):
+  Firewall    = Controls what enters/leaves the network
+  IDS/IPS     = Detects/prevents intrusions
+  Antivirus   = Protects individual systems
+
+REAL WORLD FLOW:
+User → [Firewall screens packets]
+     → [IPSec secures network path]  ← OR
+     → [SSL/TLS secures application] ← OR BOTH!
+     → [IDS monitors for attacks]
+     → [Antivirus on end system]</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-1-ip-security-ipsec"><h2 class="chapter-title">📌 CHAPTER 1: IP SECURITY (IPSec)</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="11-why-ip-security"><h3>1.1 — Why IP Security?</h3>
+</section>
+<section class="ebook-section reveal" id="the-story-the-naked-internet"><h4>The Story: The Naked Internet</h4>
+<p>When the internet was designed in the 1970s-80s, it was built on a foundation of <strong>trust</strong>.</p>
+<p>The original internet connected:</p>
+<ul>
+<li>Universities</li>
+<li>Research labs  </li>
+<li>Government agencies</li>
+</ul>
+<p>All trusted each other. Security wasn't needed.</p>
+<p>The <strong>IP protocol (Internet Protocol)</strong> was designed purely for packet delivery — it provides:</p>
+<ul>
+<li>✅ Routing packets from source to destination</li>
+<li>❌ No confidentiality (packets travel in plaintext)</li>
+<li>❌ No integrity (packets can be modified in transit)</li>
+<li>❌ No authentication (anyone can forge source IP address!)</li>
+<li>❌ No access control</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-ip-vulnerabilities"><h4>The IP Vulnerabilities</h4>
+<pre class="codebox"><code>PROBLEM 1: IP SPOOFING
+─────────────────────
+Normal:  Packet arrives: Source=192.168.1.1 → Router trusts it
+
+Attack:  Hacker creates packet with Source=192.168.1.1 (forged!)
+         Router thinks it's from legitimate 192.168.1.1
+         → Bypass IP-based access controls!
+
+PROBLEM 2: PACKET SNIFFING
+───────────────────────────
+All packets travel through routers
+Any router owner CAN read all packets
+ISPs, governments, hackers with network access
+→ Privacy completely violated!
+
+PROBLEM 3: SESSION HIJACKING
+──────────────────────────────
+TCP connections identified by IP + port numbers
+Attacker who can see traffic can inject packets into existing sessions
+→ Take over your active connections!
+
+PROBLEM 4: DENIAL OF SERVICE
+──────────────────────────────
+No authentication means anyone can flood any server
+→ Legitimate users can't access services
+
+REAL EXAMPLE: The 2003 Northeast USA blackout
+Investigation found attackers had probed power grid SCADA systems
+via internet. These systems used unprotected IP!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-solution-ipsec"><h4>The Solution: IPSec</h4>
+<blockquote><strong>IPSec (IP Security)</strong> = A suite of protocols that adds security features to the IP layer — authentication, integrity, and confidentiality — transparently to applications.</blockquote>
+<p><strong>Key word: TRANSPARENT</strong></p>
+<ul>
+<li>Applications (web browsers, email clients) don't need to be modified</li>
+<li>IPSec works at the network layer</li>
+<li>All traffic from a machine is automatically protected!</li>
+</ul>
+<p><strong>Defined in:</strong> RFC 2401-2412 (1998), updated RFC 4301+ (2005)</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="12-ipsec-architecture-overview"><h3>1.2 — IPSec Architecture Overview</h3>
+</section>
+<section class="ebook-section reveal" id="ipsec-components"><h4>IPSec Components</h4>
+<pre class="codebox"><code>IPSec ARCHITECTURE:
+┌─────────────────────────────────────────────────────┐
+│                   IPSec Suite                        │
+│                                                      │
+│  ┌──────────────────┐  ┌───────────────────────┐   │
+│  │ Authentication   │  │ Encapsulating Security │   │
+│  │ Header (AH)      │  │ Payload (ESP)          │   │
+│  │                  │  │                        │   │
+│  │ Provides:        │  │ Provides:              │   │
+│  │ - Authentication │  │ - Authentication       │   │
+│  │ - Integrity      │  │ - Integrity            │   │
+│  │ - Anti-replay    │  │ - Confidentiality      │   │
+│  │ NO encryption!   │  │ - Anti-replay          │   │
+│  └──────────────────┘  └───────────────────────┘   │
+│                                                      │
+│  ┌──────────────────────────────────────────────┐   │
+│  │ Internet Key Exchange (IKE)                   │   │
+│  │ Automatically negotiates &amp; manages keys       │   │
+│  └──────────────────────────────────────────────┘   │
+│                                                      │
+│  ┌──────────────────────────────────────────────┐   │
+│  │ Security Policy Database (SPD)                │   │
+│  │ Security Association Database (SAD)           │   │
+│  └──────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────┘</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="ipsec-modes"><h4>IPSec Modes</h4>
+<p>IPSec works in two modes:</p>
+<pre class="codebox"><code>MODE 1: TRANSPORT MODE
+─────────────────────────────────────────────────
+Original IP Packet:
+┌────────────┬─────────────────────────────────┐
+│  IP Header │           DATA                  │
+└────────────┴─────────────────────────────────┘
+
+After IPSec Transport Mode:
+┌────────────┬──────────────┬─────────────────┐
+│  IP Header │ IPSec Header │ Protected Data  │
+└────────────┴──────────────┴─────────────────┘
+
+- Original IP header PRESERVED
+- Only data (payload) is protected
+- Used for: End-to-end communication between hosts
+- Faster, less overhead
+- IP addresses visible to everyone!
+
+MODE 2: TUNNEL MODE
+─────────────────────────────────────────────────
+Original IP Packet:
+┌──────────────┬──────────────────────────────┐
+│ Original IP  │        DATA                  │
+└──────────────┴──────────────────────────────┘
+
+After IPSec Tunnel Mode:
+┌────────────┬──────────────┬──────────────┬────────┐
+│  New IP    │ IPSec Header │ Original IP  │  DATA  │
+│  Header    │              │  Header      │        │
+└────────────┴──────────────┴──────────────┘────────┘
+
+- Entire original packet is wrapped
+- New IP header added
+- Original IP addresses HIDDEN!
+- Used for: VPNs, gateway-to-gateway communication
+- More overhead but better privacy</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="13-security-associations-sa"><h3>1.3 — Security Associations (SA)</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-a-security-association"><h4>What is a Security Association?</h4>
+<blockquote>A <strong>Security Association (SA)</strong> = A one-way "agreement" between two parties defining the security parameters for a connection.</blockquote>
+<blockquote><strong>Analogy: A Phone Line Contract 📞</strong><br><br>Before making a call, you agree on:<br>- Which phone number to use<br>- What language to speak<br>- Whether to use encryption on the call<br>- How long the call can last<br><br>This agreement = Security Association!</blockquote>
+<p><strong>Key SA Parameters:</strong></p>
+<pre class="codebox"><code>Security Parameters Index (SPI): 32-bit number identifying this SA
+Sequence Number Counter: For anti-replay protection
+Anti-Replay Window: Window of accepted sequence numbers
+AH/ESP Information: Algorithms and keys used
+Lifetime: How long this SA is valid
+IPSec Protocol Mode: Transport or Tunnel</code></pre>
+<p><strong>Important: SA is UNIDIRECTIONAL!</strong></p>
+<pre class="codebox"><code>For two-way communication between A and B:
+SA1: A → B (protects traffic from A to B)
+SA2: B → A (protects traffic from B to A)
+
+Each SA has different SPI, possibly different algorithms!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="security-association-databases"><h4>Security Association Databases</h4>
+</section>
+<section class="ebook-section reveal" id="security-policy-database-spd"><h5>Security Policy Database (SPD)</h5>
+<pre class="codebox"><code>Defines what to DO with each packet:
+- PROTECT: Apply IPSec (which SA?)
+- BYPASS: Let pass without IPSec
+- DISCARD: Drop the packet
+
+SPD Entry Example:
+Source IP: 192.168.1.0/24
+Dest IP:   10.0.0.0/8
+Protocol:  TCP
+Port:      443
+Action:    PROTECT with ESP (AES-256-CBC)</code></pre>
+</section>
+<section class="ebook-section reveal" id="security-association-database-sad"><h5>Security Association Database (SAD)</h5>
+<pre class="codebox"><code>Stores all currently active SAs:
+SPI: 0x12345678
+Source IP: 192.168.1.5
+Protocol: ESP
+Encryption: AES-256-CBC
+Enc Key: [secret key bytes]
+Auth: HMAC-SHA256
+Auth Key: [secret key bytes]
+Sequence: 1024 (current)
+Lifetime: expires 2024-12-31 23:59:59</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="14-authentication-header-ah"><h3>1.4 — Authentication Header (AH)</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-ah"><h4>What is AH?</h4>
+<blockquote><strong>AH (Authentication Header)</strong> = An IPSec protocol that provides:<br>- <strong>Authentication</strong> (packet from legitimate sender)<br>- <strong>Integrity</strong> (packet not modified)<br>- <strong>Anti-replay</strong> protection<br>- ❌ <strong>NO Confidentiality</strong> (data still visible — not encrypted!)</blockquote>
+<blockquote><strong>Analogy: Sealed Envelope with Signature 📬</strong><br><br>You put a letter in a transparent envelope (everyone can see contents).<br>You sign across the seal.<br>Anyone can verify signature → letter is authentic and unmodified.<br>But anyone can READ the contents through the transparent envelope!</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="ah-header-format"><h4>AH Header Format</h4>
+<pre class="codebox"><code>AH HEADER STRUCTURE:
+ 0               1               2               3
+ 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7
+┌───────────────┬───────────────┬───────────────────────────────┐
+│ Next Header   │ Payload Len   │           RESERVED            │
+│  (8 bits)     │  (8 bits)     │           (16 bits)           │
+├───────────────┴───────────────┴───────────────────────────────┤
+│               Security Parameters Index (SPI)                  │
+│                         (32 bits)                              │
+├───────────────────────────────────────────────────────────────┤
+│                     Sequence Number                            │
+│                         (32 bits)                              │
+├───────────────────────────────────────────────────────────────┤
+│                                                                │
+│              Integrity Check Value (ICV) - variable           │
+│                     (96, 128, or 256 bits)                     │
+│                                                                │
+└───────────────────────────────────────────────────────────────┘
+
+Fields Explained:
+Next Header: Protocol of next layer (TCP=6, UDP=17, ESP=50...)
+Payload Len: Length of AH header in 32-bit words - 2
+RESERVED:    All zeros (for future use)
+SPI:         32-bit value identifies the Security Association
+Seq Number:  Monotonically increasing (starts at 1, never repeats)
+ICV:         HMAC of the packet — provides integrity/authentication</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="what-icv-covers-what-ah-protects"><h4>What ICV Covers (What AH Protects)</h4>
+<pre class="codebox"><code>AH TRANSPORT MODE:
+┌──────────────────────────────────────────────────────┐
+│ IP Header │   AH Header   │       TCP/UDP Data       │
+└──────────────────────────────────────────────────────┘
+│←──── ICV computed over entire packet ────────────────│
+│  (some mutable IP fields zeroed before computation)  │
+
+MUTABLE FIELDS EXCLUDED from ICV (change in transit):
+- TTL (decremented at each router)
+- Checksum (changes when TTL changes)
+- DSCP/ECN (may be changed)
+IMMUTABLE FIELDS INCLUDED:
+- Source IP, Destination IP (must not change!)
+- SPI, Sequence Number, AH fields
+- All of TCP/UDP payload</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="ah-in-transport-mode"><h4>AH in Transport Mode</h4>
+<pre class="codebox"><code>ORIGINAL IP PACKET:
+┌─────────────────┬───────────────────────────┐
+│    IP Header    │         DATA              │
+└─────────────────┴───────────────────────────┘
+
+AFTER AH TRANSPORT MODE:
+┌─────────────────┬────────────┬──────────────┐
+│    IP Header    │ AH Header  │     DATA     │
+│  (Protocol=51) │ (ICV of all│(unencrypted) │
+│                 │  fields)   │              │
+└─────────────────┴────────────┴──────────────┘
+                  ↑
+              AH inserted here
+              Protocol number = 51
+
+What's protected: Authentication and Integrity of entire packet
+What's NOT:       DATA is still readable (no encryption!)
+IP addresses:     Original IPs visible (no hiding)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="ah-in-tunnel-mode"><h4>AH in Tunnel Mode</h4>
+<pre class="codebox"><code>ORIGINAL IP PACKET:
+┌──────────────────┬───────────────────────────┐
+│  Original IP Hdr │         DATA              │
+└──────────────────┴───────────────────────────┘
+
+AFTER AH TUNNEL MODE:
+┌────────────┬────────────┬──────────────────┬──────────┐
+│ New IP Hdr │ AH Header  │ Original IP Hdr  │  DATA    │
+│ (New src,  │(ICV covers │ (original IPs    │(still    │
+│  dest IPs) │everything  │  hidden behind   │ visible) │
+│            │ after AH)  │  AH!)            │          │
+└────────────┴────────────┴──────────────────┴──────────┘
+
+What's protected: Entire original packet including original IPs!
+What's NOT:       DATA still readable
+New IP Header:    Shows VPN gateway IPs, not original hosts
+Used for:         VPN tunnels between gateways</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="anti-replay-protection"><h4>Anti-Replay Protection</h4>
+<p><strong>How sequence numbers prevent replay attacks:</strong></p>
+<pre class="codebox"><code>SA created: Sender starts Sequence Number at 1
+Each packet sent: Sequence Number incremented by 1
+
+RECEIVER MAINTAINS A WINDOW (e.g., 64 packets):
+┌────────────────────────────────────────────────────────────┐
+│ Window: 100 to 163 (64-packet window)                       │
+│ Left boundary (100): Earliest acceptable packet            │
+│ Right boundary (163): Latest packet seen                   │
+│                                                            │
+│ 100...received  ← accepted packets  ← 163 (latest seen)  │
+│                                                            │
+│ Packet &lt; 100:   REJECT (too old, possible replay!)        │
+│ 100-163:        Check if already received (reject if yes)  │
+│ &gt; 163:          ACCEPT (new, advance window)              │
+└────────────────────────────────────────────────────────────┘
+
+ATTACK SCENARIO:
+Attacker captures packet with Seq=50 → tries to replay later
+When replayed: Seq=50 &lt; window left boundary (100) → REJECTED!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="15-encapsulating-security-payload-esp"><h3>1.5 — Encapsulating Security Payload (ESP)</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-esp"><h4>What is ESP?</h4>
+<blockquote><strong>ESP (Encapsulating Security Payload)</strong> = An IPSec protocol that provides:<br>- <strong>Confidentiality</strong> (encryption — data hidden!)<br>- <strong>Authentication</strong> (optional but recommended)<br>- <strong>Integrity</strong> (packet not modified)<br>- <strong>Anti-replay</strong> protection</blockquote>
+<blockquote><strong>Analogy: Sealed Opaque Envelope 🔒📬</strong><br><br>You put a letter in an OPAQUE envelope.<br>You seal and sign across the seal.<br>No one can see the contents (confidentiality).<br>Any tampering breaks the seal (integrity).<br>The signature proves you sent it (authentication).</blockquote>
+<p><strong>ESP vs AH:</strong></p>
+<pre class="codebox"><code>AH:   Integrity + Authentication, NO encryption
+ESP:  Integrity + Authentication + ENCRYPTION (all three!)
+ESP is generally preferred over AH in modern deployments!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="esp-header-and-trailer-format"><h4>ESP Header and Trailer Format</h4>
+<pre class="codebox"><code>ESP PACKET STRUCTURE:
+┌───────────────────────────────────────┐
+│           ESP Header                  │  ← Not encrypted
+│  ┌─────────────────────────────────┐ │
+│  │ SPI (32 bits)                   │ │
+│  │ Sequence Number (32 bits)       │ │
+│  └─────────────────────────────────┘ │
+├───────────────────────────────────────┤
+│                                       │  ← ENCRYPTED
+│           PAYLOAD DATA                │
+│      (Original IP data or packet)     │
+│                                       │
+├───────────────────────────────────────┤
+│           ESP Trailer                 │  ← ENCRYPTED
+│  ┌─────────────────────────────────┐ │
+│  │ Padding (variable 0-255 bytes)  │ │
+│  │ Pad Length (8 bits)             │ │
+│  │ Next Header (8 bits)            │ │
+│  └─────────────────────────────────┘ │
+├───────────────────────────────────────┤
+│      ESP Auth Data (ICV)              │  ← Not encrypted
+│  (covers SPI + Seq# + Payload + Trail)│  ← Authentication
+└───────────────────────────────────────┘
+
+ENCRYPTION covers: Payload + Padding + Pad Length + Next Header
+AUTHENTICATION covers: SPI + Seq# + Payload + ESP Trailer
+  (but NOT the ESP Auth Data itself, and NOT the outer IP header!)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="esp-in-transport-mode"><h4>ESP in Transport Mode</h4>
+<pre class="codebox"><code>ORIGINAL IP PACKET:
+┌─────────────────┬───────────────────────────┐
+│    IP Header    │        TCP + DATA         │
+└─────────────────┴───────────────────────────┘
+
+AFTER ESP TRANSPORT MODE:
+┌────────────┬────────────┬───────────────────┬────────────┬──────────┐
+│ IP Header  │ESP Header  │   TCP + DATA      │ESP Trailer │ ESP Auth │
+│(Protocol= │(SPI+SeqNum)│  ← ENCRYPTED →    │(Pad+NH)    │  (ICV)   │
+│   50)      │            │                   │← ENCRYPTED │          │
+└────────────┴────────────┴───────────────────┴────────────┴──────────┘
+
+                 │←─────────── Encrypted ──────────────→│
+                 │←────────────────────── Authenticated ──────────────→│
+                   (Not including outer IP header)
+
+IP addresses VISIBLE (transport mode)
+DATA completely hidden
+Authentication of data (not IP header)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="esp-in-tunnel-mode-most-common-used-in-vpns"><h4>ESP in Tunnel Mode ⭐ Most Common (Used in VPNs)</h4>
+<pre class="codebox"><code>ORIGINAL IP PACKET:
+┌──────────────────┬───────────────────────┐
+│ Original IP Hdr  │      TCP + DATA       │
+└──────────────────┴───────────────────────┘
+
+AFTER ESP TUNNEL MODE:
+┌────────────┬────────────┬──────────────────┬───────────────────┬────────────┬──────────┐
+│ New IP Hdr │ESP Header  │ Original IP Hdr  │    TCP + DATA     │ESP Trailer │ ESP Auth │
+│(VPN gateway│(SPI+SeqNum)│                  │                   │(Pad+NH)    │  (ICV)   │
+│   IPs)     │            │←──────────────────────── ENCRYPTED ──────────────→│          │
+└────────────┴────────────┴──────────────────┴───────────────────┴────────────┴──────────┘
+
+                           │←────────────────────────────────── Authenticated ───────────────→│
+
+NEW IP HEADER: Shows VPN gateway to gateway communication
+ORIGINAL IPs: COMPLETELY HIDDEN inside encrypted payload
+ENTIRE ORIGINAL PACKET: Encrypted and authenticated!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="ah-vs-esp-comparison"><h4>AH vs ESP Comparison</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>AH</th><th>ESP</th></tr></thead>
+<tbody>
+<tr><td>Confidentiality (Encryption)</td><td>❌ NO</td><td>✅ YES</td></tr>
+<tr><td>Authentication</td><td>✅ YES</td><td>✅ YES (optional)</td></tr>
+<tr><td>Integrity</td><td>✅ YES</td><td>✅ YES</td></tr>
+<tr><td>Anti-replay</td><td>✅ YES</td><td>✅ YES</td></tr>
+<tr><td>IP header protection</td><td>Partial (immutable fields)</td><td>Tunnel: YES, Transport: Partial</td></tr>
+<tr><td>Protocol number</td><td>51</td><td>50</td></tr>
+<tr><td>Use case</td><td>When encryption not needed</td><td>General purpose (recommended)</td></tr>
+<tr><td>NAT compatibility</td><td>❌ Breaks NAT</td><td>✅ Works with NAT</td></tr>
+<tr><td>Modern usage</td><td>Rarely used alone</td><td>Standard choice</td></tr>
+</tbody>
+</table></div>
+<blockquote>💡 <strong>In practice: ESP with authentication is preferred over AH.</strong><br><br>Why? ESP does everything AH does PLUS adds confidentiality.<br>AH is incompatible with NAT (Network Address Translation)<br>Most modern VPNs use ESP in Tunnel Mode.</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="16-combining-security-associations"><h3>1.6 — Combining Security Associations</h3>
+</section>
+<section class="ebook-section reveal" id="sa-bundles"><h4>SA Bundles</h4>
+<p>Sometimes a single SA doesn't provide all needed security. Multiple SAs can be combined:</p>
+<blockquote><strong>SA Bundle</strong> = A sequence of SAs that are applied together.</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="combination-1-transport-transport-end-to-end-e2e"><h4>Combination 1: Transport-Transport (End-to-End + E2E)</h4>
+<pre class="codebox"><code>Two hosts that need both authentication and encryption:
+
+Host A → Host B:
+
+First SA (AH Transport): Authentication
+Second SA (ESP Transport): Encryption
+
+Application of SAs:
+Original: [IP Hdr | TCP | Data]
+After ESP: [IP Hdr | ESP | TCP | Data (encrypted) | ESP Trail | ESP Auth]
+After AH:  [IP Hdr | AH | ESP | TCP | Data | ESP Trail | ESP Auth]
+
+Process:
+1. Apply ESP first → encrypts data
+2. Apply AH → authenticates everything including ESP
+
+Result:
+- Data is encrypted (ESP)
+- Entire packet including ESP authenticated (AH)
+- Protects against tampering with ESP header itself!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="combination-2-transport-tunnel-gateway-vpn-with-end-to-end"><h4>Combination 2: Transport-Tunnel (Gateway VPN with End-to-End)</h4>
+<pre class="codebox"><code>SCENARIO: 
+Host A → [Internet] → VPN Gateway → Host B
+
+SA1: ESP Tunnel mode between gateways (hides original IPs)
+SA2: AH Transport mode between hosts (end-to-end authentication)
+
+┌──────┐              ┌─────────┐    ┌─────────┐              ┌──────┐
+│Host A│──AH(Transport)──────────────────────────AH(Transport)──│Host B│
+│      │──ESP(Tunnel)──►│Gateway│────│Gateway │──ESP(Tunnel)───►│      │
+└──────┘              └─────────┘    └─────────┘              └──────┘
+    SA2 (end-to-end)        SA1 (gateway-to-gateway)    SA2 (end-to-end)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="combination-3-tunnel-tunnel-nested-tunnels"><h4>Combination 3: Tunnel-Tunnel (Nested Tunnels)</h4>
+<pre class="codebox"><code>SCENARIO: Extra high-security government communication
+
+Host A → [Network1] → Gateway1 → [Network2] → Gateway2 → Host B
+
+Inner Tunnel: ESP between gateways 1-2 (encrypts data)
+Outer Tunnel: AH between endpoints (authenticates end-to-end)
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ Outer AH Tunnel (authentication end-to-end)                          │
+│  ┌───────────────────────────────────────────────────────────────┐   │
+│  │ Inner ESP Tunnel (encryption gateway-to-gateway)               │   │
+│  │ [New IP Hdr2][ESP][New IP Hdr1][ESP][Orig IP][TCP][Data][Auth] │   │
+│  └───────────────────────────────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────────────────────┘</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="17-ipsec-key-management-ike"><h3>1.7 — IPSec Key Management (IKE)</h3>
+</section>
+<section class="ebook-section reveal" id="the-problem-manual-key-configuration"><h4>The Problem: Manual Key Configuration</h4>
+<p>Before IKE, administrators had to <strong>manually configure</strong> security associations:</p>
+<ul>
+<li>Type in encryption keys</li>
+<li>Specify algorithms</li>
+<li>Set lifetimes</li>
+<li>For every pair of communicating devices!</li>
+</ul>
+<pre class="codebox"><code>For 1000 devices communicating with 1000 others:
+1000 × 999 / 2 = ~500,000 SAs to configure manually!
+Completely impractical!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="solution-ike-internet-key-exchange"><h4>Solution: IKE (Internet Key Exchange)</h4>
+<blockquote><strong>IKE</strong> = A protocol that automatically negotiates and establishes IPSec Security Associations.</blockquote>
+<p><strong>IKE is built on:</strong></p>
+<pre class="codebox"><code>ISAKMP: Internet Security Association and Key Management Protocol
+        Framework for establishing, negotiating, modifying, deleting SAs
+        
+Oakley: Key determination protocol (based on Diffie-Hellman)
+        Provides the actual key exchange mechanism
+        
+SKEME:  Key exchange mechanism (alternative to Oakley)
+
+IKE = ISAKMP + Oakley + SKEME combined</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="ike-phases"><h4>IKE Phases</h4>
+<p>IKE operates in <strong>two phases</strong>:</p>
+</section>
+<section class="ebook-section reveal" id="phase-1-establishing-the-ike-sa-security-management-channel"><h5>Phase 1: Establishing the IKE SA (Security Management Channel)</h5>
+<pre class="codebox"><code>PURPOSE: Create a secure management channel between the two peers
+         This channel will be used to negotiate IPSec SAs!
+
+PHASE 1 NEGOTIATES:
+- Encryption algorithm (AES, 3DES)
+- Hash algorithm (SHA-256, SHA-384)
+- Authentication method (certificates, pre-shared key)
+- DH group (which DH parameters to use)
+- Lifetime of Phase 1 SA
+
+PHASE 1 MODES:
+
+Main Mode (6 messages):
+MSG 1: Initiator → Responder: "I want to use these security params..."
+MSG 2: Responder → Initiator: "Agreed! Use these specific params"
+MSG 3: Initiator → Responder: DH public value + nonce
+MSG 4: Responder → Initiator: DH public value + nonce
+       [Both sides compute same DH shared secret!]
+MSG 5: Initiator → Responder: Identity (encrypted with DH-derived key)
+MSG 6: Responder → Initiator: Identity + Authentication (encrypted)
+
+Aggressive Mode (3 messages):
+MSG 1: Initiator sends everything in one message (SA params + DH)
+MSG 2: Responder replies with everything (acceptance + DH + auth)
+MSG 3: Initiator confirms
+Faster but less secure (negotiation params visible before encryption)</code></pre>
+</section>
+<section class="ebook-section reveal" id="phase-2-negotiating-ipsec-sas-quick-mode"><h5>Phase 2: Negotiating IPSec SAs (Quick Mode)</h5>
+<pre class="codebox"><code>PURPOSE: Using the Phase 1 secure channel, negotiate actual IPSec SAs
+
+PHASE 2 NEGOTIATES (3 messages, all encrypted):
+MSG 1: Initiator → Responder: 
+       SA proposals for AH/ESP (algorithms, lifetimes)
+       Nonce, Optional DH
+       
+MSG 2: Responder → Initiator:
+       Accepted SA parameters
+       Nonce, Optional DH
+       
+MSG 3: Initiator → Responder:
+       Hash proving message 1 belongs to this exchange
+
+Result: 
+- Two IPSec SAs created (one for each direction)
+- Keys derived from Phase 1 material + nonces + optional DH
+- IPSec traffic can now flow securely!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="ikev2-modern-version"><h4>IKEv2 (Modern Version)</h4>
+<p><strong>IKEv2 (RFC 7296, 2014)</strong> simplified IKE dramatically:</p>
+<pre class="codebox"><code>IKEv1              IKEv2 IMPROVEMENT
+─────────────────────────────────────────────────────────
+Complex (2 phases,  Simplified (4 messages to establish!)
+ multiple modes)
+No NAT traversal    Built-in NAT traversal
+No mobility         MOBIKE for mobile devices
+Complex reauthent.  Simple session resumption
+Separate protocols  Fully integrated design</code></pre>
+<p><strong>IKEv2 in 4 messages:</strong></p>
+<pre class="codebox"><code>Message 1: Initiator → SA + Key Exchange + Nonce
+Message 2: Responder → SA + Key Exchange + Nonce
+Message 3: Initiator → Identity + Auth + Child SA request (encrypted!)
+Message 4: Responder → Identity + Auth + Child SA created (encrypted!)
+
+Done! IPSec tunnel established in 2 round trips.</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="vpn-using-ipsec-real-world"><h4>VPN Using IPSec — Real World</h4>
+<pre class="codebox"><code>CORPORATE VPN SCENARIO:
+Employee at home → Corporate Network
+
+1. Employee clicks "Connect VPN" on laptop
+2. IKEv2 runs:
+   - Laptop authenticates with company certificate
+   - Company VPN gateway authenticates too
+   - DH key exchange → Shared secret
+   - IPSec SAs established
+3. All traffic from laptop:
+   - Encrypted with AES-256
+   - Wrapped in ESP Tunnel Mode
+   - Sent to company VPN gateway
+4. Gateway unwraps → forwards to internal network
+5. Employee can access internal resources!
+
+Employee sees: Office network
+Internet sees: Encrypted gibberish going to VPN gateway
+VPN Gateway: "This is valid authenticated tunnel"</code></pre>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-2-secure-socket-layer-ssltls"><h2 class="chapter-title">📌 CHAPTER 2: SECURE SOCKET LAYER (SSL/TLS)</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="21-why-ssltls"><h3>2.1 — Why SSL/TLS?</h3>
+</section>
+<section class="ebook-section reveal" id="the-problem-with-http"><h4>The Problem with HTTP</h4>
+<p>In the early 1990s, the World Wide Web exploded.</p>
+<p>People wanted to:</p>
+<ul>
+<li>Buy things online</li>
+<li>Do banking online</li>
+<li>Send personal information</li>
+</ul>
+<p>But HTTP was completely insecure:</p>
+<pre class="codebox"><code>Regular HTTP:
+Browser → [GET /login.php HTTP/1.1] → Server (visible to everyone!)
+          [POST username=alice&amp;password=secret123] → (PLAINTEXT!)
+
+Anyone between browser and server could read:
+- Your passwords
+- Your credit card numbers
+- Your personal details</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-solution-ssl"><h4>The Solution: SSL</h4>
+<p><strong>Netscape</strong> created SSL (Secure Sockets Layer) in <strong>1994</strong> to solve this problem.</p>
+<p>SSL sits <strong>between</strong> the application layer (HTTP) and the transport layer (TCP):</p>
+<pre class="codebox"><code>APPLICATION LAYER:  HTTP, FTP, SMTP, IMAP...
+                         │
+                    SSL/TLS LAYER ← "Security wrapper"
+                         │
+TRANSPORT LAYER:        TCP
+                         │
+NETWORK LAYER:          IP</code></pre>
+<p><strong>SSL Timeline:</strong></p>
+<pre class="codebox"><code>1994: SSL v1.0 (Netscape, never released — too buggy)
+1995: SSL v2.0 (first public release, had serious flaws)
+1996: SSL v3.0 (major redesign, widely adopted)
+1999: TLS v1.0 (IETF standardized version of SSL, RFC 2246)
+2006: TLS v1.1 (minor security improvements)
+2008: TLS v1.2 (major improvements, still widely used)
+2018: TLS v1.3 (major redesign, current standard)
+
+SSL is technically "deprecated" — but we still say "SSL" colloquially
+The HTTPS padlock in your browser = TLS v1.2 or v1.3</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="22-ssl-architecture"><h3>2.2 — SSL Architecture</h3>
+</section>
+<section class="ebook-section reveal" id="ssl-protocol-stack"><h4>SSL Protocol Stack</h4>
+<pre class="codebox"><code>SSL/TLS has TWO main layers:
+
+UPPER LAYER (SSL Sub-protocols):
+┌─────────────┬──────────────────┬────────────────┬──────────────┐
+│  Handshake  │  Change Cipher   │    Alert       │ Application  │
+│  Protocol   │  Spec Protocol   │    Protocol    │    Data      │
+├─────────────┴──────────────────┴────────────────┴──────────────┤
+│                   SSL RECORD PROTOCOL                            │
+│              (The foundation, handles all data)                  │
+└──────────────────────────────────────────────────────────────────┘
+
+EXPLANATION OF EACH:
+
+1. Handshake Protocol:
+   - Negotiate cipher suites (which algorithms to use)
+   - Authenticate server (and optionally client)
+   - Establish session keys via key exchange
+   
+2. Change Cipher Spec Protocol:
+   - Single message: "I'm switching to the negotiated encryption now!"
+   - Signals other side to start using new cipher
+   
+3. Alert Protocol:
+   - Communicates error/warning conditions
+   - Example: "certificate_expired", "bad_record_mac", "close_notify"
+   - Can be fatal (close connection) or warning (continue)
+   
+4. Record Protocol:
+   - Handles fragmentation of data
+   - Compression (optional)
+   - Adds MAC for integrity
+   - Encrypts
+   - Adds record header</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="23-ssl-handshake-protocol-complete"><h3>2.3 — SSL Handshake Protocol (Complete)</h3>
+</section>
+<section class="ebook-section reveal" id="the-handshake-setting-up-secure-communication"><h4>The Handshake — Setting Up Secure Communication</h4>
+<blockquote><strong>Analogy: A Business Meeting Setup 🤝</strong><br><br>Before doing business:<br>1. "Hello, I can speak English, French, or Spanish" (capabilities)<br>2. "Let's speak English" (agreement)<br>3. Both show ID cards (certificates)<br>4. Agree on a private code word (key exchange)<br>5. "Okay, let's start the meeting!" (begin encryption)</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="ssltls-12-handshake-detailed"><h4>SSL/TLS 1.2 Handshake (Detailed)</h4>
+<pre class="codebox"><code>CLIENT                                              SERVER
+  │                                                    │
+  │──── (1) ClientHello ──────────────────────────────►│
+  │  TLS version: 1.2                                  │
+  │  Random: Client_Random (32 bytes)                  │
+  │  Session ID: (empty or previous)                   │
+  │  Cipher Suites: [                                  │
+  │    TLS_RSA_WITH_AES_256_CBC_SHA256,               │
+  │    TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,        │
+  │    TLS_DHE_RSA_WITH_AES_256_GCM_SHA384, ...      │
+  │  ]                                                 │
+  │  Compression Methods: [null]                       │
+  │  Extensions: SNI (server name), supported curves...│
+  │                                                    │
+  │◄─── (2) ServerHello ──────────────────────────────│
+  │  TLS version: 1.2                                  │
+  │  Random: Server_Random (32 bytes)                  │
+  │  Session ID: (assigned)                            │
+  │  Chosen Cipher Suite:                              │
+  │    TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384          │
+  │  Compression: null                                 │
+  │                                                    │
+  │◄─── (3) Certificate ──────────────────────────────│
+  │  Server's X.509 certificate(s)                     │
+  │  [Certificate chain: server cert + intermediate CA]│
+  │                                                    │
+  │◄─── (4) ServerKeyExchange (if needed) ────────────│
+  │  For ECDHE cipher: Server's DH/ECDH public value   │
+  │  Signed with server's private key                  │
+  │  (Not sent for RSA key exchange)                   │
+  │                                                    │
+  │◄─── (5) ServerHelloDone ──────────────────────────│
+  │  "I'm done with my hello messages"                 │
+  │                                                    │
+ CLIENT VERIFIES:
+ - Is cert from trusted CA? (Check chain)
+ - Is cert not expired?
+ - Is cert for this server (SNI match)?
+ - Verify ServerKeyExchange signature
+ - If all good → proceed!
+  │                                                    │
+  │──── (6) ClientKeyExchange ────────────────────────►│
+  │  RSA mode: Pre-master secret encrypted with       │
+  │            server's public key                     │
+  │  ECDHE mode: Client's DH/ECDH public value        │
+  │                                                    │
+ BOTH COMPUTE: Pre-master secret
+               Master secret = PRF(pre-master, 
+                 "master secret", Client_Random + Server_Random)
+               Session keys derived from master secret:
+               - Client write key (C→S encryption)
+               - Server write key (S→C encryption)
+               - Client MAC key  (C→S authentication)
+               - Server MAC key  (S→C authentication)
+  │                                                    │
+  │──── (7) ChangeCipherSpec ─────────────────────────►│
+  │  "I'm switching to the agreed encryption now!"     │
+  │                                                    │
+  │──── (8) Finished ─────────────────────────────────►│
+  │  HMAC of all handshake messages so far             │
+  │  FIRST message encrypted with new session keys!    │
+  │  Proves: I computed correct session keys,          │
+  │          No handshake tampering occurred           │
+  │                                                    │
+  │◄─── (9) ChangeCipherSpec ─────────────────────────│
+  │  "I'm also switching to encryption!"               │
+  │                                                    │
+  │◄─── (10) Finished ────────────────────────────────│
+  │  HMAC of all handshake messages                    │
+  │  Encrypted with session keys                       │
+  │  Proves server computed correct session keys       │
+  │                                                    │
+  │◄══════════════════════════════════════════════════►│
+  │         SECURE ENCRYPTED COMMUNICATION             │
+  │    All HTTP data now encrypted and authenticated   │</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="understanding-the-pre-master-secret"><h4>Understanding the Pre-Master Secret</h4>
+<pre class="codebox"><code>KEY DERIVATION CHAIN:
+══════════════════════
+
+PRE-MASTER SECRET
+  - Generated randomly by client (RSA mode) OR
+  - Computed via DH (ECDHE mode)
+  - Temporary, deleted after use
+        ↓
+MASTER SECRET (48 bytes)
+  = PRF(pre_master_secret, "master secret",
+        ClientHello.random + ServerHello.random)
+  
+  Why Client_Random + Server_Random?
+  - Adds freshness! Even if pre_master_secret is somehow reused,
+  - different randoms → completely different master secret
+  - Prevents replay attacks
+        ↓
+KEY MATERIAL (from PRF expansion)
+  Key material = PRF(master_secret, "key expansion",
+                     ServerHello.random + ClientHello.random)
+                     
+  Split into:
+  - client_write_MAC_key  (authenticate C→S traffic)
+  - server_write_MAC_key  (authenticate S→C traffic)
+  - client_write_key      (encrypt C→S traffic)
+  - server_write_key      (encrypt S→C traffic)
+  - client_write_IV       (initialization vector for C→S)
+  - server_write_IV       (initialization vector for S→C)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="tls-13-handshake-significantly-faster"><h4>TLS 1.3 Handshake — Significantly Faster!</h4>
+<pre class="codebox"><code>CLIENT                              SERVER
+  │                                    │
+  │──── (1) ClientHello ──────────────►│
+  │  Supported TLS versions            │
+  │  Key Share: DH public values       │ ← Sends DH immediately!
+  │  Cipher suites                     │
+  │  Pre-shared key info (optional)    │
+  │                                    │
+  │◄─── (2) ServerHello ──────────────│
+  │  Chosen TLS version: 1.3          │
+  │  Chosen cipher suite               │
+  │  Key Share: Server DH public value │ ← DH in same message!
+  │                                    │
+  │  [Key Exchange happens HERE!]      │
+  │  Both sides compute session keys!  │
+  │                                    │
+  │◄─── (3) {Certificate} ────────────│ ← Encrypted!
+  │◄─── (4) {CertificateVerify} ──────│ ← Encrypted!
+  │◄─── (5) {Finished} ───────────────│ ← Encrypted!
+  │                                    │
+  │──── (6) {Finished} ───────────────►│ ← Encrypted!
+  │                                    │
+  │◄══════════════════════════════════►│
+  │     SECURE COMMUNICATION!          │
+
+COMPARISON:
+TLS 1.2: 2 round-trips before first data
+TLS 1.3: 1 round-trip before first data (50% faster!)
+
+TLS 1.3 also supports 0-RTT (zero round-trip) for resumption:
+Client sends application data WITH first handshake message!
+(For returning users who already have session ticket)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="24-ssl-record-protocol"><h3>2.4 — SSL Record Protocol</h3>
+</section>
+<section class="ebook-section reveal" id="what-the-record-protocol-does"><h4>What the Record Protocol Does</h4>
+<p>Every piece of data (handshake, application data, alerts) goes through the Record Protocol:</p>
+<pre class="codebox"><code>RECORD PROTOCOL PROCESSING:
+
+INPUT: Data from higher layer (e.g., 16KB of HTTP response)
+
+STEP 1: FRAGMENT
+  Split into blocks ≤ 16,384 bytes (2^14 bytes)
+  16KB → [Fragment 1: 16KB] [Fragment 2: remaining]
+
+STEP 2: COMPRESS (optional, mostly disabled in TLS 1.3)
+  Apply compression algorithm
+  Note: Compression disabled in TLS 1.3 due to CRIME attack!
+
+STEP 3: ADD MAC (Message Authentication Code)
+  MAC = HMAC(MAC_key, seq_num || type || version || length || data)
+  Provides integrity and authentication
+  seq_num prevents replay of individual records
+
+STEP 4: ENCRYPT
+  Encrypt (compressed data + MAC) with session key
+  Using negotiated cipher (AES-GCM, ChaCha20-Poly1305, etc.)
+
+STEP 5: ADD RECORD HEADER
+  Content Type: (20=ChangeCipherSpec, 21=Alert, 22=Handshake, 23=AppData)
+  Version: TLS version
+  Length: Length of encrypted payload
+
+RESULT: TLS Record ready for TCP transmission</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="ssl-record-format"><h4>SSL Record Format</h4>
+<pre class="codebox"><code>TLS RECORD STRUCTURE:
+┌──────────────────────────────────────────┐
+│ Content Type (1 byte)                    │
+│   20 = Change Cipher Spec                │
+│   21 = Alert                             │
+│   22 = Handshake                         │
+│   23 = Application Data                  │
+├──────────────────────────────────────────┤
+│ Protocol Version (2 bytes)               │
+│   0x0303 = TLS 1.2                      │
+│   0x0303 = TLS 1.3 (same! for compat.)  │
+├──────────────────────────────────────────┤
+│ Length (2 bytes)                         │
+│   Length of encrypted data below         │
+├──────────────────────────────────────────┤
+│                                          │
+│   ENCRYPTED DATA                         │
+│   (original data + MAC, all encrypted)   │
+│                                          │
+└──────────────────────────────────────────┘</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="25-ssl-vs-tls-differences"><h3>2.5 — SSL vs TLS Differences</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>SSL 3.0</th><th>TLS 1.2</th><th>TLS 1.3</th></tr></thead>
+<tbody>
+<tr><td>Year</td><td>1996</td><td>2008</td><td>2018</td></tr>
+<tr><td>Status</td><td>❌ Broken</td><td>⚠️ Deprecated</td><td>✅ Current</td></tr>
+<tr><td>Cipher suites</td><td>Weak</td><td>Many, some weak</td><td>Only strong</td></tr>
+<tr><td>Key exchange</td><td>RSA, DH</td><td>RSA, DHE, ECDHE</td><td>ECDHE only (PFS!)</td></tr>
+<tr><td>MAC</td><td>HMAC (weak use)</td><td>HMAC-SHA256</td><td>AEAD (GCM, Poly1305)</td></tr>
+<tr><td>Compression</td><td>Optional</td><td>Optional (CRIME)</td><td>Removed</td></tr>
+<tr><td>Round trips</td><td>2</td><td>2</td><td>1 (0-RTT optional)</td></tr>
+<tr><td>Forward Secrecy</td><td>No</td><td>With ECDHE</td><td>Always</td></tr>
+<tr><td>Handshake encryption</td><td>No</td><td>No</td><td>YES (from cert onward)</td></tr>
+</tbody>
+</table></div>
+<hr>
+</section>
+<section class="ebook-section reveal" id="perfect-forward-secrecy-pfs"><h4>Perfect Forward Secrecy (PFS)</h4>
+<blockquote><strong>PFS</strong> = Even if the server's long-term private key is later compromised, past recorded sessions cannot be decrypted.</blockquote>
+<pre class="codebox"><code>WITHOUT PFS (RSA key exchange):
+Client sends: Pre-master secret encrypted with server's RSA public key
+If attacker records traffic today + steals private key TOMORROW:
+→ Attacker can decrypt ALL recorded past sessions!
+→ "Collect now, decrypt later" attack!
+
+WITH PFS (ECDHE key exchange):
+Client and server use ephemeral (temporary) DH keys each session
+Session keys derived from DH + randoms
+Server's long-term key only used for AUTHENTICATION (not key material!)
+If private key stolen later:
+→ Attacker cannot decrypt past sessions (DH keys were temporary, deleted!)
+→ Only future sessions at risk (until key replaced)
+
+TLS 1.3 MANDATES Forward Secrecy — only ECDHE allowed!</code></pre>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-3-secure-electronic-transaction-set"><h2 class="chapter-title">📌 CHAPTER 3: SECURE ELECTRONIC TRANSACTION (SET)</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="31-the-problem-with-online-payments"><h3>3.1 — The Problem with Online Payments</h3>
+</section>
+<section class="ebook-section reveal" id="why-ssl-alone-isnt-enough-for-payments"><h4>Why SSL Alone Isn't Enough for Payments</h4>
+<p>SSL/TLS secures the <strong>communication channel</strong> between browser and server.</p>
+<p>But it doesn't solve:</p>
+<pre class="codebox"><code>PROBLEM 1: MERCHANT FRAUD
+SSL protects Alice→Merchant communication
+But what if the Merchant is FRAUDULENT?
+Merchant has Alice's credit card number → can use it fraudulently
+Alice has no proof she paid (merchant can deny)
+
+PROBLEM 2: BANK FRAUD  
+What if a rogue merchant or its server is compromised?
+Card numbers collected → sold to fraudsters
+
+PROBLEM 3: CUSTOMER AUTHENTICATION
+How does merchant know customer is legitimate cardholder?
+(Not using a stolen card?)
+
+PROBLEM 4: NON-REPUDIATION
+How does customer prove they ordered something?
+How does merchant prove customer paid?</code></pre>
+<p><strong>SET was designed to solve ALL of these!</strong></p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="32-what-is-set"><h3>3.2 — What is SET?</h3>
+<blockquote><strong>SET (Secure Electronic Transaction)</strong> = A protocol developed by <strong>Visa and MasterCard</strong> (1996) specifically for secure credit card transactions over the internet.</blockquote>
+<p><strong>SET Goals:</strong></p>
+<pre class="codebox"><code>1. Keep cardholder payment info confidential
+2. Ensure integrity of transmitted data
+3. Authenticate cardholder (is card really theirs?)
+4. Authenticate merchant (is merchant legitimate?)
+5. Use best cryptographic techniques
+6. Be protocol-independent (work over any network)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="33-set-participants"><h3>3.3 — SET Participants</h3>
+<pre class="codebox"><code>SET ECOSYSTEM:
+                    ┌─────────────────┐
+                    │   PAYMENT       │
+                    │   GATEWAY       │
+                    │  (Bank's        │
+                    │   internet      │
+                    │   server)       │
+                    └────────┬────────┘
+                             │ Connects to
+                             │ banking network
+┌────────────┐               │               ┌──────────────┐
+│ CARDHOLDER │               │               │   ACQUIRER   │
+│ (Customer) │               │               │  (Merchant's │
+│            │               │               │    Bank)     │
+│ Has:       │               │               └──────────────┘
+│ - Browser  │               │
+│ - SET      │               │               ┌──────────────┐
+│  wallet    │               └───────────────►   ISSUER     │
+└─────┬──────┘                               │ (Customer's  │
+      │                                       │    Bank)     │
+      │ Shops at                             └──────────────┘
+      ▼
+┌────────────┐               ┌──────────────┐
+│  MERCHANT  │               │ CERTIFICATE  │
+│  Website   │───────────────► AUTHORITY    │
+│            │               │   (CA)       │
+└────────────┘               │ Issues certs │
+                             │ to all       │
+                             │ participants │
+                             └──────────────┘</code></pre>
+<p><strong>Participants and their roles:</strong></p>
+<pre class="codebox"><code>CARDHOLDER: Consumer who pays by credit/debit card
+            Has SET wallet software
+            Holds cardholder certificate (from issuer)
+
+MERCHANT:   Online store accepting payment
+            Has merchant certificate (from acquirer)
+            Has SET server software
+
+PAYMENT GATEWAY: Interface between SET protocol and banking network
+                 Operated by acquirer or 3rd party
+                 Connects internet to banking systems
+
+ACQUIRER: Merchant's bank that processes card transactions
+
+ISSUER: Cardholder's bank (issued the credit card)
+
+CA: Issues SET certificates to all participants
+    Hierarchical CA: Root → Brand CA (Visa/MC) → Geo CA → others</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="34-set-certificates"><h3>3.4 — SET Certificates</h3>
+<p><strong>Every participant has X.509 certificates:</strong></p>
+<pre class="codebox"><code>CARDHOLDER CERTIFICATE:
+- Contains cardholder's public key
+- Links to account details (via one-way hash, not visible to merchant!)
+- Issued by: Card issuer (bank)
+- Purpose: Prove cardholder owns the card
+
+MERCHANT CERTIFICATE:
+- Contains merchant's public key
+- Two certificates: one for signatures, one for encryption
+- Issued by: Acquirer (merchant's bank)
+- Purpose: Prove merchant is legitimate
+
+PAYMENT GATEWAY CERTIFICATE:
+- Contains gateway's public key
+- Used by merchant to encrypt payment info for bank
+- Issued by: Acquirer
+
+CA HIERARCHY:
+Root CA → Brand CAs (Visa CA, MasterCard CA)
+        → Geo CAs (regional)
+        → Cardholder CAs, Merchant CAs, Gateway CAs</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="35-set-protocol-flow"><h3>3.5 — SET Protocol Flow</h3>
+</section>
+<section class="ebook-section reveal" id="the-brilliant-dual-signature"><h4>The Brilliant Dual Signature</h4>
+<p>SET's most clever innovation: <strong>Dual Signature</strong></p>
+<p><strong>The Problem it solves:</strong></p>
+<pre class="codebox"><code>Alice buys from Amazon.
+
+Order Info: "2 books: Harry Potter, LOTR. Ship to: 123 Main St"
+Payment Info: "Visa 4111-1111-1111-1111, CVV 123, expires 12/25"
+
+WHAT ALICE WANTS:
+- Amazon sees the order but NOT her card details
+- Bank sees the payment but NOT what she ordered (privacy!)
+- Both verify the transaction is linked (legitimate!)
+
+HOW TO ACHIEVE THIS? → DUAL SIGNATURE!</code></pre>
+<p><strong>Dual Signature Construction:</strong></p>
+<pre class="codebox"><code>STEP 1: Alice prepares two messages
+        OI = Order Information (for merchant)
+        PI = Payment Information (for bank)
+
+STEP 2: Hash each
+        h_OI = SHA(OI)
+        h_PI = SHA(PI)
+
+STEP 3: Concatenate hashes and hash again
+        POMD = SHA(h_PI || h_OI)    
+        [POMD = Purchase Order Message Digest]
+
+STEP 4: Sign POMD with Alice's private key
+        DS = Sign(Alice_PrivKey, POMD)
+        [DS = Dual Signature]
+
+STEP 5: Alice sends:
+        To Merchant: OI + h_PI + DS
+        To Bank:     PI + h_OI + DS</code></pre>
+<p><strong>Verification:</strong></p>
+<pre class="codebox"><code>MERCHANT VERIFIES:
+1. Compute h_OI = SHA(received OI)
+2. Compute POMD' = SHA(received h_PI || h_OI)
+3. Verify DS using Alice's public key: DS decrypts to POMD'
+4. If match → Order is authentic, linked to a valid payment!
+Merchant sees OI but NEVER sees PI (only its hash!)
+
+BANK VERIFIES:
+1. Compute h_PI = SHA(received PI)
+2. Compute POMD' = SHA(h_PI || received h_OI)
+3. Verify DS using Alice's public key: DS decrypts to POMD'
+4. If match → Payment is authentic, linked to a valid order!
+Bank sees PI but NEVER sees OI (only its hash!)</code></pre>
+<pre class="codebox"><code>VISUALIZATION:
+┌─────────────────────────────────────────────────┐
+│                DUAL SIGNATURE                    │
+│                                                  │
+│  OI ──SHA──► h_OI ─────────────────────┐        │
+│                                         │        │
+│  PI ──SHA──► h_PI ─────────────┐        │        │
+│                                 │        │        │
+│                   h_PI || h_OI ─┤        │        │
+│                          │      │        │        │
+│                         SHA     │        │        │
+│                          │      │        │        │
+│                        POMD     │        │        │
+│                          │      │        │        │
+│                    Alice_PrivKey│        │        │
+│                          │      │        │        │
+│                          DS─────┘        │        │
+│                                          │        │
+│  To Bank:    PI  + h_OI + DS            │        │
+│  To Merch:   OI  + h_PI + DS ───────────┘        │
+└─────────────────────────────────────────────────┘</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="complete-set-transaction-flow"><h4>Complete SET Transaction Flow</h4>
+<pre class="codebox"><code>STEP 1: INITIALIZATION
+Cardholder browses merchant's site
+Cardholder's SET wallet contacts Payment Gateway
+Gateway sends its certificate and session ID
+
+STEP 2: PURCHASE REQUEST
+Cardholder's wallet:
+- Creates OI (Order Information)
+- Creates PI (Payment Information)  
+- Computes Dual Signature
+- Sends to Merchant:
+  {OI, h_PI, DS, Cardholder certificate}
+
+STEP 3: MERCHANT PROCESSES ORDER
+Merchant:
+- Verifies DS (authentic from cardholder)
+- Verifies cardholder certificate (valid)
+- Cannot read PI (only has h_PI)
+- Sends payment authorization to Gateway:
+  {PI, h_OI, DS, Merchant certificate}
+  (encrypted with Gateway's public key!)
+
+STEP 4: PAYMENT AUTHORIZATION
+Gateway:
+- Decrypts payment info with its private key
+- Verifies DS
+- Converts to traditional banking format
+- Sends to bank for authorization
+Bank: Approves/declines
+Gateway → Merchant: Authorization response (signed)
+
+STEP 5: PAYMENT CAPTURE (after shipping)
+Merchant submits capture request
+Gateway → Bank: Transfer funds
+Bank → Merchant account: Funds transferred
+
+STEP 6: CONFIRMATION
+Merchant → Cardholder: Order confirmation</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="36-set-vs-ssl"><h3>3.6 — SET vs SSL</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>SSL/TLS</th><th>SET</th></tr></thead>
+<tbody>
+<tr><td>Purpose</td><td>Secure channel</td><td>Secure payment protocol</td></tr>
+<tr><td>Authentication</td><td>Server (usually)</td><td>All parties (customer, merchant, bank)</td></tr>
+<tr><td>Card number security</td><td>Merchant sees it</td><td>Merchant never sees it!</td></tr>
+<tr><td>Non-repudiation</td><td>Limited</td><td>Full (dual signature)</td></tr>
+<tr><td>Privacy</td><td>Channel privacy</td><td>Payment/order privacy separated</td></tr>
+<tr><td>Complexity</td><td>Simple</td><td>Complex</td></tr>
+<tr><td>Deployment</td><td>Universal</td><td>Requires all parties to install software</td></tr>
+<tr><td>Adoption</td><td>Worldwide standard</td><td>FAILED — too complex</td></tr>
+<tr><td>Speed</td><td>Fast</td><td>Slow (multiple crypto operations)</td></tr>
+</tbody>
+</table></div>
+<p><strong>Why SET Failed in Practice:</strong></p>
+<pre class="codebox"><code>SET required:
+- Customer to install special wallet software
+- Merchant to upgrade servers
+- Banks to issue certificates to customers
+- All parties to be online simultaneously
+- Certificate management for millions of customers
+
+This was TOO COMPLEX in 1996.
+Result: SET was technically brilliant but never widely adopted!
+
+What won: SSL/TLS + 3D Secure (Visa/MC's simpler solution)
+3D Secure = "Verified by Visa" / "Mastercard SecureCode"
+           Uses OTP/redirect rather than certificates</code></pre>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-4-system-security"><h2 class="chapter-title">📌 CHAPTER 4: SYSTEM SECURITY</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="41-introduction-to-intrusion"><h3>4.1 — Introduction to Intrusion</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-an-intrusion"><h4>What is an Intrusion?</h4>
+<blockquote><strong>Intrusion</strong> = An unauthorized or malicious attempt to access, modify, or damage computer systems, networks, or data.</blockquote>
+<blockquote><strong>Analogy: Breaking into a House 🏠</strong><br><br>- <strong>Physical break-in</strong> = Direct hacking into a system<br>- <strong>Picking the lock</strong> = Password cracking<br>- <strong>Pretending to be the plumber</strong> = Social engineering<br>- <strong>Finding an unlocked window</strong> = Exploiting vulnerabilities<br>- <strong>Once inside, being quiet</strong> = Staying hidden after compromise</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="types-of-intruders"><h4>Types of Intruders</h4>
+<pre class="codebox"><code>INTRUDER TYPES:
+════════════════
+
+1. MASQUERADER
+   Who: Outsider using stolen credentials
+   Example: Hacker uses stolen login/password
+   Where: Outside the organization
+   
+2. MISFEASOR  
+   Who: Legitimate user abusing privileges
+   Example: Employee accessing confidential data they shouldn't
+   Where: Inside the organization
+   Dangerous because: Has valid credentials, harder to detect!
+   
+3. CLANDESTINE USER
+   Who: User who evades audit controls
+   Example: Admin who disables logging before doing something wrong
+   Where: Can be inside or outside
+   Goal: Bypass security monitoring</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="intruder-skill-levels"><h4>Intruder Skill Levels</h4>
+<pre class="codebox"><code>SCRIPT KIDDIE (Lowest skill):
+- Uses pre-made hacking tools without understanding them
+- Downloads Metasploit, runs exploits without understanding
+- Dangerous because of scale — millions of them!
+- Analogy: Someone using a lockpick kit without training
+
+SKILLED HACKER:
+- Understands vulnerabilities and exploits
+- Modifies tools, chains multiple exploits
+- Finds new vulnerabilities (not just using known ones)
+- Analogy: Trained locksmith who can pick any lock
+
+NATION-STATE APT (Advanced Persistent Threat) (Highest skill):
+- Government-backed, massive resources
+- Months/years of infiltration before detection
+- Zero-day exploits (unknown vulnerabilities)
+- Examples: Stuxnet, SolarWinds, NotPetya
+- Analogy: Professional heist team with inside knowledge</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="common-intrusion-techniques"><h4>Common Intrusion Techniques</h4>
+<pre class="codebox"><code>TECHNIQUE 1: SOCIAL ENGINEERING
+Trick humans (the weakest link!) rather than attacking technology
+- Phishing emails (fake bank/boss emails)
+- Vishing (voice phishing — fake IT support calls)
+- Pretexting (creating fake scenarios)
+- Physical tailgating (following employee into secure area)
+
+Example:
+Email: "Dear Employee, your password expires tonight.
+        Click here to reset: http://faceb00k.evil.com"
+
+TECHNIQUE 2: PASSWORD ATTACKS
+- Dictionary attack (try common words: password, 123456, ...)
+- Brute force (try every combination)
+- Credential stuffing (use leaked passwords from other breaches)
+- Rainbow table attacks (precomputed hashes)
+
+Example: 
+LinkedIn breach 2012 → 117 million hashed passwords leaked
+Attackers cracked ~90% using rainbow tables!
+
+TECHNIQUE 3: EXPLOITATION OF VULNERABILITIES
+- Buffer overflow (overflow a buffer → execute arbitrary code)
+- SQL injection (inject SQL commands into web forms)
+- XSS (Cross-site scripting — inject JavaScript)
+- Privilege escalation (get root/admin from normal user)
+
+Buffer Overflow Example:
+Normal:  gets(buffer) where buffer is 64 bytes
+Attack:  Input: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...(200 bytes)
+         Overwrites return address → jumps to attacker's code!
+
+TECHNIQUE 4: MALWARE INSTALLATION
+- Drive-by downloads (visiting malicious website)
+- Email attachments (.docx with macros, .exe disguised as PDF)
+- Supply chain attacks (compromising software updates)
+- USB drops (leave infected USB in parking lot!)
+
+Famous Example: Stuxnet
+- USB dropped near Iranian nuclear facility
+- Infected Windows systems
+- Spread to Siemens SCADA systems
+- Destroyed nuclear centrifuges!
+- Zero physical attack needed!
+
+TECHNIQUE 5: NETWORK ATTACKS
+- Port scanning (find open services)
+- Packet sniffing (capture unencrypted traffic)
+- ARP poisoning (redirect traffic through attacker)
+- DNS spoofing (redirect domain lookups to malicious IPs)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="42-intrusion-detection-systems-ids"><h3>4.2 — Intrusion Detection Systems (IDS)</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-ids"><h4>What is IDS?</h4>
+<blockquote><strong>IDS (Intrusion Detection System)</strong> = A system that monitors network traffic or system activities for suspicious patterns and alerts administrators.</blockquote>
+<blockquote><strong>Analogy: Security Camera + Motion Detector System 📹</strong><br><br>The security camera (IDS) watches everything.<br>When it detects suspicious movement (intrusion), it:<br>- Sounds an alarm (alert)<br>- Records the incident (log)<br>- Notifies the security team<br><br>The camera DETECTS but doesn't STOP the intruder.<br>(A guard who stops them = IPS, discussed later)</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="types-of-ids"><h4>Types of IDS</h4>
+<pre class="codebox"><code>IDS DEPLOYMENT TYPES:
+═════════════════════
+
+NIDS (Network-based IDS):
+- Monitors all network traffic
+- Placed at network entry/exit points
+- Analyzes packet headers AND contents
+- Can monitor all devices on network
+- Blind to encrypted traffic
+- Blind to attacks within the host
+
+┌──────────┐     ┌─────┐     ┌──────────────┐
+│ Internet │──►─│NIDS │──►─│ Internal     │
+│          │     └─────┘     │  Network     │
+└──────────┘                 └──────────────┘
+NIDS sees all traffic passing between Internet and internal network
+
+HIDS (Host-based IDS):
+- Installed on individual hosts/servers
+- Monitors:
+  - System calls
+  - File system changes
+  - Registry changes (Windows)
+  - Log files
+  - Running processes
+  - Network connections from this host
+- Can see encrypted traffic (after decryption on host)
+- Cannot see network-wide patterns
+
+┌──────────────────────────────────────┐
+│  SERVER                               │
+│  ┌──────────────────────────────┐    │
+│  │           HIDS               │    │
+│  │  Monitors: /etc/passwd       │    │
+│  │  Monitors: syslog            │    │
+│  │  Monitors: running processes │    │
+│  └──────────────────────────────┘    │
+└──────────────────────────────────────┘</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="detection-approaches"><h4>Detection Approaches</h4>
+</section>
+<section class="ebook-section reveal" id="approach-1-statistical-anomaly-detection-behavior-based"><h5>Approach 1: Statistical Anomaly Detection (Behavior-based)</h5>
+<blockquote><strong>Principle:</strong> Learn what "normal" looks like, then alert on deviations.</blockquote>
+<p><strong>Phase 1: Training</strong></p>
+<pre class="codebox"><code>During normal operation, build a profile:
+- Normal login times: 9am-6pm
+- Normal login locations: office IP ranges
+- Normal network traffic: 500MB/day
+- Normal file access patterns
+- Normal CPU/memory usage</code></pre>
+<p><strong>Phase 2: Detection</strong></p>
+<pre class="codebox"><code>Compare current behavior to profile:
+
+ALERT EXAMPLES:
+"User normally logs in 9am-6pm, but now logging in at 3am!"
+"User normally downloads 10MB/day, now downloading 10GB!"
+"Server normally makes 100 connections/min, now making 10,000!"
+"New admin account created outside business hours!"</code></pre>
+<p><strong>Statistical Metrics Used:</strong></p>
+<pre class="codebox"><code>MEAN:     Average value (e.g., average login attempts = 3/day)
+VARIANCE: How much it fluctuates normally
+THRESHOLD: If value exceeds mean + k×std_deviation → ALERT!
+
+EXAMPLE:
+Normal network traffic: Mean=500MB/day, StdDev=50MB
+Alert threshold: 500 + 3×50 = 650MB/day
+If traffic &gt; 650MB → ALERT (possible data exfiltration!)</code></pre>
+<p><strong>Profiles Tracked:</strong></p>
+<pre class="codebox"><code>LOGIN ACTIVITY:
+- Location (IP address / geolocation)
+- Time of day
+- Failed attempts
+- Frequency
+
+NETWORK TRAFFIC:
+- Bytes in/out per hour
+- Connection frequency
+- Destination IPs/ports
+- Protocol distribution
+
+FILE ACCESS:
+- Which files read/written
+- Rate of access
+- Sensitive file access frequency
+
+PROCESS ACTIVITY:
+- Which processes run
+- Resource consumption
+- Child processes spawned</code></pre>
+<p><strong>Advantages:</strong></p>
+<pre class="codebox"><code>✅ Can detect unknown attacks (never-before-seen malware)
+✅ Can detect insider threats (employee behaving unusually)
+✅ Adapts to changing baselines over time</code></pre>
+<p><strong>Disadvantages:</strong></p>
+<pre class="codebox"><code>❌ HIGH FALSE POSITIVE rate (normal unusual behavior flagged!)
+   "User logged in at midnight" → actually working late → false alarm
+❌ Training period needed (system must learn normal first)
+❌ Slow attacks below threshold can evade detection
+❌ Attackers can gradually train the baseline</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="approach-2-rule-based-detection-signature-based"><h5>Approach 2: Rule-Based Detection (Signature-based)</h5>
+<blockquote><strong>Principle:</strong> Maintain a database of known attack patterns (signatures). Alert when packet/activity matches a signature.</blockquote>
+<blockquote><strong>Analogy: Antivirus with Virus Database 💉</strong><br><br>Just like antivirus checks files against known virus signatures,<br>Rule-based IDS checks traffic against known attack signatures!</blockquote>
+<p><strong>Examples of Rules:</strong></p>
+<pre class="codebox"><code>SNORT IDS RULE EXAMPLES:
+
+Rule 1: Detect null scan (nmap -sN)
+alert tcp $EXTERNAL_NET any -&gt; $HOME_NET any
+(msg:"NULL scan detected"; flags:0; threshold:type limit,count 1,seconds 60;
+ classtype:attempted-recon; sid:1;)
+
+Rule 2: Detect SQL injection attempt
+alert tcp any any -&gt; $HTTP_SERVERS $HTTP_PORTS
+(msg:"SQL Injection attempt"; content:"' OR '1'='1"; 
+ classtype:web-application-attack; sid:2;)
+
+Rule 3: Detect ICMP ping sweep
+alert icmp $EXTERNAL_NET any -&gt; $HOME_NET any
+(msg:"Ping sweep detected"; itype:8; 
+ detection_filter:track by_src,count 20,seconds 10;
+ classtype:attempted-recon; sid:3;)</code></pre>
+<p><strong>How Signatures Are Created:</strong></p>
+<pre class="codebox"><code>Security researchers analyze known attacks
+Extract distinctive patterns:
+- Specific bytes in packet payload
+- Specific HTTP headers
+- Specific sequence of packets
+- Specific port sequences
+
+These become signatures in the database.
+
+NEW ATTACK CYCLE:
+1. New attack discovered in the wild
+2. Researchers analyze it
+3. Create signature (rule)
+4. Distribute to all IDS installations (signature update!)
+5. IDS can now detect THIS attack</code></pre>
+<p><strong>Advantages:</strong></p>
+<pre class="codebox"><code>✅ Low false positive rate (specific signatures = few false alarms)
+✅ Can tell you EXACTLY what attack it is ("SQL injection via login form")
+✅ No training period needed
+✅ Easy to understand and tune</code></pre>
+<p><strong>Disadvantages:</strong></p>
+<pre class="codebox"><code>❌ Cannot detect NEW/UNKNOWN attacks (no signature = not detected)
+❌ Signature database must be constantly updated
+❌ Easily evaded: slight modification to attack breaks signature
+   "' OR '1'='1" blocked? Try "%27 OR %271%27=%271" (URL encoded!)
+❌ Large databases = performance impact</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="approach-3-hybrid-detection"><h5>Approach 3: Hybrid Detection</h5>
+<p>Modern IDS combines both:</p>
+<pre class="codebox"><code>TRAFFIC
+   │
+   ├──► Signature Engine → "Known attack detected? ALERT!"
+   │    (fast, specific)
+   │
+   └──► Anomaly Engine  → "Unusual behavior detected? ALERT!"
+        (catches new attacks)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="ids-vs-ips"><h4>IDS vs IPS</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>IDS</th><th>IPS</th></tr></thead>
+<tbody>
+<tr><td>Full name</td><td>Intrusion Detection System</td><td>Intrusion Prevention System</td></tr>
+<tr><td>Position</td><td>Passive monitor (tap/span port)</td><td>Inline (traffic flows through it)</td></tr>
+<tr><td>Action</td><td>Alerts/logs</td><td>Alerts + BLOCKS traffic</td></tr>
+<tr><td>False positive cost</td><td>Low (just an alert)</td><td>HIGH (blocks legitimate traffic!)</td></tr>
+<tr><td>Performance</td><td>No latency added</td><td>Adds processing latency</td></tr>
+<tr><td>Risk of failure</td><td>Low (just misses alerts)</td><td>High (failure = blocked traffic!)</td></tr>
+<tr><td>Deployment</td><td>Easy</td><td>More careful</td></tr>
+</tbody>
+</table></div>
+<pre class="codebox"><code>NETWORK TOPOLOGY:
+
+IDS Deployment:
+Internet ──►──────────────────► Internal Network
+              ↕ (copy of traffic)
+             IDS
+          (reads but doesn't block)
+
+IPS Deployment:
+Internet ──►── IPS ──►────────► Internal Network
+               │
+          (traffic flows THROUGH IPS)
+          (IPS can block or allow)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="ids-alerts-types"><h4>IDS Alerts — Types</h4>
+<pre class="codebox"><code>TRUE POSITIVE:  Real attack detected → Alert → CORRECT ✓
+TRUE NEGATIVE:  No attack, no alert → CORRECT ✓
+FALSE POSITIVE: No attack, but alert → WRONG (wastes time, alert fatigue)
+FALSE NEGATIVE: Real attack, no alert → WORST! (missed the attack)
+
+GOAL: Maximize TP + TN, Minimize FP + FN
+
+The trade-off:
+More sensitive → More FP (cry wolf) → Security team ignores alerts!
+Less sensitive → More FN → Real attacks missed!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="43-viruses-and-related-threats"><h3>4.3 — Viruses and Related Threats</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-a-virus"><h4>What is a Virus?</h4>
+<blockquote><strong>Computer Virus</strong> = A malicious program that <strong>attaches itself to legitimate files</strong> and <strong>replicates</strong> when those files are executed.</blockquote>
+<blockquote><strong>Biological Analogy 🦠</strong><br><br>A biological virus:<br>- Injects its DNA into a healthy cell<br>- The cell unknowingly replicates the virus<br>- New viruses infect other cells<br>- Spreads through the body<br><br>Computer virus:<br>- Attaches code to healthy programs<br>- When program runs → virus code runs<br>- Virus infects other programs<br>- Spreads through the system/network</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="virus-life-cycle-four-phases"><h4>Virus Life Cycle (Four Phases)</h4>
+<pre class="codebox"><code>PHASE 1: DORMANT
+━━━━━━━━━━━━━━━━
+Virus is present but inactive
+Waiting for trigger condition:
+- Specific date (Friday the 13th virus!)
+- User action
+- File execution
+Not yet causing damage
+
+PHASE 2: PROPAGATION
+━━━━━━━━━━━━━━━━━━━━
+Virus copies itself to:
+- Other programs on the same machine
+- Files on shared drives
+- Email attachments
+- Bootable media
+
+Goal: Get onto as many systems as possible
+      Before detection!
+
+Example spreading path:
+User opens infected attachment
+→ Virus copies itself to all .exe files on C:
+→ User shares files with colleague
+→ Colleague opens file → virus spreads!
+
+PHASE 3: TRIGGERING
+━━━━━━━━━━━━━━━━━━━
+Some condition activates payload:
+- Date/time trigger (Michelangelo virus: activated March 6)
+- Number of replications reached
+- Specific keypress
+- Presence/absence of a file
+
+PHASE 4: EXECUTION
+━━━━━━━━━━━━━━━━━━
+The actual malicious payload runs:
+- Delete files
+- Encrypt files (ransomware)
+- Display messages
+- Steal data
+- Open backdoor
+- Join a botnet</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="types-of-viruses-classification"><h4>Types of Viruses (Classification)</h4>
+<pre class="codebox"><code>BY WHAT THEY INFECT:
+
+1. FILE INFECTOR VIRUS
+   Attaches to executable files (.exe, .com)
+   Spreads when file is run
+   Example: CIH (Chernobyl) virus — destroyed BIOS!
+
+2. BOOT SECTOR VIRUS
+   Infects the Master Boot Record (MBR)
+   Runs before OS even loads!
+   Very persistent — can survive OS reinstall
+   Example: Stoned, Brain (first PC virus, 1986)
+
+3. MACRO VIRUS
+   Infects document macros (Word, Excel)
+   Spreads when infected document is opened
+   Example: Melissa virus (1999) — sent itself to 50 Outlook contacts!
+   
+4. MULTIPARTITE VIRUS
+   Infects BOTH boot sector AND files
+   Harder to remove completely
+   Example: Tequila, Ghostball
+
+BY BEHAVIOR:
+
+5. POLYMORPHIC VIRUS
+   Changes its code/appearance with each infection
+   Makes signature-based detection very hard!
+   Same function, different "look" each time
+   
+   Example: Each infection produces different byte pattern:
+   Infection 1: 3B 45 89 F3 → performs action X
+   Infection 2: 67 12 AB CD → performs SAME action X
+   
+6. METAMORPHIC VIRUS
+   Completely rewrites itself (not just encrypts)
+   Structure changes, logic changes
+   Hardest to detect
+
+7. STEALTH VIRUS
+   Hides its presence from antivirus/OS
+   Intercepts system calls to hide file size changes
+   Example: File grows by 5KB but reports original size to OS</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="types-of-malware-beyond-viruses"><h4>Types of Malware (Beyond Viruses)</h4>
+<pre class="codebox"><code>MALWARE TAXONOMY:
+═════════════════
+
+VIRUS: Self-replicating, attaches to files
+       Needs human action to spread (run the file!)
+
+WORM: Self-replicating, spreads AUTOMATICALLY over network
+      NO human action needed!
+      Example: Morris Worm (1988) — first internet worm
+               WannaCry (2017) — encrypted 230,000 computers!
+               
+      WannaCry spread method:
+      Used NSA exploit "EternalBlue" targeting SMB protocol
+      Automatically scanned network → infected unpatched Windows
+      → Encrypted files → demanded Bitcoin ransom
+
+TROJAN HORSE: Malware disguised as legitimate software
+              "Free game downloader.exe" actually installs keylogger
+              Does NOT self-replicate (social engineering spreads it)
+              Example: Banking trojans (steal online banking credentials)
+
+RANSOMWARE: Encrypts victim's files → demands ransom for decryption key
+            Modern variant uses hybrid encryption:
+            - Symmetric key (AES) to encrypt files (fast)
+            - Asymmetric key (RSA, attacker's public key) to encrypt AES key
+            - Victim CANNOT decrypt without attacker's private key!
+            
+            Example: WannaCry demanded $300-$600 in Bitcoin
+            Example: Colonial Pipeline (2021) paid $4.4 million!
+            
+            ATTACK FLOW:
+            Ransomware installed
+            → Generates random AES key
+            → Encrypts all documents/photos/databases with AES
+            → Encrypts AES key with attacker's RSA public key
+            → Deletes original AES key
+            → Shows ransom note
+            → Victim MUST pay to get AES key (or restore from backup!)
+
+SPYWARE: Secretly monitors user activity
+         Keyloggers (record keystrokes including passwords!)
+         Screenshot capturers
+         Webcam activators
+         
+ADWARE: Displays unwanted advertisements
+        Usually bundled with "free" software
+        Can slow system, harvest browsing data
+
+ROOTKIT: Hides presence of other malware at OS/kernel level
+         Modifies OS to hide files, processes, network connections
+         User and antivirus don't see what's really running!
+         Very hard to detect/remove
+         Example: Sony BMG rootkit (installed with music CDs!)
+
+BOTNET: Network of compromised computers (bots/zombies)
+        Controlled by C&amp;C (Command &amp; Control) server
+        Used for: DDoS, spam, click fraud, cryptocurrency mining
+        Example: Mirai botnet (2016) — 600,000 IoT devices
+                 Largest DDoS attack in history (1.2 Tbps!)
+        
+KEYLOGGER: Records every keystroke
+           "username: alice" → "password: s3cr3t!"
+           Can be software or hardware (physical USB device!)
+
+APT (Advanced Persistent Threat):
+        Long-term targeted attack
+        Months/years of infiltration
+        Very stealthy
+        Goal: Long-term access, not quick vandalism
+        Example: SolarWinds (2020) — US government systems
+                 Attackers inside for 9+ months before detection!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="antivirus-techniques"><h4>Antivirus Techniques</h4>
+</section>
+<section class="ebook-section reveal" id="technique-1-signature-scanning"><h5>Technique 1: Signature Scanning</h5>
+<pre class="codebox"><code>CONCEPT: Compare files against database of known malware signatures.
+
+PROCESS:
+1. Antivirus vendor discovers new malware
+2. Extracts unique byte pattern (signature)
+   Example: DE AD BE EF 00 C0 FF EE A1 B2 (unique to this malware)
+3. Adds to signature database
+4. Sends update to all antivirus users
+5. User's antivirus scans files for this pattern
+
+DETECTION:
+File bytes: ... 5F 3A 21 [DE AD BE EF 00 C0 FF EE A1 B2] 7C 44 ...
+Pattern match found! → MALWARE DETECTED!
+
+LIMITATION: Only detects KNOWN malware (after signature created)
+            0-day malware (brand new) evades signature detection!</code></pre>
+</section>
+<section class="ebook-section reveal" id="technique-2-heuristic-analysis"><h5>Technique 2: Heuristic Analysis</h5>
+<pre class="codebox"><code>CONCEPT: Analyze code behavior to identify suspicious characteristics
+         even without known signatures.
+
+STATIC HEURISTICS (examine code without running it):
+- Self-modifying code? Suspicious!
+- Code that writes to other executables? Suspicious!
+- Unusual system calls? Suspicious!
+- Encryption of own code sections? Suspicious!
+- Abnormal PE header format? Suspicious!
+
+DYNAMIC HEURISTICS / SANDBOXING:
+Run the suspicious program in a controlled virtual environment
+Monitor what it ACTUALLY does:
+
+"Did it try to:
+- Connect to unknown internet server?
+- Modify system registry?
+- Access passwords/credentials?
+- Encrypt other files?
+- Disable security software?
+- Install a service?
+If YES → MALICIOUS behavior detected!"
+
+EXAMPLE (WannaCry sandbox analysis):
+Run WannaCry in sandbox...
+→ Scans network for SMB ports (suspicious!)
+→ Tries to connect to kill-switch domain (unusual!)
+→ Starts encrypting files (DEFINITELY malicious!)
+→ Drops ransom note (confirmed ransomware!)
+→ Sandbox reports: RANSOMWARE DETECTED!</code></pre>
+</section>
+<section class="ebook-section reveal" id="technique-3-integrity-checking"><h5>Technique 3: Integrity Checking</h5>
+<pre class="codebox"><code>CONCEPT: Monitor files for unauthorized changes.
+
+Setup:
+Compute hash of every system file: SHA-256("/bin/ls") = "abc123..."
+Store hashes in a protected database
+
+Regular checks:
+Recompute hash: SHA-256("/bin/ls") = "xyz789..." ← DIFFERENT!
+ALERT: "/bin/ls has been modified — possible rootkit infection!"
+
+Tools: Tripwire (classic), AIDE (Advanced Intrusion Detection Environment)</code></pre>
+</section>
+<section class="ebook-section reveal" id="technique-4-behavioral-monitoring-next-gen-antivirus"><h5>Technique 4: Behavioral Monitoring (Next-Gen Antivirus)</h5>
+<pre class="codebox"><code>Modern AI/ML-based antivirus:
+- Train on millions of malware samples and benign software
+- Learn: "Malware typically does combination of X + Y + Z"
+- When process does X + Y + Z → flag as malicious
+
+Examples: CrowdStrike Falcon, SentinelOne, Carbon Black
+These are "Endpoint Detection &amp; Response (EDR)" tools
+Much more effective than signature-only antivirus</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="44-firewalls"><h3>4.4 — Firewalls</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-a-firewall"><h4>What is a Firewall?</h4>
+<blockquote><strong>Firewall</strong> = A system (hardware, software, or both) that monitors and controls incoming and outgoing network traffic based on predefined security rules.</blockquote>
+<blockquote><strong>Perfect Analogy: Security Guard at Office Entrance 💂</strong><br><br>A security guard:<br>- Checks everyone entering/leaving<br>- Has a list of allowed/blocked visitors<br>- Can check IDs (inspect packets)<br>- Blocks suspicious people (drops packets)<br>- Logs everyone who passes through<br>- Cannot see what people say AFTER entering (can't see inside encrypted data)</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="what-firewalls-can-and-cannot-do"><h4>What Firewalls Can and Cannot Do</h4>
+<pre class="codebox"><code>FIREWALLS CAN:
+✅ Block traffic based on IP addresses, ports, protocols
+✅ Prevent unauthorized access to internal network
+✅ Log all connection attempts
+✅ Implement access control policies
+✅ Block known malicious IPs
+✅ Limit network exposure (only open needed ports)
+
+FIREWALLS CANNOT:
+❌ Prevent attacks that use allowed ports (e.g., HTTP malware)
+❌ Stop insider threats (inside the firewall)
+❌ Inspect encrypted traffic (without SSL inspection)
+❌ Prevent social engineering attacks
+❌ Stop malware on USB drives (bypasses firewall!)
+❌ Guarantee 100% security (need layered defense!)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="firewall-types"><h4>Firewall Types</h4>
+</section>
+<section class="ebook-section reveal" id="type-1-packet-filtering-firewall-generation-1"><h5>Type 1: Packet Filtering Firewall (Generation 1)</h5>
+<blockquote>The simplest and fastest type. Examines each packet independently based on header information.</blockquote>
+<p><strong>What it checks:</strong></p>
+<pre class="codebox"><code>Each packet has:
+- Source IP address
+- Destination IP address  
+- Source port
+- Destination port
+- Protocol (TCP, UDP, ICMP)
+- TCP flags (SYN, ACK, FIN, RST...)
+
+Firewall has rules like:
+Allow if: Dest Port = 80 (HTTP) OR 443 (HTTPS)
+Block if: Source IP = 192.168.99.x (blocked network)
+Allow if: Protocol = TCP AND Dest Port = 22 (SSH)
+Block if: Source Port = 23 (Telnet - insecure!)
+Block all others (default deny)</code></pre>
+<p><strong>Rule Table Example:</strong></p>
+<pre class="codebox"><code>DIRECTION  SOURCE IP    DEST IP      PROTOCOL  PORT   ACTION
+──────────────────────────────────────────────────────────────
+Inbound    *            192.168.1.0  TCP       80     ALLOW  (HTTP)
+Inbound    *            192.168.1.0  TCP       443    ALLOW  (HTTPS)
+Inbound    *            192.168.1.0  TCP       22     ALLOW  (SSH)
+Inbound    *            192.168.1.0  TCP       23     DENY   (Telnet)
+Outbound   192.168.1.0  *            TCP       80     ALLOW
+Outbound   192.168.1.0  *            TCP       443    ALLOW
+Inbound    *            *            *         *      DENY   (default)</code></pre>
+<p><strong>How Packet Filtering Works:</strong></p>
+<pre class="codebox"><code>PACKET ARRIVES:
+Source IP: 1.2.3.4
+Dest IP: 192.168.1.5
+Protocol: TCP
+Dest Port: 80
+
+CHECK RULES (top to bottom):
+Rule 1: Inbound, Any → 192.168.1.0, TCP, 80 → ALLOW ← MATCH!
+Result: PACKET ALLOWED ✓
+
+Another Packet:
+Dest Port: 23 (Telnet)
+Rule matches: DENY
+Result: PACKET DROPPED ✗</code></pre>
+<p><strong>Advantages:</strong> Fast (minimal processing), simple, cheap</p>
+<p><strong>Disadvantages:</strong></p>
+<pre class="codebox"><code>❌ Stateless — each packet independent
+   Problem: Allows packet 2 of an attack even if packet 1 blocked!
+❌ Cannot prevent IP spoofing (doesn't verify source IP is real)
+❌ Cannot block sophisticated attacks that use allowed ports
+❌ No application awareness (can't see what HTTP request contains)
+❌ No logging of sessions (only individual packets)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="type-2-stateful-inspection-firewall-generation-2"><h5>Type 2: Stateful Inspection Firewall (Generation 2)</h5>
+<blockquote>Tracks the <strong>state</strong> of network connections. Remembers what was requested and only allows matching responses.</blockquote>
+<blockquote><strong>Analogy: Two-way visitor control 🚪</strong><br><br>Packet filter: Each person checked independently<br>Stateful: "You were allowed IN, so you can come OUT. But random people can't come in just because someone else went out."</blockquote>
+<p><strong>State Table:</strong></p>
+<pre class="codebox"><code>STATEFUL FIREWALL MAINTAINS CONNECTION TABLE:
+
+Src IP       Src Port  Dst IP        Dst Port  Protocol  State    Timeout
+─────────────────────────────────────────────────────────────────────────
+192.168.1.5  54321     216.58.210.14  443       TCP       ESTAB    300s
+192.168.1.5  54322     8.8.8.8        53        UDP       -        10s
+192.168.1.7  60001     10.0.0.5       22        TCP       SYN_SENT 60s
+...</code></pre>
+<p><strong>How it works:</strong></p>
+<pre class="codebox"><code>OUTBOUND:
+Browser (192.168.1.5) connects to google.com:443
+Firewall creates entry: 192.168.1.5:54321 → 216.58.210.14:443, ESTABLISHED
+Outbound SYN packet → ALLOWED
+
+INBOUND:
+Google responds: 216.58.210.14:443 → 192.168.1.5:54321
+Firewall checks: Is this a RESPONSE to an existing connection?
+Finds matching entry in state table → YES!
+→ ALLOWED (legitimate response)
+
+ATTACK:
+Hacker sends: malicious.com:80 → 192.168.1.5:54321 UNSOLICITED
+Firewall checks: Is this a response to existing connection?
+NO MATCHING ENTRY → BLOCKED! ✓
+
+This prevents SYN flood, IP spoofing, and many attack types!</code></pre>
+<p><strong>Advantages over Packet Filtering:</strong></p>
+<pre class="codebox"><code>✅ Tracks connection state (not just individual packets)
+✅ Prevents many spoofing attacks
+✅ Better logging (whole session logged)
+✅ Understands TCP handshake (detects half-open connections)
+✅ Prevents port scanning evasion techniques</code></pre>
+<p><strong>Disadvantages:</strong></p>
+<pre class="codebox"><code>❌ Still no application-layer inspection
+❌ Higher memory (maintaining state table)
+❌ Vulnerable to state exhaustion attack (flood with SYN packets)
+❌ Can't detect malware in HTTP traffic</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="type-3-application-gateway-proxy-firewall"><h5>Type 3: Application Gateway (Proxy Firewall)</h5>
+<blockquote>Acts as a <strong>proxy</strong> — intercepts all traffic and makes new connections on behalf of clients. Can deeply inspect application content.</blockquote>
+<blockquote><strong>Analogy: Receptionist who reads all mail 📮</strong><br><br>All mail for the company goes to the receptionist first.<br>Receptionist reads every letter.<br>If content is appropriate → passes to right department.<br>If suspicious → reject!<br>Outside world only sees the receptionist's address, not internal departments.</blockquote>
+<p><strong>How it works:</strong></p>
+<pre class="codebox"><code>WITHOUT PROXY:
+Client ──────────────────────────────────► Server
+       Direct connection (server sees client IP)
+
+WITH APPLICATION GATEWAY PROXY:
+Client ──[request]──► Proxy ──[new request]──► Server
+                    (Proxy creates new connection)
+                    (Server sees Proxy's IP, not Client's!)
+
+Client sees: Connected to proxy
+Server sees: Connected from proxy
+Proxy: Sees EVERYTHING, can inspect, modify, block</code></pre>
+<p><strong>What Application Gateway can do:</strong></p>
+<pre class="codebox"><code>HTTP PROXY:
+- Read every HTTP request and response
+- Block requests to malicious URLs
+- Block responses containing malware
+- Enforce content policies ("no social media during work hours")
+- Log every URL visited
+- Strip potentially dangerous content
+
+FTP PROXY:
+- Control which commands allowed (GET but not PUT?)
+- Scan downloaded files for viruses
+- Log all file transfers
+
+DNS PROXY:
+- Filter malicious domain names
+- Block access to gambling/adult sites
+- Prevent DNS tunneling (hiding malware in DNS queries!)</code></pre>
+<p><strong>Advantages:</strong></p>
+<pre class="codebox"><code>✅ Deep application inspection
+✅ Content filtering
+✅ User authentication at firewall level
+✅ Hides internal network (NAT-like)
+✅ Full logging of application data
+✅ Can decrypt and inspect HTTPS (with SSL inspection)</code></pre>
+<p><strong>Disadvantages:</strong></p>
+<pre class="codebox"><code>❌ Slow (full proxy overhead)
+❌ Must have separate proxy for each protocol
+❌ Single point of failure
+❌ Not transparent to users (proxy configuration needed)
+❌ SSL inspection is controversial (privacy concerns)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="type-4-circuit-level-gateway"><h5>Type 4: Circuit-Level Gateway</h5>
+<blockquote>Works at the <strong>session layer</strong>. Validates TCP/IP connections but doesn't inspect application data.</blockquote>
+<blockquote><strong>Analogy: Security guard who checks your badge to enter, but doesn't check your bag contents.</strong></blockquote>
+<p><strong>How it works:</strong></p>
+<pre class="codebox"><code>SOCKS Protocol (most common circuit-level gateway):
+
+Client wants to connect to external server:
+1. Client connects to SOCKS proxy (port 1080)
+2. Client sends: "I want to connect to google.com:443"
+3. SOCKS proxy checks policy: Is this client allowed to connect to google.com?
+4. If yes: SOCKS proxy establishes connection to google.com:443
+5. SOCKS proxy relays packets between client and server
+6. No inspection of actual data!
+
+CIRCUIT ESTABLISHED:
+Client ──SOCKS connection──► SOCKS Proxy ──TCP connection──► Server</code></pre>
+<p><strong>Difference from Application Gateway:</strong></p>
+<pre class="codebox"><code>APPLICATION GATEWAY:   Understands HTTP/FTP/SMTP content
+                       Can block specific web pages, emails
+                       
+CIRCUIT-LEVEL GATEWAY: Only validates connection setup
+                        Doesn't understand application content
+                        "You're allowed to TCP-connect to port 80,
+                         but I won't check what HTTP you send"</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="firewall-architectures"><h4>Firewall Architectures</h4>
+</section>
+<section class="ebook-section reveal" id="architecture-1-single-firewall-screened-host"><h5>Architecture 1: Single Firewall (Screened Host)</h5>
+<pre class="codebox"><code>Internet ──►── [Firewall] ──►── Internal Network
+                  │
+              Bastion Host
+         (Heavily secured server
+          facing internet)
+
+All internet traffic filtered by firewall.
+Bastion host provides services (web, email).
+Internal network protected behind firewall.
+
+LIMITATION: One point of failure
+            If firewall compromised → entire network exposed!</code></pre>
+</section>
+<section class="ebook-section reveal" id="architecture-2-dmz-demilitarized-zone-most-common"><h5>Architecture 2: DMZ (Demilitarized Zone) — Most Common! ⭐</h5>
+<blockquote><strong>DMZ</strong> = A separate network between the internet and internal network, for public-facing servers.</blockquote>
+<blockquote><strong>Military Analogy:</strong> The DMZ is like a neutral zone between two countries — neither fully inside nor outside.</blockquote>
+<pre class="codebox"><code>                    INTERNET
+                        │
+                        ▼
+               ┌─────────────────┐
+               │   OUTER FIREWALL │
+               │  (Filter 1)     │
+               └────────┬────────┘
+                        │
+               ┌────────▼────────┐
+               │       DMZ        │
+               │  ┌────────────┐ │
+               │  │ Web Server │ │ ← Public-facing
+               │  ├────────────┤ │
+               │  │ Mail Server│ │ ← Public-facing  
+               │  ├────────────┤ │
+               │  │ DNS Server │ │ ← Public-facing
+               │  └────────────┘ │
+               └────────┬────────┘
+                        │
+               ┌────────▼────────┐
+               │   INNER FIREWALL │
+               │  (Filter 2)     │
+               └────────┬────────┘
+                        │
+               ┌────────▼────────┐
+               │  INTERNAL NETWORK│
+               │  Employees,      │
+               │  Databases,      │
+               │  Confidential    │
+               └─────────────────┘
+
+RULES:
+Outer Firewall: Allow HTTP/HTTPS/SMTP to DMZ servers only
+Inner Firewall: Allow DMZ servers to access internal DB (on specific ports only!)
+                Block all direct internet→internal traffic!
+
+BENEFIT: Even if web server is hacked:
+         Attacker is in DMZ (not internal network!)
+         Must ALSO break through inner firewall to reach databases
+         Two independent barriers!</code></pre>
+</section>
+<section class="ebook-section reveal" id="architecture-3-dual-homed-host"><h5>Architecture 3: Dual-Homed Host</h5>
+<pre class="codebox"><code>                    INTERNET
+                        │
+               ┌────────▼────────┐
+               │  DUAL-HOMED HOST │
+               │  (Computer with  │
+               │   2 NICs)        │
+               │  NIC1 = internet │
+               │  NIC2 = internal │
+               └────────┬────────┘
+                        │
+               ┌────────▼────────┐
+               │ INTERNAL NETWORK │
+               └─────────────────┘
+
+ALL traffic must pass through the dual-homed host.
+No direct routing between interfaces.
+Host inspects and proxies all traffic.
+
+WEAKNESS: Host itself is the single point — if compromised, all traffic exposed!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="next-generation-firewall-ngfw"><h4>Next-Generation Firewall (NGFW)</h4>
+<p>Modern firewalls combine ALL types plus:</p>
+<pre class="codebox"><code>NGFW CAPABILITIES:
+═══════════════════
+Traditional Firewall features (packet filter + stateful) +
+Application Identification:
+   Can identify applications regardless of port!
+   "This is Facebook, even if using port 80"
+   "This is BitTorrent, even if using port 443"
+   
+Intrusion Prevention (IPS built-in):
+   Signature + anomaly detection inline
+
+SSL Inspection:
+   Decrypt HTTPS, inspect, re-encrypt
+   Can see what's inside encrypted traffic!
+   
+User Identity:
+   "Allow Marketing department to Facebook, block Engineering"
+   Maps traffic to users via Active Directory integration
+   
+Threat Intelligence:
+   Real-time feed of malicious IPs, domains, URLs
+   Automatically blocks known malicious sources
+   
+Application Control:
+   "Allow YouTube video, block YouTube upload"
+   Granular control within applications
+   
+Sandboxing:
+   Suspicious files sent to cloud sandbox
+   Run in isolation, behavior analyzed
+   
+Examples: Palo Alto Networks, Fortinet FortiGate, Check Point</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="firewall-rules-best-practices"><h4>Firewall Rules Best Practices</h4>
+<pre class="codebox"><code>RULE #1: Default Deny
+"Block everything, only allow what's needed"
+NOT: "Allow everything, only block what's bad"
+
+RULE #2: Minimal Exposure
+Only open ports that are actually used
+Close: Telnet (23), FTP (21), rsh (514), rlogin (513)
+Keep: HTTPS (443), SSH (22), needed business ports
+
+RULE #3: Rule Order Matters
+Rules checked top-to-bottom, first match wins
+Put specific rules BEFORE general rules!
+
+WRONG ORDER:
+Rule 1: Allow all traffic ← Too permissive, matches everything!
+Rule 2: Block 192.168.99.x ← Never reached!
+
+CORRECT ORDER:
+Rule 1: Block 192.168.99.x ← Checked first
+Rule 2: Allow specific traffic ← Only reached if not blocked above
+
+RULE #4: Log Everything
+Log allowed AND blocked traffic
+Logs are evidence for forensics after an incident
+Alert on anomalies in logs
+
+RULE #5: Egress Filtering
+Don't just filter INBOUND traffic — filter OUTBOUND too!
+Prevents: Data exfiltration, malware calling home, botnet C&amp;C
+"Block outbound SMTP except from mail server" (stops spam!)
+"Block outbound DNS except to company DNS" (stops DNS tunneling!)</code></pre>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="unit-5-complete-revision-notes"><h2 class="chapter-title">📚 UNIT 5 — COMPLETE REVISION NOTES</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="quick-revision-key-concepts"><h3>⚡ Quick Revision — Key Concepts</h3>
+<pre class="codebox"><code>IPSEC:
+══════
+PURPOSE: Add security to IP layer (transparent to applications)
+COMPONENTS: AH + ESP + IKE + SPD + SAD
+
+MODES: Transport (original IP header preserved, data protected)
+       Tunnel (entire packet encapsulated, original IPs hidden) ← VPNs!
+
+AH: Protocol 51 | Auth + Integrity, NO encryption
+    Covers: Everything (mutable fields zeroed)
+    Anti-replay: Sequence numbers + window
+    Breaks NAT!
+
+ESP: Protocol 50 | Auth + Integrity + ENCRYPTION ✓
+     Encrypts: Payload + Trailer
+     Authenticates: Header + Payload + Trailer (NOT outer IP in tunnel)
+     Preferred over AH!
+     Works with NAT
+
+SECURITY ASSOCIATION (SA):
+  - Unidirectional (one per direction!)
+  - Identified by SPI
+  - Contains: algorithms, keys, sequence number, lifetime
+  - SPD: Policy (what to do) | SAD: Active SAs (how to do)
+
+SA BUNDLES:
+  Transport+Transport: End-to-end AH + ESP
+  Transport+Tunnel:    Gateway ESP + Host AH
+  Tunnel+Tunnel:       Nested tunnels
+
+IKE (Key Management):
+  Phase 1: Establish secure IKE channel (Main Mode: 6 msgs)
+  Phase 2: Negotiate IPSec SAs (Quick Mode: 3 msgs)
+  IKEv2: Simpler, 4 messages total, built-in NAT traversal
+
+SSL/TLS:
+═════════
+POSITION: Between Application and Transport layers
+COMPONENTS: Record Protocol (base) + Handshake + Alert + CCS
+
+TLS HANDSHAKE (TLS 1.2, 2 round trips):
+1. ClientHello (versions, cipher suites, client_random)
+2. ServerHello (chosen cipher, server_random) + Certificate + ServerHelloDone
+3. ClientKeyExchange (pre-master secret) + CCS + Finished
+4. Server: CCS + Finished
+Key derivation: pre-master → master secret → session keys (PRF)
+
+TLS 1.3 (1 round trip!):
+1. ClientHello + Key Share
+2. ServerHello + Key Share + {Certificate + CertVerify + Finished}
+3. Client: {Finished}
+
+PFS (Perfect Forward Secrecy):
+  ECDHE ensures past sessions safe even if private key later stolen
+  TLS 1.3 MANDATES PFS (ECDHE only)
+
+RECORD PROTOCOL: Fragment → Compress → MAC → Encrypt → Header
+
+SET:
+═════
+PURPOSE: Secure credit card transactions (bank's protocol)
+PARTICIPANTS: Cardholder, Merchant, Payment Gateway, Acquirer, Issuer, CA
+
+DUAL SIGNATURE (brilliant innovation!):
+  h_OI = SHA(OrderInfo)
+  h_PI = SHA(PaymentInfo)
+  POMD = SHA(h_PI || h_OI)
+  DS = Sign(Alice_PrivKey, POMD)
+  
+  Merchant sees OI + h_PI + DS → verifies OI is authentic, can't see PI
+  Bank sees PI + h_OI + DS → verifies PI is authentic, can't see OI
+
+Result: Privacy maintained, both parties authenticated!
+Status: Technically brilliant, FAILED in practice (too complex)
+
+SYSTEM SECURITY:
+═════════════════
+INTRUSION TYPES:
+  Masquerader (outsider with stolen creds)
+  Misfeasor (insider abusing privileges)
+  Clandestine (evades audit controls)
+
+IDS APPROACHES:
+  Statistical Anomaly: Profile normal behavior, alert on deviations
+    + Detects new attacks | − High false positives
+  Signature/Rule-based: Match known attack patterns
+    + Low false positives, specific | − Misses new attacks
+  
+IDS vs IPS: IDS=detect+alert | IPS=detect+BLOCK (inline)
+Alert types: TP, TN, FP (false alarm), FN (missed attack = WORST!)
+
+MALWARE TYPES:
+  Virus: Attaches to files, spreads via human action
+  Worm: Self-replicating, spreads automatically (WannaCry!)
+  Trojan: Disguised as legitimate software
+  Ransomware: Encrypts files, demands ransom (hybrid AES+RSA!)
+  Spyware: Secretly monitors user
+  Rootkit: Hides at kernel level
+  Botnet: Army of compromised computers
+  APT: Long-term stealthy attack (months/years)
+
+VIRUS PHASES: Dormant → Propagation → Triggering → Execution
+
+ANTIVIRUS TECHNIQUES:
+  Signature scanning: Match known patterns (misses new malware)
+  Heuristic: Analyze behavior/structure (catches new malware)
+  Integrity checking: Detect unauthorized file changes
+  Sandboxing: Run in isolation, monitor behavior
+
+FIREWALL TYPES:
+  Packet Filter: Check headers, fast, stateless, no app awareness
+  Stateful: Track connections, better security, still no app layer
+  Application Gateway: Full proxy, deep inspection, slow
+  Circuit-level: Validates TCP, no content inspection
+
+ARCHITECTURES:
+  Single: Simple, one FW | Screened subnet | DMZ ⭐ (two FWs, public servers in between)
+  
+NGFW: Adds app ID, IPS, SSL inspection, user identity, threat intel</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="top-interview-questions-with-answers"><h3>🎯 Top Interview Questions with Answers</h3>
+<p><strong>Q1: What is the difference between AH and ESP in IPSec?</strong></p>
+<p>A: AH (Authentication Header, protocol 51) provides authentication, integrity, and anti-replay protection but NO confidentiality. It authenticates the entire packet including parts of the outer IP header. AH is incompatible with NAT because NAT changes IP addresses and ports that AH protects. ESP (Encapsulating Security Payload, protocol 50) provides confidentiality through encryption AND authentication/integrity (with optional auth). ESP is NAT-compatible and generally preferred. In transport mode, AH authenticates more of the IP header; in tunnel mode, ESP is the standard choice for VPNs.</p>
+<hr>
+<p><strong>Q2: Explain the difference between Transport Mode and Tunnel Mode.</strong></p>
+<p>A: Transport mode preserves the original IP header and protects only the payload. The source and destination IP addresses are visible in the original header. Used for end-to-end communication between two hosts. Tunnel mode encapsulates the entire original packet (including original IP header) with a new outer IP header. The original IP addresses are hidden inside the encrypted payload. Used for VPNs and gateway-to-gateway communication. Tunnel mode provides better privacy but more overhead due to the additional IP header.</p>
+<hr>
+<p><strong>Q3: Walk through the TLS handshake process.</strong></p>
+<p>A: TLS 1.2 handshake (2 round trips): Client sends ClientHello with supported cipher suites and a random value. Server responds with chosen cipher suite, server random, and its X.509 certificate. In ECDHE mode, server also sends ServerKeyExchange with DH public value signed by its private key. Server sends ServerHelloDone. Client verifies certificate, sends ClientKeyExchange (client's DH public value in ECDHE mode). Both compute pre-master secret from DH. Both derive master secret using PRF(pre-master, "master secret", client_random + server_random). Session keys derived from master secret. Client sends ChangeCipherSpec + Finished (HMAC of all handshake, encrypted). Server sends same. Communication is now encrypted.</p>
+<hr>
+<p><strong>Q4: What is Perfect Forward Secrecy and why does TLS 1.3 mandate it?</strong></p>
+<p>A: PFS ensures that compromise of long-term keys (server's private key) doesn't compromise past session keys. In non-PFS RSA key exchange, if an attacker records today's traffic and later steals the server's private key, they can decrypt all recorded past sessions. With ECDHE (PFS), ephemeral DH key pairs are generated fresh for each session and immediately discarded. The server's long-term private key is only used for authentication (signing the DH value), not for deriving session keys. Even if private key is stolen years later, past sessions remain secure because the ephemeral DH keys are gone. TLS 1.3 mandates PFS by only supporting ECDHE key exchange, eliminating static RSA.</p>
+<hr>
+<p><strong>Q5: What is the Dual Signature in SET and why is it brilliant?</strong></p>
+<p>A: SET's dual signature allows a customer to link their order info (OI) and payment info (PI) while keeping them separate from the merchant and bank respectively. Alice computes: POMD = SHA(SHA(PI) || SHA(OI)), then signs it with her private key to get DS. She sends (OI, SHA(PI), DS) to the merchant and (PI, SHA(OI), DS) to the bank through the gateway. The merchant can verify the signature links to valid payment (via SHA(PI)) without seeing PI. The bank verifies the payment links to a valid order (via SHA(OI)) without seeing OI. Both parties authenticate the transaction without learning the other's information.</p>
+<hr>
+<p><strong>Q6: Compare anomaly-based and signature-based IDS. When would you use each?</strong></p>
+<p>A: Signature-based IDS matches traffic against known attack patterns. It has low false positive rates, provides specific attack identification, needs no training period, but completely misses unknown/zero-day attacks and is easily evaded by minor attack variations. Use it when known attack detection is primary concern and operational false positives are a problem. Anomaly-based IDS profiles normal behavior and alerts on deviations. It can detect new, unknown attacks and insider threats, but produces more false positives and requires a training period. Use it when detecting novel attacks or insider threats is critical. Best practice: use both together in a hybrid approach.</p>
+<hr>
+<p><strong>Q7: Explain how ransomware uses hybrid encryption.</strong></p>
+<p>A: Ransomware uses hybrid encryption to ensure the victim cannot decrypt files without paying. On execution, ransomware generates a random AES session key. All victim files are encrypted with AES (fast symmetric encryption). The AES key is then encrypted with the attacker's RSA public key (embedded in the ransomware). The original AES key is securely wiped from the system. A ransom note is displayed with payment instructions. The victim cannot decrypt files because they don't have the AES key, and the AES key can only be decrypted by the attacker's RSA private key (which the attacker holds). Upon payment, the attacker (allegedly) provides the AES key or a decryption tool.</p>
+<hr>
+<p><strong>Q8: What is a DMZ in network security and why is it used?</strong></p>
+<p>A: A DMZ (Demilitarized Zone) is a separate network segment between two firewalls, between the internet and the internal network. Public-facing servers (web server, mail server, DNS) are placed in the DMZ. The outer firewall allows internet traffic to reach DMZ servers. The inner firewall only allows necessary traffic from DMZ to internal network (e.g., database queries on specific ports). If an attacker compromises a web server in the DMZ, they're trapped in the DMZ and must breach a second firewall to reach internal systems. This "defense in depth" provides much stronger security than a single firewall, while still allowing public services to operate.</p>
+<hr>
+<p><strong>Q9: Why did SET fail despite being technically superior to SSL for e-commerce?</strong></p>
+<p>A: SET failed due to deployment complexity despite technical superiority. SET required: customers to download and install special wallet software; merchants to upgrade server infrastructure for SET; banks to issue digital certificates to each cardholder (millions of people); all parties (customer, merchant, gateway, bank) to be simultaneously SET-capable for a transaction to work; and complex certificate management for every cardholder. The entire ecosystem had to be in place before any transaction could happen (chicken-and-egg problem). SSL/TLS only required the merchant to have a certificate (which was already becoming standard for HTTPS), while customers needed nothing extra. The industry adopted SSL + supplementary verification (3D Secure/OTP) instead.</p>
+<hr>
+<p><strong>Q10: Explain stateful inspection and why it's better than packet filtering.</strong></p>
+<p>A: Stateful inspection tracks the state of each network connection in a state table. When a client initiates a connection (SYN), the firewall creates a state entry. All subsequent packets are checked against this table — only packets that are part of established, legitimate connections are allowed. Packet filtering checks each packet independently: a packet that appears to be a response (correct IP, port) will be allowed even if no corresponding request was sent — enabling spoofing attacks. Stateful inspection prevents this because the firewall knows no request was made for that "response." It also enables better SYN flood detection (many half-open connections = attack), better logging of sessions, and prevention of port scan evasion techniques that work against stateless filters.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="most-expected-exam-questions"><h3>📝 Most Expected Exam Questions</h3>
+<ol>
+<li>Explain IPSec architecture with all components and their functions.</li>
+<li>What is a Security Association? What parameters does it contain?</li>
+<li>Describe AH header format and what fields it protects. Transport vs Tunnel mode.</li>
+<li>Describe ESP structure. How does it provide confidentiality AND authentication?</li>
+<li>Compare AH and ESP. When would you use each?</li>
+<li>Explain IKE Phase 1 and Phase 2. What is Main Mode vs Aggressive Mode?</li>
+<li>Explain the TLS 1.2 handshake with all messages and their contents.</li>
+<li>How are session keys derived in TLS? Explain the role of pre-master secret and randoms.</li>
+<li>What is Perfect Forward Secrecy? How does ECDHE provide it?</li>
+<li>Explain TLS 1.3 improvements over TLS 1.2.</li>
+<li>Describe SET participants and their roles.</li>
+<li>Explain the Dual Signature in SET with mathematical construction and verification.</li>
+<li>Compare SET and SSL for secure e-commerce. Why did SET fail?</li>
+<li>Explain statistical anomaly detection for IDS with metrics used.</li>
+<li>Describe all four types of firewalls with advantages and disadvantages.</li>
+<li>What is a DMZ? Draw the architecture. Why use two firewalls?</li>
+<li>Classify malware types with examples.</li>
+<li>Explain ransomware attack flow — how hybrid encryption is used.</li>
+<li>Describe antivirus techniques: signature scanning, heuristic, integrity checking.</li>
+<li>Compare IDS and IPS. When would you prefer each?</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="practice-questions"><h3>💪 Practice Questions</h3>
+</section>
+<section class="ebook-section reveal" id="basic-level"><h4>Basic Level:</h4>
+<ol>
+<li>What does IPSec stand for and what three security services does ESP provide?</li>
+<li>Name all four sub-protocols in the SSL/TLS stack.</li>
+<li>What is the purpose of the Sequence Number in AH?</li>
+<li>What is a botnet and give one real-world example?</li>
+<li>Name the four phases of a computer virus lifecycle.</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="medium-level"><h4>Medium Level:</h4>
+<ol>
+<li>Draw the ESP Tunnel Mode packet format. Label encrypted and authenticated portions.</li>
+<li>Explain how anti-replay protection works in IPSec using sequence numbers.</li>
+<li>In TLS: Client_Random = "abc...", Server_Random = "xyz...", pre-master = "pms...". Write the formula for the master secret.</li>
+<li>Construct a dual signature for OI="Order 100 books" and PI="Pay with Visa 4111...". Show all steps.</li>
+<li>Design a firewall rule set for a company that has: web server, mail server, internal employees. Allow only necessary access.</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="advanced-level"><h4>Advanced Level:</h4>
+<ol>
+<li>Explain why AH breaks NAT but ESP works with NAT. What specific NAT behavior causes this?</li>
+<li>Compare TLS 1.2 and TLS 1.3 in terms of round trips, key exchange, and handshake encryption.</li>
+<li>A ransomware attack encrypted your files. You have the ransomware binary. What information can you extract from it, and why can't you decrypt without paying?</li>
+<li>Design an IDS deployment for a hospital network with: patient records server, web portal, doctor workstations, medical devices. Where would you place NIDS and HIDS?</li>
+<li>Explain how a polymorphic virus evades signature-based antivirus. What detection technique would catch it?</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="scenario-based"><h4>Scenario-Based:</h4>
+<ol>
+<li>A financial company's servers are being attacked. Traffic shows 10,000 connection attempts/second to port 443. Classify this attack and design a response using IDS + IPS + firewall.</li>
+<li>An employee's laptop shows unusual behavior: encrypted files, connecting to unknown IP, high CPU. Walk through forensic investigation using knowledge of malware types, IDS, and endpoint security.</li>
+<li>Design the complete security architecture for a university's network with: student WiFi, admin systems, research servers, public website. Choose appropriate firewall type, IDS placement, IPSec usage, and endpoint security.</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="final-mini-assignment"><h3>🏆 Final Mini Assignment</h3>
+</section>
+<section class="ebook-section reveal" id="complete-network-security-design-capstone-project"><h4><strong>"Complete Network Security Design" — Capstone Project</strong></h4>
+<p>Design the complete security infrastructure for <strong>SecureBank Online</strong> (fictional bank).</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li>1 million online banking customers</li>
+<li>Mobile app + Web portal + Internal employee systems</li>
+<li>Payment processing (credit/debit cards)</li>
+<li>Must meet banking security regulations</li>
+</ul>
+<p><strong>Design All Five Components:</strong></p>
+<p><strong>1. Network Layer Security (IPSec)</strong></p>
+<ul>
+<li>Which connections use IPSec? (Branch offices? Partners?)</li>
+<li>AH or ESP? Transport or Tunnel mode?</li>
+<li>IKEv2 configuration</li>
+<li>SA management plan</li>
+</ul>
+<p><strong>2. Transport Layer Security (TLS)</strong></p>
+<ul>
+<li>TLS 1.3 for all web + mobile connections</li>
+<li>Certificate management plan (which CA? renewal?)</li>
+<li>Cipher suites to allow/block</li>
+<li>HSTS, HPKP implementation</li>
+</ul>
+<p><strong>3. Application Security</strong></p>
+<ul>
+<li>Why not SET for payment? (Use 3D Secure instead?)</li>
+<li>How is PCI-DSS compliance achieved?</li>
+<li>Card data never stored?</li>
+</ul>
+<p><strong>4. Intrusion Detection</strong></p>
+<ul>
+<li>NIDS placement (where in network?)</li>
+<li>HIDS on which servers?</li>
+<li>Anomaly vs signature approach for banking?</li>
+<li>Alert handling procedure</li>
+</ul>
+<p><strong>5. Perimeter Security</strong></p>
+<ul>
+<li>DMZ design for web portal</li>
+<li>Firewall rules (specific ports allowed/blocked)</li>
+<li>NGFW features to enable</li>
+<li>Incident response plan</li>
+</ul>
+<p><strong>Deliverable:</strong> Network security diagram + policy document + attack scenario responses</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="memory-tricks"><h3>🧠 Memory Tricks</h3>
+<pre class="codebox"><code>🔑 AH vs ESP: "AH = Author (proves who wrote), ESP = Envelope (hides content)"
+   AH: Authenticates (proves identity) — no privacy
+   ESP: Encrypts AND authenticates — full security
+
+🔑 IPSec Modes: "Transport = Transparent (IPs visible), Tunnel = Total hide"
+   Transport: original IPs visible
+   Tunnel: everything wrapped in new packet (VPN!)
+
+🔑 ESP numbers: "ESP = 50, AH = 51, Easy to remember: ESP before AH in alphabet too"
+
+🔑 TLS Handshake order: "Client Hello, Server Hello-Certificate-Done,
+   Client Key-ChangeCipher-Finished, Server Change-Finished, DONE!"
+
+🔑 PFS: "Ephemeral = Expires, no trace left"
+   Ephemeral DH keys → deleted → past traffic safe forever
+
+🔑 SET Dual Signature: "POMD = Proof Of My Dual"
+   POMD = SHA(SHA(PI) || SHA(OI)) → Sign with private key
+
+🔑 Firewall Types: "Pack-State-App-Circuit"
+   Packet Filter: headers only
+   Stateful: tracks connections
+   Application: sees everything (proxy)
+   Circuit: validates connection only
+
+🔑 Malware types: "Virus Wants To Really Spread Rapidly Because Killing"
+   V = Virus (attaches to files)
+   W = Worm (spreads automatically)
+   T = Trojan (disguised)
+   R = Ransomware (encrypts, demands ₹)
+   S = Spyware (secretly watches)
+   R = Rootkit (hides itself)
+   B = Botnet (army of zombies)
+   K = Keylogger (records keys)
+
+🔑 IDS Alert Types: "TP TN FP FN — True Positive, True Negative,
+                    False Positive (cry wolf), False Negative (WORST - missed!)"
+
+🔑 DMZ: "Double firewall = Double protection"
+   Outer FW → DMZ (public servers) → Inner FW → Internal
+
+🔑 Virus Phases: "DPTE — Dormant, Propagate, Trigger, Execute"
+   Like a spy: Hide, Spread, Wait for signal, Attack!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="real-world-use-cases"><h3>🌍 Real-World Use Cases</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Topic</th><th>Real-World Application</th></tr></thead>
+<tbody>
+<tr><td>IPSec (ESP Tunnel)</td><td>Corporate VPNs (Cisco, Juniper, OpenVPN, WireGuard)</td></tr>
+<tr><td>IKEv2</td><td>Windows L2TP/IPSec VPN, iOS/Android VPN clients</td></tr>
+<tr><td>TLS 1.3</td><td>Every HTTPS website (Chrome shows TLS 1.3 in Security tab)</td></tr>
+<tr><td>SSL Record Protocol</td><td>All HTTPS data (encrypted web traffic)</td></tr>
+<tr><td>PFS (ECDHE)</td><td>Signal app, WhatsApp, TLS 1.3 — ensures "future safety"</td></tr>
+<tr><td>SET (concepts used)</td><td>EMV chip cards use SET-inspired cryptography</td></tr>
+<tr><td>Dual Signature concept</td><td>Apple Pay, Google Pay (merchant never sees card number)</td></tr>
+<tr><td>IDS (Snort)</td><td>Cisco IDS, Suricata, Security Onion</td></tr>
+<tr><td>IDS (anomaly)</td><td>Darktrace AI, Vectra AI</td></tr>
+<tr><td>Ransomware (WannaCry)</td><td>Attacked NHS hospitals, infected 230,000 systems (2017)</td></tr>
+<tr><td>Botnet (Mirai)</td><td>Took down Twitter, Netflix, CNN via DDoS (2016)</td></tr>
+<tr><td>APT (SolarWinds)</td><td>18,000 organizations infected via software update (2020)</td></tr>
+<tr><td>Packet Filtering</td><td>AWS Security Groups, Azure NSG</td></tr>
+<tr><td>Stateful Firewall</td><td>Cisco ASA, pfSense, Windows Defender Firewall</td></tr>
+<tr><td>NGFW</td><td>Palo Alto Networks (world's most deployed NGFW)</td></tr>
+<tr><td>DMZ</td><td>Every enterprise hosting public-facing servers</td></tr>
+<tr><td>Antivirus Sandbox</td><td>VirusTotal.com (run suspicious files!)</td></tr>
+<tr><td>HIDS</td><td>OSSEC, Wazuh (free) — monitor servers 24/7</td></tr>
+</tbody>
+</table></div>
+<hr>
+<p><em>🎓 CONGRATULATIONS! You have now completed the ENTIRE Cryptography &amp; Network Security course!</em></p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="complete-course-summary"><h3>📚 Complete Course Summary</h3>
+<pre class="codebox"><code>UNIT 1: Classical &amp; Modern Ciphers
+  Caesar → Vigenère → DES → 3DES
+  Shannon's principles: Confusion + Diffusion
+  Block cipher modes: ECB, CBC, CFB, OFB, CTR
+
+UNIT 2: Mathematics + AES + RSA
+  Groups, Fields, GF(p) → Modular arithmetic → Prime numbers
+  AES: SubBytes, ShiftRows, MixColumns, AddRoundKey
+  RSA: n=pq, φ(n)=(p-1)(q-1), d=e⁻¹ mod φ(n)
+
+UNIT 3: Authentication + Hashing
+  MAC → HMAC: symmetric authentication
+  SHA-256: fingerprint of data
+  Digital Signatures: RSA, ElGamal, DSA
+  Birthday attack: n-bit hash → n/2-bit security
+
+UNIT 4: Key Management + Applications
+  KDC → Kerberos (SSO for networks)
+  Diffie-Hellman key exchange
+  X.509 + PKI: certificate infrastructure
+  PGP + S/MIME: email security
+
+UNIT 5: Network + System Security
+  IPSec (AH + ESP): network layer security
+  TLS 1.3: transport layer security
+  SET: e-commerce payment protocol
+  IDS, Firewalls, Malware: system protection</code></pre>
+<p><em>Every HTTPS padlock 🔒, every bank transaction, every VPN tunnel, every antivirus alert — you now understand the deep science behind all of it. You've transformed from a beginner into a highly knowledgeable cybersecurity professional!</em> 🚀🔐</p>
+</section>
+    </main>
+  </div>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="../script.js"></script>
+</body>
+</html>

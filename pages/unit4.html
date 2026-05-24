@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔐 UNIT 4: Key Management, Authentication &amp; Email Security</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="sidebar-toggle" type="button" aria-label="Open sidebar">☰</button>
+    <a class="brand" href="../index.html"><span class="brand-icon">🔐</span><span>Cyber Notes</span></a>
+    <nav class="top-actions">
+      <a class="nav-link " href="unit1.html">Unit 1</a>
+<a class="nav-link " href="unit2.html">Unit 2</a>
+<a class="nav-link " href="unit3.html">Unit 3</a>
+<a class="nav-link active" href="unit4.html">Unit 4</a>
+<a class="nav-link " href="unit5.html">Unit 5</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="sidebar">
+      <div class="sidebar-unit-nav">
+        <a class="unit-nav-btn" href="unit3.html">← Previous Unit</a>
+        <a class="unit-nav-btn primary" href="unit5.html">Next Unit →</a>
+      </div>
+      <p class="sidebar-title">Unit 4 Table of Contents</p>
+      <nav class="toc-list">
+        <a href="#top">Top</a>
+        <a href="#unit-roadmap-what-you-will-learn">🗺️ UNIT ROADMAP — What You Will Learn</a>
+<a href="#how-all-topics-connect">🔗 How All Topics Connect</a>
+<a href="#chapter-1-key-management-and-distribution">📌 CHAPTER 1: KEY MANAGEMENT AND DISTRIBUTION</a>
+<a href="#11-the-key-management-problem">1.1 — The Key Management Problem</a>
+<a href="#the-story">The Story</a>
+<a href="#key-management-encompasses">Key Management Encompasses:</a>
+<a href="#12-symmetric-key-distribution">1.2 — Symmetric Key Distribution</a>
+<a href="#the-problem-with-symmetric-keys">The Problem with Symmetric Keys</a>
+<a href="#solution-key-distribution-center-kdc">Solution: Key Distribution Center (KDC)</a>
+<a href="#how-kdc-works">How KDC Works</a>
+<a href="#needham-schroeder-protocol">Needham-Schroeder Protocol</a>
+<a href="#hierarchical-kdc">Hierarchical KDC</a>
+<a href="#13-diffie-hellman-key-exchange">1.3 — Diffie-Hellman Key Exchange</a>
+<a href="#the-revolutionary-idea">The Revolutionary Idea</a>
+<a href="#the-paint-mixing-analogy">The Paint Mixing Analogy 🎨</a>
+<a href="#diffie-hellman-algorithm-complete">Diffie-Hellman Algorithm — Complete</a>
+<a href="#setup-public-parameters">Setup (Public Parameters):</a>
+<a href="#key-exchange-protocol">Key Exchange Protocol:</a>
+<a href="#diffie-hellman-worked-example">Diffie-Hellman — Worked Example</a>
+<a href="#man-in-the-middle-attack-on-basic-dh">Man-in-the-Middle Attack on Basic DH</a>
+<a href="#solving-mitm-authenticated-diffie-hellman">Solving MitM: Authenticated Diffie-Hellman</a>
+<a href="#14-public-key-distribution">1.4 — Public Key Distribution</a>
+<a href="#the-problem-with-public-keys">The Problem with Public Keys</a>
+<a href="#approach-1-public-announcement">Approach 1: Public Announcement</a>
+<a href="#approach-2-publicly-available-directory">Approach 2: Publicly Available Directory</a>
+<a href="#approach-3-public-key-authority">Approach 3: Public Key Authority</a>
+<a href="#approach-4-public-key-certificates-the-real-solution">Approach 4: Public Key Certificates ⭐ The Real Solution</a>
+<a href="#15-x509-certificates">1.5 — X.509 Certificates</a>
+<a href="#what-is-x509">What is X.509?</a>
+<a href="#x509-certificate-structure">X.509 Certificate Structure</a>
+<a href="#real-x509-certificate-example">Real X.509 Certificate Example</a>
+<a href="#x509-certificate-chain-chain-of-trust">X.509 Certificate Chain (Chain of Trust)</a>
+<a href="#how-your-browser-validates-a-certificate">How Your Browser Validates a Certificate</a>
+<a href="#certificate-revocation">Certificate Revocation</a>
+<a href="#crl-certificate-revocation-list">CRL (Certificate Revocation List)</a>
+<a href="#ocsp-online-certificate-status-protocol">OCSP (Online Certificate Status Protocol)</a>
+<a href="#ocsp-stapling-best-current-practice">OCSP Stapling (Best Current Practice)</a>
+<a href="#16-public-key-infrastructure-pki">1.6 — Public Key Infrastructure (PKI)</a>
+<a href="#what-is-pki">What is PKI?</a>
+<a href="#pki-components">PKI Components</a>
+<a href="#1-certificate-authority-ca">1. Certificate Authority (CA) 🏛️</a>
+<a href="#2-registration-authority-ra">2. Registration Authority (RA) 📋</a>
+<a href="#3-certificate-repository">3. Certificate Repository 📂</a>
+<a href="#4-certificate-revocation-system">4. Certificate Revocation System ❌</a>
+<a href="#5-key-management-system">5. Key Management System 🔑</a>
+<a href="#pki-trust-models">PKI Trust Models</a>
+<a href="#1-single-ca-simple-but-brittle">1. Single CA (Simple but Brittle)</a>
+<a href="#2-hierarchical-pki-most-common">2. Hierarchical PKI ⭐ (Most Common)</a>
+<a href="#3-web-of-trust-used-in-pgp">3. Web of Trust (Used in PGP)</a>
+<a href="#4-cross-certification-for-federation">4. Cross-Certification (For Federation)</a>
+<a href="#lets-encrypt-the-democratic-pki">Let&#x27;s Encrypt — The Democratic PKI</a>
+<a href="#summary-key-distribution-solutions">Summary: Key Distribution Solutions</a>
+<a href="#chapter-2-authentication-applications-kerberos">📌 CHAPTER 2: AUTHENTICATION APPLICATIONS — KERBEROS</a>
+<a href="#21-what-is-kerberos">2.1 — What is Kerberos?</a>
+<a href="#the-greek-mythology-connection">The Greek Mythology Connection 🐕</a>
+<a href="#why-kerberos-exists">Why Kerberos Exists</a>
+<a href="#kerberos-analogy-theme-park-tickets">Kerberos Analogy: Theme Park Tickets 🎡</a>
+<a href="#22-kerberos-architecture">2.2 — Kerberos Architecture</a>
+<a href="#components">Components</a>
+<a href="#23-kerberos-version-4-complete-protocol">2.3 — Kerberos Version 4 — Complete Protocol</a>
+<a href="#phase-1-authentication-getting-the-tgt">PHASE 1: Authentication — Getting the TGT</a>
+<a href="#phase-2-getting-a-service-ticket">PHASE 2: Getting a Service Ticket</a>
+<a href="#phase-3-accessing-the-service">PHASE 3: Accessing the Service</a>
+<a href="#kerberos-v4-complete-flow-diagram">Kerberos V4 — Complete Flow Diagram</a>
+<a href="#24-kerberos-version-5">2.4 — Kerberos Version 5</a>
+<a href="#v4-weaknesses-fixed-in-v5">V4 Weaknesses Fixed in V5:</a>
+<a href="#v5-improvements">V5 Improvements:</a>
+<a href="#1-pre-authentication">1. Pre-Authentication</a>
+<a href="#2-ticket-flags">2. Ticket Flags</a>
+<a href="#3-mutual-authentication-improved">3. Mutual Authentication Improved</a>
+<a href="#25-kerberos-realms">2.5 — Kerberos Realms</a>
+<a href="#what-is-a-realm">What is a Realm?</a>
+<a href="#cross-realm-authentication">Cross-Realm Authentication</a>
+<a href="#kerberos-in-real-world">Kerberos in Real World</a>
+<a href="#kerberos-security-considerations">Kerberos Security Considerations</a>
+<a href="#chapter-3-electronic-mail-security">📌 CHAPTER 3: ELECTRONIC MAIL SECURITY</a>
+<a href="#31-email-security-problems">3.1 — Email Security Problems</a>
+<a href="#the-story-why-email-is-insecure-by-default">The Story: Why Email is Insecure by Default</a>
+<a href="#email-security-requirements">Email Security Requirements</a>
+<a href="#32-pgp-pretty-good-privacy">3.2 — PGP (Pretty Good Privacy)</a>
+<a href="#the-story-of-pgp">The Story of PGP 📖</a>
+<a href="#what-pgp-does">What PGP Does</a>
+<a href="#pgp-services-detailed">PGP Services — Detailed</a>
+<a href="#service-1-digital-signature-authentication-non-repudiation">Service 1: Digital Signature (Authentication + Non-repudiation)</a>
+<a href="#service-2-message-encryption-confidentiality">Service 2: Message Encryption (Confidentiality)</a>
+<a href="#service-3-both-confidentiality-and-authentication">Service 3: Both Confidentiality AND Authentication</a>
+<a href="#pgp-complete-operational-flow">PGP Complete Operational Flow</a>
+<a href="#pgp-key-management-key-rings">PGP Key Management: Key Rings</a>
+<a href="#private-key-ring">Private Key Ring</a>
+<a href="#public-key-ring">Public Key Ring</a>
+<a href="#pgp-web-of-trust">PGP Web of Trust</a>
+<a href="#pgp-fingerprints">PGP Fingerprints</a>
+<a href="#33-smime-securemultipurpose-internet-mail-extensions">3.3 — S/MIME (Secure/Multipurpose Internet Mail Extensions)</a>
+<a href="#what-is-mime-first">What is MIME First?</a>
+<a href="#what-is-smime">What is S/MIME?</a>
+<a href="#smime-services">S/MIME Services</a>
+<a href="#1-enveloped-data-encryption">1. Enveloped Data (Encryption)</a>
+<a href="#2-signed-data-authentication-integrity">2. Signed Data (Authentication + Integrity)</a>
+<a href="#3-clear-signing">3. Clear Signing</a>
+<a href="#smime-certificate-management">S/MIME Certificate Management</a>
+<a href="#smime-in-outlook-real-world">S/MIME in Outlook (Real World)</a>
+<a href="#pgp-vs-smime-detailed-comparison">PGP vs S/MIME — Detailed Comparison</a>
+<a href="#smime-message-format-example">S/MIME Message Format Example</a>
+<a href="#unit-4-complete-revision-notes">📚 UNIT 4 — COMPLETE REVISION NOTES</a>
+<a href="#quick-revision-key-concepts">⚡ Quick Revision — Key Concepts</a>
+<a href="#top-interview-questions-with-answers">🎯 Top Interview Questions with Answers</a>
+<a href="#most-expected-exam-questions">📝 Most Expected Exam Questions</a>
+<a href="#practice-questions">💪 Practice Questions</a>
+<a href="#basic-level">Basic Level:</a>
+<a href="#medium-level">Medium Level:</a>
+<a href="#advanced-level">Advanced Level:</a>
+<a href="#scenario-based">Scenario-Based:</a>
+<a href="#practical-security-exercises">🛠️ Practical Security Exercises</a>
+<a href="#exercise-1-dh-key-exchange-simulation">Exercise 1: DH Key Exchange Simulation</a>
+<a href="#exercise-2-x509-certificate-inspection">Exercise 2: X.509 Certificate Inspection</a>
+<a href="#exercise-3-pgp-setup-practical">Exercise 3: PGP Setup (Practical)</a>
+<a href="#mini-assignment">🏆 Mini Assignment</a>
+<a href="#build-a-secure-communication-system-design-project">**&quot;Build a Secure Communication System&quot; Design Project**</a>
+<a href="#memory-tricks">🧠 Memory Tricks</a>
+<a href="#real-world-use-cases">🌍 Real-World Use Cases</a>
+      </nav>
+    </aside>
+
+    <main class="reader-main markdown-body">
+      <section class="note-hero reveal" id="top">
+        <p class="eyebrow">Unit 4</p>
+        <h1>🔐 UNIT 4: Key Management, Authentication &amp; Email Security</h1>
+        <p class="hero-text"><em>From Zero to Expert — Your Complete Personal Cybersecurity Masterclass</em></p>
+      </section>
+      <hr>
+<section class="ebook-section reveal" id="unit-roadmap-what-you-will-learn"><h2 class="chapter-title">🗺️ UNIT ROADMAP — What You Will Learn</h2>
+<pre class="codebox"><code>UNIT 4 LEARNING PATH
+=====================
+📌 CHAPTER 1: Key Management &amp; Distribution
+    ├── The Key Distribution Problem (Deep Dive)
+    ├── Symmetric Key Distribution
+    │   ├── Key Distribution Center (KDC)
+    │   └── Needham-Schroeder Protocol
+    ├── Diffie-Hellman Key Exchange
+    │   ├── Complete Algorithm
+    │   ├── Man-in-the-Middle Attack
+    │   └── Authenticated DH
+    ├── Public Key Distribution
+    │   ├── Public Announcement
+    │   ├── Publicly Available Directory
+    │   ├── Public Key Authority
+    │   └── Public Key Certificates
+    ├── X.509 Certificates
+    │   ├── Certificate Structure
+    │   ├── Certificate Chain
+    │   └── Certificate Revocation
+    └── Public Key Infrastructure (PKI)
+        ├── PKI Components
+        ├── CA Hierarchy
+        └── Trust Models
+
+📌 CHAPTER 2: Authentication Applications
+    └── Kerberos
+        ├── Why Kerberos?
+        ├── Kerberos Architecture
+        ├── Kerberos V4 Protocol
+        ├── Kerberos V5 Improvements
+        └── Kerberos Realms
+
+📌 CHAPTER 3: Electronic Mail Security
+    ├── Email Security Problems
+    ├── PGP (Pretty Good Privacy)
+    │   ├── PGP Services
+    │   ├── PGP Encryption
+    │   ├── PGP Authentication
+    │   ├── PGP Key Rings
+    │   └── Web of Trust
+    └── S/MIME
+        ├── MIME Background
+        ├── S/MIME Services
+        └── S/MIME vs PGP</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="how-all-topics-connect"><h2 class="chapter-title">🔗 How All Topics Connect</h2>
+<pre class="codebox"><code>THE GRAND STORY OF UNIT 4:
+═══════════════════════════
+
+PROBLEM: "We have powerful encryption (AES, RSA)
+          but how do we MANAGE the keys safely?"
+                    │
+           ┌────────┴────────┐
+           │                 │
+    SYMMETRIC KEYS      PUBLIC KEYS
+    (AES, DES)          (RSA, DH)
+           │                 │
+           ▼                 ▼
+          KDC           Need to trust
+    (Key Dist.          whose public
+     Center)            key is real
+           │                 │
+           ▼                 ▼
+        Kerberos         X.509 Certs
+     (Uses KDC for       (Prove who
+      network auth)       owns what key)
+                          │
+                          ▼
+                         PKI
+                  (Infrastructure to
+                   manage all certs)
+                          │
+                          ▼
+              Email Security (PGP, S/MIME)
+              (Apply all of this to email!)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-1-key-management-and-distribution"><h2 class="chapter-title">📌 CHAPTER 1: KEY MANAGEMENT AND DISTRIBUTION</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="11-the-key-management-problem"><h3>1.1 — The Key Management Problem</h3>
+</section>
+<section class="ebook-section reveal" id="the-story"><h4>The Story</h4>
+<p>You've learned about AES, RSA, digital signatures, and MACs. They're all theoretically perfect.</p>
+<p>But there's one massive practical problem:</p>
+<blockquote><strong>All these algorithms require KEYS. Where do the keys come from? How are they shared? How are they stored? What happens when they're compromised?</strong></blockquote>
+<p>This is <strong>Key Management</strong> — and it's arguably the <strong>hardest problem in all of cryptography</strong>.</p>
+<blockquote>💡 <strong>Famous Quote by cryptographer Bruce Schneier:</strong><br><em>"Cryptography is typically bypassed, not penetrated."</em><br><br>This means: Attackers don't try to break AES-256 (mathematically impossible). They steal the KEY instead!</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="key-management-encompasses"><h4>Key Management Encompasses:</h4>
+<pre class="codebox"><code>KEY LIFECYCLE:
+┌─────────────────────────────────────────────────────┐
+│  1. KEY GENERATION  →  Create strong random keys    │
+│  2. KEY STORAGE     →  Store securely (HSM, vault)  │
+│  3. KEY DISTRIBUTION→  Share keys safely            │
+│  4. KEY USE         →  Use keys correctly           │
+│  5. KEY UPDATE      →  Change keys periodically     │
+│  6. KEY REVOCATION  →  Invalidate compromised keys  │
+│  7. KEY DESTRUCTION →  Delete keys when done        │
+└─────────────────────────────────────────────────────┘</code></pre>
+<p>We focus on step 3 — <strong>Key Distribution</strong> — the most challenging step.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="12-symmetric-key-distribution"><h3>1.2 — Symmetric Key Distribution</h3>
+</section>
+<section class="ebook-section reveal" id="the-problem-with-symmetric-keys"><h4>The Problem with Symmetric Keys</h4>
+<p>In symmetric encryption (AES, DES), both parties need the <strong>SAME secret key</strong>.</p>
+<pre class="codebox"><code>NAIVE APPROACH:
+Alice ──────[Secret key K]──────► Bob
+       (via email/phone/post)
+
+PROBLEM: How does Alice send K to Bob securely?
+         If channel is insecure → K gets stolen!
+         If K is stolen → ALL past/future messages compromised!</code></pre>
+<p><strong>The Scale Problem:</strong></p>
+<ul>
+<li>In a network of n users, everyone needs to communicate securely with everyone else</li>
+<li>Number of keys needed = n(n-1)/2</li>
+</ul>
+<pre class="codebox"><code>10 users    → 45 keys
+100 users   → 4,950 keys
+1000 users  → 499,500 keys
+1,000,000   → ~500 billion keys!</code></pre>
+<p>Completely unscalable!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="solution-key-distribution-center-kdc"><h4>Solution: Key Distribution Center (KDC)</h4>
+<blockquote><strong>KDC (Key Distribution Center)</strong> = A trusted server that manages all keys. Instead of every pair of users sharing keys, every user shares ONE master key with the KDC.</blockquote>
+<blockquote><strong>Analogy: Hotel Key System 🏨</strong><br><br>Without KDC: Every guest needs keys to every other guest's room (millions of keys!)<br><br>With KDC: Every guest has ONE key → gives to receptionist → receptionist creates temporary room access<br><br>The KDC is the <strong>trusted receptionist</strong>!</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="how-kdc-works"><h4>How KDC Works</h4>
+<p><strong>Setup:</strong></p>
+<pre class="codebox"><code>Each user U shares a unique master key K_U with the KDC.
+
+Alice has: K_Alice (shared only with KDC)
+Bob has:   K_Bob   (shared only with KDC)
+KDC has:   K_Alice AND K_Bob (and all other user keys)</code></pre>
+<p><strong>Process to get session key for Alice↔Bob communication:</strong></p>
+<pre class="codebox"><code>Step 1: Alice requests session key
+        Alice ──► KDC: "I want to talk to Bob"
+        
+Step 2: KDC generates session key
+        KDC creates: K_session (random temporary key)
+        
+Step 3: KDC sends to Alice
+        KDC ──► Alice: {K_session, Bob_ID} encrypted with K_Alice
+                       {K_session, Alice_ID} encrypted with K_Bob
+                       (Second part = "ticket" for Bob)
+        
+Step 4: Alice decrypts her part
+        Alice decrypts with K_Alice: gets K_session
+        
+Step 5: Alice forwards ticket to Bob
+        Alice ──► Bob: {K_session, Alice_ID} encrypted with K_Bob
+        
+Step 6: Bob decrypts his ticket
+        Bob decrypts with K_Bob: gets K_session
+        
+Step 7: Alice and Bob can now communicate
+        Both use K_session for this session</code></pre>
+<pre class="codebox"><code>DIAGRAM:
+                    ┌─────────────────┐
+        (1) Request │                 │
+Alice ──────────────►     K D C       │
+       (2) Two      │                 │
+       encrypted ◄──┤  Knows: K_Alice │
+       packages     │         K_Bob   │
+                    └─────────────────┘
+          │
+          │ (4) Decrypt own package → K_session
+          │ (5) Forward Bob's package
+          ▼
+         Bob ──► (6) Decrypt with K_Bob → K_session
+         
+Alice ◄──────────────────────────────────► Bob
+              Now communicate with K_session!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="needham-schroeder-protocol"><h4>Needham-Schroeder Protocol</h4>
+<p>The <strong>Needham-Schroeder Protocol</strong> (1978) is a formalized KDC-based authentication and key distribution protocol.</p>
+<p>It is the direct ancestor of <strong>Kerberos</strong> (which we'll study in Chapter 2).</p>
+<p><strong>Notation:</strong></p>
+<pre class="codebox"><code>E_Ka{X}  = X encrypted with key Ka
+N1, N2   = Nonces (random numbers used once — prevent replay)
+K_AB     = Session key for Alice-Bob communication</code></pre>
+<p><strong>The Protocol:</strong></p>
+<pre class="codebox"><code>Step 1: Alice → KDC:
+        (Alice, Bob, N1)
+        "I am Alice, I want to talk to Bob, my nonce is N1"
+
+Step 2: KDC → Alice:
+        E_Ka{ K_AB, Bob, N1, E_Kb{K_AB, Alice} }
+        
+        "Here's the session key K_AB and Bob's name 
+         (N1 proves this is fresh, not a replay!)
+         and here's a ticket for Bob (encrypted with K_Bob)"
+
+Step 3: Alice → Bob:
+        E_Kb{K_AB, Alice}
+        "Here's your ticket, Bob!"
+
+Step 4: Bob → Alice:
+        E_Kab{N2}
+        "Got the key! Is this really you Alice? My challenge is N2"
+
+Step 5: Alice → Bob:
+        E_Kab{N2 - 1}
+        "Yes! Here's N2-1, proving I could decrypt your challenge"</code></pre>
+<p><strong>Why N1 is important (Step 2):</strong></p>
+<pre class="codebox"><code>Without N1, attacker could replay old Step 2 messages!
+With N1: Alice checks that N1 in response matches her original N1
+         If it doesn't match → response is a REPLAY → rejected!</code></pre>
+<p><strong>Why E_Kab{N2-1} in Step 5:</strong></p>
+<pre class="codebox"><code>Simple E_Kab{N2} wouldn't prove Alice is real
+(Bob might worry: "Did someone just replay N2 back to me?")
+
+N2-1: Alice proves she can MODIFY N2 → proves she has K_AB
+(An eavesdropper would need K_AB to compute N2-1 correctly)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="hierarchical-kdc"><h4>Hierarchical KDC</h4>
+<p>For large networks, a single KDC is a bottleneck and single point of failure:</p>
+<pre class="codebox"><code>HIERARCHICAL KDC:
+                    ┌──────────────────┐
+                    │   Global KDC     │
+                    │  (shares keys    │
+                    │   with local     │
+                    │   KDCs only)     │
+                    └────────┬─────────┘
+                    ┌────────┴─────────┐
+          ┌─────────┴──┐         ┌────┴──────┐
+          │ Local KDC  │         │ Local KDC │
+          │  (India)   │         │  (USA)    │
+          └──────┬─────┘         └─────┬─────┘
+         ┌───────┼───────┐       ┌─────┼──────┐
+        U1      U2      U3      U4    U5      U6</code></pre>
+<ul>
+<li>Users authenticate with local KDC</li>
+<li>Local KDCs communicate with global KDC for cross-domain sessions</li>
+<li>Much more scalable!</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="13-diffie-hellman-key-exchange"><h3>1.3 — Diffie-Hellman Key Exchange</h3>
+</section>
+<section class="ebook-section reveal" id="the-revolutionary-idea"><h4>The Revolutionary Idea</h4>
+<p>In <strong>1976</strong>, Whitfield Diffie and Martin Hellman proposed something that seemed mathematically impossible:</p>
+<blockquote><em>"Two parties who have never met before can establish a shared secret key over a completely public, insecure channel — with eavesdroppers watching everything — and the eavesdroppers CANNOT determine the key!"</em></blockquote>
+<p>This was the most revolutionary idea in the history of cryptography.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="the-paint-mixing-analogy"><h4>The Paint Mixing Analogy 🎨</h4>
+<p>Before the math, understand it with colors:</p>
+<pre class="codebox"><code>PUBLIC INFORMATION: Yellow paint (everyone knows this)
+
+Alice has: Secret RED
+Bob has:   Secret BLUE
+
+Step 1: Alice mixes Yellow + Red = ORANGE, sends ORANGE to Bob
+Step 2: Bob mixes Yellow + Blue = GREEN, sends GREEN to Alice
+
+Step 3: Alice takes GREEN + her secret RED = BROWN
+Step 4: Bob takes ORANGE + his secret BLUE = BROWN
+
+BOTH GET THE SAME BROWN! (The shared secret)
+
+Eavesdropper sees: Yellow, Orange, Green
+Eavesdropper CANNOT figure out Red or Blue (or Brown)
+because mixing paint is a ONE-WAY process!</code></pre>
+<pre class="codebox"><code>MATHEMATICALLY:
+Paint mixing = Modular exponentiation (one-way function!)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="diffie-hellman-algorithm-complete"><h4>Diffie-Hellman Algorithm — Complete</h4>
+</section>
+<section class="ebook-section reveal" id="setup-public-parameters"><h5>Setup (Public Parameters):</h5>
+<pre class="codebox"><code>Choose:
+  p = Large prime number (2048 bits in practice)
+  g = Primitive root modulo p (generator)
+  
+Both p and g are PUBLIC — everyone knows them!</code></pre>
+<p><strong>What is a primitive root?</strong><br>g is a primitive root of p if: {g^1, g^2, g^3, ..., g^(p-1)} mod p = {1, 2, 3, ..., p-1}<br>(all possible values appear exactly once)</p>
+</section>
+<section class="ebook-section reveal" id="key-exchange-protocol"><h5>Key Exchange Protocol:</h5>
+<pre class="codebox"><code>ALICE:                                    BOB:
+                                          
+Choose secret a                           Choose secret b
+(random, large integer)                   (random, large integer)
+Keep a SECRET!                            Keep b SECRET!
+
+Compute:                                  Compute:
+A = g^a mod p                            B = g^b mod p
+
+           A ──────────────────────────►
+           ◄────────────────────────── B
+
+Compute shared secret:                    Compute shared secret:
+K = B^a mod p                            K = A^b mod p
+K = (g^b)^a mod p                        K = (g^a)^b mod p
+K = g^(ab) mod p                         K = g^(ab) mod p
+
+      SAME KEY! K = g^(ab) mod p ✓</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="diffie-hellman-worked-example"><h4>Diffie-Hellman — Worked Example</h4>
+<p><strong>Public parameters:</strong></p>
+<pre class="codebox"><code>p = 23  (prime)
+g = 5   (primitive root of 23)</code></pre>
+<p><strong>Alice's side:</strong></p>
+<pre class="codebox"><code>Alice chooses secret: a = 6
+Alice computes: A = 5^6 mod 23
+5^6 = 15625
+15625 mod 23 = 15625 - 679×23 = 15625 - 15617 = 8
+A = 8
+Alice sends 8 to Bob publicly</code></pre>
+<p><strong>Bob's side:</strong></p>
+<pre class="codebox"><code>Bob chooses secret: b = 15
+Bob computes: B = 5^15 mod 23
+5^15 = 30517578125
+30517578125 mod 23 = 19
+B = 19
+Bob sends 19 to Alice publicly</code></pre>
+<p><strong>Computing shared secret:</strong></p>
+<pre class="codebox"><code>Alice computes: K = B^a mod p = 19^6 mod 23
+19^2 = 361 mod 23 = 361 - 15×23 = 361 - 345 = 16
+19^3 = 19 × 16 = 304 mod 23 = 304 - 13×23 = 304 - 299 = 5 (wait)
+
+Let me recalculate:
+19^2 mod 23 = 361 mod 23 = 16
+19^4 mod 23 = 16^2 mod 23 = 256 mod 23 = 3
+19^6 mod 23 = 19^4 × 19^2 mod 23 = 3 × 16 mod 23 = 48 mod 23 = 2
+K = 2
+
+Bob computes: K = A^b mod p = 8^15 mod 23
+8^2 = 64 mod 23 = 18
+8^4 = 18^2 = 324 mod 23 = 2
+8^8 = 2^2 = 4
+8^15 = 8^8 × 8^4 × 8^2 × 8^1 = 4 × 2 × 18 × 8 mod 23
+     = 4 × 2 = 8; 8 × 18 = 144 mod 23 = 6; 6 × 8 = 48 mod 23 = 2
+K = 2 ✓
+
+BOTH GET K = 2!</code></pre>
+<p><strong>What eavesdropper sees:</strong></p>
+<pre class="codebox"><code>Public: p=23, g=5, A=8, B=19
+To find K, needs either a or b
+To find a: solve 5^a ≡ 8 (mod 23) → Discrete Log Problem!
+To find b: solve 5^b ≡ 19 (mod 23) → Discrete Log Problem!</code></pre>
+<p>For real 2048-bit primes → computationally infeasible!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="man-in-the-middle-attack-on-basic-dh"><h4>Man-in-the-Middle Attack on Basic DH</h4>
+<p><strong>Basic Diffie-Hellman has one serious weakness:</strong></p>
+<p>It provides no authentication! Anyone can pretend to be Bob!</p>
+<pre class="codebox"><code>WITHOUT AUTHENTICATION:
+
+Alice wants to talk to Bob
+                                    MALLORY (attacker)
+                                    sits in the middle!
+
+Alice sends: A = g^a mod p
+                    ───────────────► Mallory intercepts!
+                                    
+Mallory creates own secret m
+Mallory computes M = g^m mod p
+Mallory sends M to Bob (pretending to be Alice)
+Mallory also sends M' = g^m' mod p to Alice (pretending to be Bob)
+
+Alice ◄─── g^m' (thinks it's from Bob)
+Bob   ◄─── g^m  (thinks it's from Alice)
+
+Result:
+Alice-Mallory share key: K1 = g^(am') mod p
+Mallory-Bob share key:  K2 = g^(mb) mod p
+
+Alice ──[encrypted with K1]──► Mallory decrypts, re-encrypts with K2 ──► Bob
+
+Mallory reads EVERYTHING! Neither Alice nor Bob knows!</code></pre>
+<p><strong>This is the classic Man-in-the-Middle (MitM) Attack.</strong></p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="solving-mitm-authenticated-diffie-hellman"><h4>Solving MitM: Authenticated Diffie-Hellman</h4>
+<p><strong>Solution 1: Use Digital Certificates</strong></p>
+<pre class="codebox"><code>Alice and Bob each have certificates signed by a trusted CA
+During DH exchange, each signs their DH value with private key
+
+Alice sends: (A = g^a mod p, Sign_Alice(A, timestamp))
+Bob sends:   (B = g^b mod p, Sign_Bob(B, timestamp))
+
+Mallory can't forge these signatures (doesn't have private keys!)</code></pre>
+<p><strong>Solution 2: Station-to-Station Protocol</strong></p>
+<pre class="codebox"><code>Both parties sign the DH values AND send certificates
+Provides authenticated key agreement
+Used in: TLS, SSH, IPsec (IKE)</code></pre>
+<p><strong>Solution 3: Use certificates (X.509) → leads us to PKI!</strong></p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="14-public-key-distribution"><h3>1.4 — Public Key Distribution</h3>
+</section>
+<section class="ebook-section reveal" id="the-problem-with-public-keys"><h4>The Problem with Public Keys</h4>
+<p>Public key cryptography seems to solve everything — just publish your public key!</p>
+<p>But there's a critical problem:</p>
+<blockquote><strong>How do you know a public key actually belongs to who you think it does?</strong></blockquote>
+<pre class="codebox"><code>SCENARIO:
+Alice wants to email Bob securely.
+Alice searches for "Bob's Public Key" on the internet.
+Alice finds a key and thinks: "This must be Bob's key!"
+
+BUT: What if Mallory created a fake public key and claimed it's Bob's?
+
+Alice encrypts with MALLORY'S key (thinking it's Bob's)
+Mallory decrypts, reads everything, re-encrypts with real Bob's key
+Mallory reads ALL of Alice-Bob communication!</code></pre>
+<p>This is the <strong>Public Key Authentication Problem</strong>.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="approach-1-public-announcement"><h4>Approach 1: Public Announcement</h4>
+<p><strong>Method:</strong> Each user broadcasts their public key publicly.</p>
+<pre class="codebox"><code>Bob posts on Twitter: "My public key is: 3082020a028201..."</code></pre>
+<p><strong>Problem:</strong></p>
+<ul>
+<li>Anyone can post a fake key claiming to be Bob</li>
+<li>No verification mechanism</li>
+<li>Mallory can post "Bob's public key" and it's his own!</li>
+</ul>
+<p><strong>Security:</strong> ❌ Very weak — trivially spoofed</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="approach-2-publicly-available-directory"><h4>Approach 2: Publicly Available Directory</h4>
+<p><strong>Method:</strong> A trusted organization maintains a directory of public keys.</p>
+<pre class="codebox"><code>TRUSTED DIRECTORY SERVER:
+┌────────────────────────────────────────┐
+│ Name          │ Public Key             │
+│ Alice         │ 3082020a02820101...    │
+│ Bob           │ 4193031b02930202...    │
+│ Charlie       │ 5284042c03a40303...    │
+└────────────────────────────────────────┘</code></pre>
+<p><strong>Process:</strong></p>
+<ol>
+<li>Users register their keys with the directory (in person or verified process)</li>
+<li>Anyone can query the directory for a user's public key</li>
+<li>Directory returns the key</li>
+</ol>
+<p><strong>Problems:</strong></p>
+<ul>
+<li>If directory server is compromised → all trust is lost</li>
+<li>The directory itself needs authentication</li>
+<li>Directory becomes a bottleneck and single point of failure</li>
+<li>Requires real-time online access to directory</li>
+</ul>
+<p><strong>Security:</strong> ⚠️ Better than open, but still centralized risk</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="approach-3-public-key-authority"><h4>Approach 3: Public Key Authority</h4>
+<p><strong>Method:</strong> A centralized authority that handles all public key requests in real-time.</p>
+<pre class="codebox"><code>Public Key Authority (PKA):
+- Maintains database of all public keys
+- All requests go through PKA
+- PKA authenticates each request/response
+
+Protocol:
+Alice → PKA: "Give me Bob's public key" (signed by Alice)
+PKA  → Alice: {Bob's public key, timestamp} signed by PKA
+Alice: Verifies PKA's signature, trusts the key
+
+But to verify PKA's signature, Alice needs PKA's public key!
+(Chicken-and-egg problem → solved by pre-installing PKA's key)</code></pre>
+<p><strong>Problems:</strong></p>
+<ul>
+<li>PKA must be online for EVERY communication</li>
+<li>PKA is a single point of failure</li>
+<li>Doesn't scale to billions of HTTPS connections!</li>
+</ul>
+<p><strong>Security:</strong> ✅ Stronger, but impractical</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="approach-4-public-key-certificates-the-real-solution"><h4>Approach 4: Public Key Certificates ⭐ The Real Solution</h4>
+<p><strong>The Brilliant Insight:</strong></p>
+<blockquote>Instead of asking the authority EVERY TIME, let the authority "pre-sign" a document proving who owns a key. This signed document = a <strong>Certificate</strong>. It can be verified offline!</blockquote>
+<pre class="codebox"><code>CERTIFICATE = {
+  Owner's Name: "Bob Smith"
+  Owner's Public Key: "3082020a..."
+  Validity Period: "2024-01-01 to 2025-01-01"
+  Issuer: "Trusted Certificate Authority"
+  CA's Digital Signature: "9fxa71..." ← Signs ALL the above
+}</code></pre>
+<p>Anyone can:</p>
+<ol>
+<li>Receive the certificate</li>
+<li>Verify CA's signature (using CA's pre-installed public key)</li>
+<li>If signature valid → Trust that the public key really belongs to Bob</li>
+</ol>
+<p><strong>No need to contact any server!</strong> Verification is completely offline!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="15-x509-certificates"><h3>1.5 — X.509 Certificates</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-x509"><h4>What is X.509?</h4>
+<p><strong>X.509</strong> is an international standard (ITU-T) that defines the format for public key certificates.</p>
+<p>Every SSL/TLS certificate (used in HTTPS) follows X.509 format.</p>
+<p>When your browser connects to https://amazon.com, it receives and validates an X.509 certificate.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="x509-certificate-structure"><h4>X.509 Certificate Structure</h4>
+<pre class="codebox"><code>X.509 CERTIFICATE FIELDS:
+┌─────────────────────────────────────────────────────┐
+│ VERSION                                              │
+│   Version number (v1, v2, or v3)                    │
+│   Most modern certs: v3                             │
+├─────────────────────────────────────────────────────┤
+│ SERIAL NUMBER                                        │
+│   Unique number assigned by CA                      │
+│   Used for revocation tracking                      │
+├─────────────────────────────────────────────────────┤
+│ SIGNATURE ALGORITHM                                  │
+│   Algorithm used to sign this cert                  │
+│   e.g., "SHA256withRSA", "SHA256withECDSA"         │
+├─────────────────────────────────────────────────────┤
+│ ISSUER                                               │
+│   Who issued/signed this cert (the CA)              │
+│   e.g., "DigiCert Inc, DigiCert SHA2 Secure CA"    │
+├─────────────────────────────────────────────────────┤
+│ VALIDITY PERIOD                                      │
+│   Not Before: 2024-01-01                            │
+│   Not After:  2025-01-01                            │
+│   Certificate is only valid between these dates!   │
+├─────────────────────────────────────────────────────┤
+│ SUBJECT                                              │
+│   Who this certificate is for                       │
+│   e.g., "amazon.com", "Bob Smith"                  │
+├─────────────────────────────────────────────────────┤
+│ SUBJECT PUBLIC KEY INFO                              │
+│   The actual public key                             │
+│   + Algorithm (RSA-2048, ECDSA-256, etc.)          │
+├─────────────────────────────────────────────────────┤
+│ EXTENSIONS (v3 only)                                 │
+│   Key Usage: Digital Signature, Key Encipherment   │
+│   Subject Alternative Names: other domains         │
+│   Basic Constraints: Is this a CA cert?            │
+│   CRL Distribution Points: Where to check revoc.  │
+├─────────────────────────────────────────────────────┤
+│ CA'S DIGITAL SIGNATURE                               │
+│   Signature over all above fields                   │
+│   Computed using CA's private key                   │
+│   Anyone verifies using CA's public key            │
+└─────────────────────────────────────────────────────┘</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="real-x509-certificate-example"><h4>Real X.509 Certificate Example</h4>
+<p>When you visit https://google.com, the certificate contains:</p>
+<pre class="codebox"><code>Subject:    CN=*.google.com, O=Google LLC, C=US
+Issuer:     CN=GTS CA 1C3, O=Google Trust Services LLC
+Valid From: Dec 4 2023
+Valid To:   Feb 26 2024
+Public Key: EC (256 bits) [ECDSA]
+            Key: 04:a3:7c:... (public key bytes)
+Algorithm:  SHA256withECDSA
+Extensions:
+  SAN: *.google.com, google.com
+  OCSP: http://ocsp.pki.goog/gts1c3
+Signature:  30:45:02:21:00:... (CA's signature)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="x509-certificate-chain-chain-of-trust"><h4>X.509 Certificate Chain (Chain of Trust)</h4>
+<p>In practice, certificates are arranged in a <strong>hierarchy</strong>:</p>
+<pre class="codebox"><code>ROOT CA (Self-signed, pre-installed in browser/OS)
+    │
+    │ (Root CA signs Intermediate CA's cert)
+    │
+INTERMEDIATE CA
+    │
+    │ (Intermediate CA signs end-entity cert)
+    │
+END ENTITY (amazon.com, google.com, etc.)</code></pre>
+<p><strong>Why intermediate CAs?</strong></p>
+<ul>
+<li>Root CA's private key is EXTREMELY valuable — if stolen, all trust is lost</li>
+<li>Root CA is kept <strong>offline</strong> in a vault (literally!)</li>
+<li>Intermediate CAs do the actual daily signing</li>
+<li>If intermediate CA is compromised → only revoke intermediate, root is safe</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="how-your-browser-validates-a-certificate"><h4>How Your Browser Validates a Certificate</h4>
+<pre class="codebox"><code>When you visit https://amazon.com:
+
+Step 1: Server sends its certificate (cert_amazon)
+Step 2: Server also sends intermediate CA certificate (cert_intermediate)
+Step 3: Browser has Root CA certificate pre-installed
+
+Validation:
+Browser checks: Is cert_amazon's signature valid under intermediate CA's key? ✓
+Browser checks: Is cert_intermediate's signature valid under Root CA's key? ✓
+Browser checks: Is Root CA trusted? (pre-installed) ✓
+Browser checks: Is cert still in validity period? ✓
+Browser checks: Is cert not revoked? (CRL/OCSP check) ✓
+
+ALL PASS → Show padlock 🔒 → Secure connection!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="certificate-revocation"><h4>Certificate Revocation</h4>
+<p>Certificates can be revoked before expiry if:</p>
+<ul>
+<li>Private key is compromised</li>
+<li>Certificate was issued incorrectly</li>
+<li>Organization no longer exists</li>
+<li>Change in domain ownership</li>
+</ul>
+<p><strong>Methods of checking revocation:</strong></p>
+</section>
+<section class="ebook-section reveal" id="crl-certificate-revocation-list"><h5>CRL (Certificate Revocation List)</h5>
+<pre class="codebox"><code>CA periodically publishes a list of revoked serial numbers:
+CRL: {
+  Serial 001: REVOKED (reason: key compromise)
+  Serial 042: REVOKED (reason: cessation of operation)
+  Serial 099: REVOKED (reason: CA compromise)
+}
+
+Browser downloads CRL → checks if cert's serial is on list
+
+Problem: CRL can be large, stale (updated daily), needs download</code></pre>
+</section>
+<section class="ebook-section reveal" id="ocsp-online-certificate-status-protocol"><h5>OCSP (Online Certificate Status Protocol)</h5>
+<pre class="codebox"><code>Browser queries OCSP responder in real-time:
+Browser → OCSP: "Is certificate serial 12345 valid?"
+OCSP → Browser: "GOOD / REVOKED / UNKNOWN"
+
+Problem: Real-time, privacy concern (OCSP knows which sites you visit!)</code></pre>
+</section>
+<section class="ebook-section reveal" id="ocsp-stapling-best-current-practice"><h5>OCSP Stapling (Best Current Practice)</h5>
+<pre class="codebox"><code>Server itself fetches OCSP response from CA
+Staples (attaches) OCSP response to TLS handshake
+Browser gets cert + fresh revocation status together
+No separate browser → OCSP request needed!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="16-public-key-infrastructure-pki"><h3>1.6 — Public Key Infrastructure (PKI)</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-pki"><h4>What is PKI?</h4>
+<blockquote><strong>PKI (Public Key Infrastructure)</strong> = The complete system of hardware, software, policies, people, and procedures needed to create, manage, distribute, use, store, and revoke digital certificates.</blockquote>
+<blockquote><strong>Analogy: Government ID System 🪪</strong><br><br>Your national ID (Aadhaar, Passport) is like an X.509 certificate.<br><br>The government = PKI<br>- Ministry of Home Affairs = Root CA<br>- Regional offices = Intermediate CAs<br>- Your ID card = Certificate<br>- The stamp/hologram = Digital signature<br>- Expiry date = Validity period<br>- Renewal/revocation system = CRL/OCSP<br><br>PKI is the entire SYSTEM that makes all this work!</blockquote>
+<hr>
+</section>
+<section class="ebook-section reveal" id="pki-components"><h4>PKI Components</h4>
+</section>
+<section class="ebook-section reveal" id="1-certificate-authority-ca"><h5>1. Certificate Authority (CA) 🏛️</h5>
+<blockquote>The entity that issues, signs, and manages certificates.</blockquote>
+<p><strong>Functions:</strong></p>
+<ul>
+<li>Verify identity of certificate requesters</li>
+<li>Issue certificates</li>
+<li>Maintain CRLs</li>
+<li>Publish certificates to repository</li>
+</ul>
+<p><strong>Types:</strong></p>
+<pre class="codebox"><code>PUBLIC CAs:  DigiCert, Let's Encrypt, Sectigo, GlobalSign
+             Trusted by default in browsers/OS
+             
+PRIVATE CAs: Used within organizations
+             Enterprise PKI (e.g., Microsoft CA)
+             Only trusted within that organization</code></pre>
+</section>
+<section class="ebook-section reveal" id="2-registration-authority-ra"><h5>2. Registration Authority (RA) 📋</h5>
+<blockquote>Acts as an intermediary between users and CA. Handles identity verification.</blockquote>
+<pre class="codebox"><code>USER ──► RA ──► CA
+       (verify   (issue
+        identity) cert)</code></pre>
+<ul>
+<li>RA verifies documents, checks identity</li>
+<li>CA just signs based on RA's confirmation</li>
+<li>Separates identity verification from certificate issuance</li>
+<li>Multiple RAs can work with one CA</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="3-certificate-repository"><h5>3. Certificate Repository 📂</h5>
+<blockquote>Public storage for certificates and CRLs. Anyone can retrieve certificates.</blockquote>
+<pre class="codebox"><code>LDAP Directory: ldap://certs.example.com
+HTTP server:    http://certs.example.com/repo</code></pre>
+</section>
+<section class="ebook-section reveal" id="4-certificate-revocation-system"><h5>4. Certificate Revocation System ❌</h5>
+<blockquote>Mechanism to declare certificates invalid before expiry.</blockquote>
+<ul>
+<li>CRL (Certificate Revocation List)</li>
+<li>OCSP (Online Certificate Status Protocol)</li>
+<li>OCSP Stapling</li>
+</ul>
+</section>
+<section class="ebook-section reveal" id="5-key-management-system"><h5>5. Key Management System 🔑</h5>
+<blockquote>Secure system for generating, storing, distributing, and destroying keys.</blockquote>
+<ul>
+<li>HSM (Hardware Security Module) → physically secure key storage</li>
+<li>Key escrow → backup of keys for recovery</li>
+<li>Key ceremonies → formal procedures for root CA key generation</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="pki-trust-models"><h4>PKI Trust Models</h4>
+</section>
+<section class="ebook-section reveal" id="1-single-ca-simple-but-brittle"><h5>1. Single CA (Simple but Brittle)</h5>
+<pre class="codebox"><code>         ROOT CA
+        /   |   \
+      U1   U2   U3</code></pre>
+<p>One CA signs everything.<br><strong>Problem:</strong> Single point of failure. If root CA is compromised → everything broken.</p>
+</section>
+<section class="ebook-section reveal" id="2-hierarchical-pki-most-common"><h5>2. Hierarchical PKI ⭐ (Most Common)</h5>
+<pre class="codebox"><code>         ROOT CA (self-signed)
+              │
+    ┌─────────┼─────────┐
+    │         │         │
+   ICA1      ICA2      ICA3  (Intermediate CAs)
+  / | \     / | \     / | \
+ ...      ...       ...      (End entities)</code></pre>
+<p>Root CA issues certs only to Intermediate CAs.<br>Intermediate CAs issue certs to end entities.<br>Root CA can be kept offline!</p>
+<p><strong>Example: Real-world PKI</strong></p>
+<pre class="codebox"><code>DigiCert Global Root CA (Root)
+  └── DigiCert SHA2 Secure Server CA (Intermediate)
+        └── amazon.com (End Entity)</code></pre>
+</section>
+<section class="ebook-section reveal" id="3-web-of-trust-used-in-pgp"><h5>3. Web of Trust (Used in PGP)</h5>
+<p>No central CA! Users sign each other's keys:</p>
+<pre class="codebox"><code>Alice trusts Bob
+Bob trusts Charlie
+→ Alice transitively trusts Charlie (through Bob)
+
+Alice ──trusts──► Bob ──trusts──► Charlie
+Alice ◄──────────────────────── Charlie's key trusted</code></pre>
+<p>Used in PGP email (discussed in Chapter 3).</p>
+<p><strong>Problem:</strong> Hard to establish initial trust, complex to manage.</p>
+</section>
+<section class="ebook-section reveal" id="4-cross-certification-for-federation"><h5>4. Cross-Certification (For Federation)</h5>
+<p>Two CAs certify each other's root:</p>
+<pre class="codebox"><code>CA_India ◄──────────────────► CA_USA
+   │                               │
+India users                   USA users
+
+Now India users can trust USA certificates and vice versa!</code></pre>
+<p>Used for cross-organizational communication.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="lets-encrypt-the-democratic-pki"><h4>Let's Encrypt — The Democratic PKI</h4>
+<p>An incredible real-world PKI story:</p>
+<p>Before 2015, SSL certificates cost $100-$1000/year.<br>Result: Only 25% of websites used HTTPS.</p>
+<p><strong>Let's Encrypt</strong> (2015) provides FREE automated certificates:</p>
+<pre class="codebox"><code>ACME Protocol (Automated Certificate Management Environment):
+1. Website requests certificate
+2. Let's Encrypt verifies domain ownership automatically:
+   - Place a specific file at http://yourdomain.com/.well-known/acme-challenge/TOKEN
+   - OR add a specific DNS TXT record
+3. Let's Encrypt issues 90-day certificate automatically
+4. Renewal is also automated!
+
+Result: HTTPS adoption went from 25% to 95%+ in ~5 years!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="summary-key-distribution-solutions"><h4>Summary: Key Distribution Solutions</h4>
+<pre class="codebox"><code>APPROACH              SECURITY    SCALABILITY    USED FOR
+────────────────────────────────────────────────────────────
+Manual exchange       Perfect     None           Tiny systems
+KDC                   Good        Medium         Kerberos
+DH Key Exchange       Good*       Excellent      TLS, SSH
+(*needs auth)
+Certificates + PKI    Excellent   Excellent      HTTPS, email
+Web of Trust          Good        Medium         PGP</code></pre>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-2-authentication-applications-kerberos"><h2 class="chapter-title">📌 CHAPTER 2: AUTHENTICATION APPLICATIONS — KERBEROS</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="21-what-is-kerberos"><h3>2.1 — What is Kerberos?</h3>
+</section>
+<section class="ebook-section reveal" id="the-greek-mythology-connection"><h4>The Greek Mythology Connection 🐕</h4>
+<p><strong>Kerberos</strong> (Greek: Κέρβερος) is the three-headed dog that guards the gates of the Underworld in Greek mythology.</p>
+<p>It was chosen as the name because Kerberos (the security protocol) has <strong>three components</strong>:</p>
+<ol>
+<li>Authentication Server (AS)</li>
+<li>Ticket Granting Server (TGS)</li>
+<li>The client and server</li>
+</ol>
+<p>Just like the mythological dog guards the gate, Kerberos guards access to network resources!</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="why-kerberos-exists"><h4>Why Kerberos Exists</h4>
+<p><strong>The Problem:</strong> In a university/corporate network:</p>
+<ul>
+<li>Thousands of users</li>
+<li>Hundreds of servers (email, file server, printer, database)</li>
+<li>Users need to access many services</li>
+<li>Each service needs to verify user identity</li>
+</ul>
+<pre class="codebox"><code>NAIVE APPROACH (Without Kerberos):
+Each server maintains its own user database
+User logs into each server separately
+Passwords sent over network to each server
+                    ↓
+PROBLEMS:
+1. User needs different password for each server
+2. Password transmitted to every server → interception risk
+3. Each server stores passwords → multiple breach risks
+4. No central management</code></pre>
+<p><strong>Kerberos Solution:</strong></p>
+<ul>
+<li>User authenticates ONCE to Kerberos</li>
+<li>Kerberos issues "tickets" to access various services</li>
+<li>Tickets used instead of passwords</li>
+<li>Passwords NEVER travel over network after initial login!</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="kerberos-analogy-theme-park-tickets"><h4>Kerberos Analogy: Theme Park Tickets 🎡</h4>
+<blockquote><strong>Analogy:</strong> Going to a theme park.<br><br><strong>Without Kerberos:</strong> At every ride (service), you show your passport (password). Your passport travels everywhere. Very risky!<br><br><strong>With Kerberos:</strong><br>1. At entrance (Authentication Server), you show your passport ONCE<br>2. Entrance gives you a wristband (Ticket Granting Ticket = TGT)<br>3. At the ticket booth (TGS), show wristband → get specific ride ticket<br>4. At each ride (service), show ride ticket → enjoy!<br>5. Passport never travels to rides!</blockquote>
+<pre class="codebox"><code>YOUR PASSPORT      = Your password (stays with you!)
+ENTRANCE CHECK     = Authentication Server (AS)
+WRISTBAND (TGT)    = Ticket to get tickets
+TICKET BOOTH       = Ticket Granting Server (TGS)
+RIDE TICKET        = Service Ticket
+EACH RIDE          = Each network service</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="22-kerberos-architecture"><h3>2.2 — Kerberos Architecture</h3>
+</section>
+<section class="ebook-section reveal" id="components"><h4>Components</h4>
+<pre class="codebox"><code>┌─────────────────────────────────────────────────────┐
+│                  KERBEROS REALM                      │
+│                                                      │
+│  ┌──────────────────────────────────────────────┐   │
+│  │         KEY DISTRIBUTION CENTER (KDC)         │   │
+│  │  ┌─────────────────┐  ┌──────────────────┐  │   │
+│  │  │ Authentication  │  │ Ticket Granting  │  │   │
+│  │  │ Server (AS)     │  │ Server (TGS)     │  │   │
+│  │  │                 │  │                  │  │   │
+│  │  │ Has all user    │  │ Issues service   │  │   │
+│  │  │ passwords/keys  │  │ tickets          │  │   │
+│  │  └─────────────────┘  └──────────────────┘  │   │
+│  └──────────────────────────────────────────────┘   │
+│                                                      │
+│  CLIENT                        SERVERS              │
+│  (User's workstation)          (File, Email, Print) │
+└─────────────────────────────────────────────────────┘</code></pre>
+<p><strong>KDC Database:</strong></p>
+<pre class="codebox"><code>USER          | KEY
+──────────────────────────────
+Alice         | K_Alice = Hash(Alice's password)
+Bob           | K_Bob   = Hash(Bob's password)
+FileServer    | K_FileServer
+EmailServer   | K_EmailServer
+PrintServer   | K_PrintServer
+...</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="23-kerberos-version-4-complete-protocol"><h3>2.3 — Kerberos Version 4 — Complete Protocol</h3>
+<p>Kerberos V4 uses <strong>symmetric encryption only</strong> (DES in original design).</p>
+<p><strong>Notation:</strong></p>
+<pre class="codebox"><code>C       = Client (user)
+AS      = Authentication Server
+TGS     = Ticket Granting Server  
+V       = Server (service, like File Server)
+K_C     = Client's key (from password)
+K_TGS   = TGS's secret key
+K_V     = Service V's secret key
+K_C,TGS = Session key between client and TGS
+K_C,V   = Session key between client and service V
+T       = Timestamp
+L       = Lifetime
+AD_C    = Client's network address
+ID_C    = Client's identity
+ID_TGS  = TGS's identity
+ID_V    = Service V's identity
+Ticket_TGS = Ticket for TGS
+Ticket_V   = Ticket for service V
+Auth_C  = Authenticator from client</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="phase-1-authentication-getting-the-tgt"><h4>PHASE 1: Authentication — Getting the TGT</h4>
+<p><strong>Message 1: Client → AS</strong></p>
+<pre class="codebox"><code>Client sends:
+  (ID_C || ID_TGS || TS1)
+  
+  ID_C    = "I am Alice"
+  ID_TGS  = "I want TGS service"
+  TS1     = Current timestamp (for replay prevention)
+  
+  NOTE: This is sent in PLAINTEXT!
+  (No password transmitted here!)</code></pre>
+<p><strong>Message 2: AS → Client</strong></p>
+<pre class="codebox"><code>AS sends back TWO things:
+
+Part A (for client):
+  E(K_C, [K_C,TGS || ID_TGS || TS2 || L2 || Ticket_TGS])
+  
+  Encrypted with CLIENT's KEY (derived from password)
+  Contains: Session key for talking to TGS
+
+Ticket_TGS (inside, cannot read — encrypted with K_TGS):
+  E(K_TGS, [K_C,TGS || ID_C || AD_C || ID_TGS || TS2 || L2])
+  
+  Encrypted with TGS's KEY (client can't read this!)
+  Contains: Session key + client info for TGS</code></pre>
+<p><strong>Client's Action after Message 2:</strong></p>
+<pre class="codebox"><code>Client prompts for password (ONLY NOW!)
+Client computes: K_C = Hash(entered password)
+Client decrypts Part A using K_C
+Client gets: K_C,TGS (session key to talk to TGS)
+Client stores: Ticket_TGS (opaque — can't read it)
+
+PASSWORD NEVER SENT OVER NETWORK!
+Used only locally to decrypt the response.</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="phase-2-getting-a-service-ticket"><h4>PHASE 2: Getting a Service Ticket</h4>
+<p><strong>Message 3: Client → TGS</strong></p>
+<pre class="codebox"><code>Client sends THREE things:
+  1. ID_V         = "I want to access the File Server"
+  2. Ticket_TGS   = The opaque ticket from AS (still encrypted with K_TGS)
+  3. Auth_C       = E(K_C,TGS, [ID_C || AD_C || TS3])
+                    Authenticator: encrypted with session key
+                    Proves client CURRENTLY has K_C,TGS</code></pre>
+<p><strong>Why the Authenticator?</strong></p>
+<pre class="codebox"><code>Just having Ticket_TGS isn't enough to prove identity!
+(Ticket could be stolen!)
+
+Authenticator proves:
+1. Client has K_C,TGS right now (can create fresh authenticator)
+2. Current timestamp → prevents replay attacks
+3. Client who created this authenticator = same as in ticket</code></pre>
+<p><strong>TGS Processing:</strong></p>
+<pre class="codebox"><code>TGS receives Ticket_TGS + Authenticator
+
+1. Decrypts Ticket_TGS with K_TGS → Gets K_C,TGS
+2. Decrypts Authenticator with K_C,TGS → Gets ID_C, AD_C, TS3
+3. Verifies:
+   - TS3 is fresh (within 5 minutes)
+   - ID_C in ticket matches ID_C in authenticator
+   - AD_C in ticket matches AD_C in authenticator
+   - TS3 not seen before (replay check)
+4. All checks pass → Client is legitimate!</code></pre>
+<p><strong>Message 4: TGS → Client</strong></p>
+<pre class="codebox"><code>TGS sends TWO things:
+
+Part B (for client):
+  E(K_C,TGS, [K_C,V || ID_V || TS4 || Ticket_V])
+  Encrypted with session key K_C,TGS
+  Contains: Session key for talking to service V
+
+Ticket_V:
+  E(K_V, [K_C,V || ID_C || AD_C || ID_V || TS4 || L4])
+  Encrypted with SERVICE's KEY (client can't read)
+  Contains: Session key + client info for service</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="phase-3-accessing-the-service"><h4>PHASE 3: Accessing the Service</h4>
+<p><strong>Message 5: Client → Service V</strong></p>
+<pre class="codebox"><code>Client sends:
+  1. Ticket_V   = The service ticket from TGS
+  2. Auth_C     = E(K_C,V, [ID_C || AD_C || TS5])
+                  Fresh authenticator encrypted with service session key</code></pre>
+<p><strong>Service Processing:</strong></p>
+<pre class="codebox"><code>Service decrypts Ticket_V with K_V → Gets K_C,V
+Service decrypts Authenticator with K_C,V → Gets ID_C, TS5
+Verifies all fields + freshness
+All good → Client is authenticated!</code></pre>
+<p><strong>Message 6: Service → Client (Optional Mutual Auth)</strong></p>
+<pre class="codebox"><code>Service sends: E(K_C,V, [TS5 + 1])
+
+Why TS5+1? Proves:
+- Service actually decrypted authenticator (has K_C,V)
+- This is a fresh response (incremented TS5)
+- Not a replay of an old message
+
+Client receives this → verifies service is authentic too!
+This is MUTUAL AUTHENTICATION.</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="kerberos-v4-complete-flow-diagram"><h4>Kerberos V4 — Complete Flow Diagram</h4>
+<pre class="codebox"><code>CLIENT          AS             TGS            SERVICE (V)
+  │              │               │                │
+  │──(1)────────►│               │                │
+  │  ID_C, ID_TGS│               │                │
+  │  Timestamp   │               │                │
+  │              │               │                │
+  │◄────────(2)──│               │                │
+  │ E(K_C,[K_C,TGS               │                │
+  │   Ticket_TGS])│              │                │
+  │              │               │                │
+[User enters password]           │                │
+[Decrypt → get K_C,TGS]         │                │
+[Store Ticket_TGS]              │                │
+  │              │               │                │
+  │──────────────────(3)────────►│                │
+  │              │  Ticket_TGS   │                │
+  │              │  Authenticator│                │
+  │              │  ID_V         │                │
+  │              │               │                │
+  │◄──────────────────────(4)────│                │
+  │              │  E(K_C,TGS,   │                │
+  │              │   [K_C,V,     │                │
+  │              │    Ticket_V]) │                │
+  │              │               │                │
+[Decrypt → get K_C,V]            │                │
+[Store Ticket_V]                 │                │
+  │              │               │                │
+  │─────────────────────────────────(5)──────────►│
+  │              │               │   Ticket_V     │
+  │              │               │   Authenticator│
+  │              │               │                │
+  │◄──────────────────────────────────────(6)─────│
+  │              │               │   E(K_C,V,     │
+  │              │               │    [TS5+1])    │
+  │              │               │                │
+[Verify → mutual auth confirmed] │                │
+  │              │               │                │
+  │◄────────────────────────────────(data)────────►│
+  │              │      SECURE COMMUNICATION!      │</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="24-kerberos-version-5"><h3>2.4 — Kerberos Version 5</h3>
+<p>Kerberos V5 (RFC 4120) addressed several weaknesses of V4:</p>
+</section>
+<section class="ebook-section reveal" id="v4-weaknesses-fixed-in-v5"><h4>V4 Weaknesses Fixed in V5:</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Weakness</th><th>V4 Problem</th><th>V5 Solution</th></tr></thead>
+<tbody>
+<tr><td>Encryption</td><td>Tied to DES only</td><td>Any encryption (AES, etc.)</td></tr>
+<tr><td>Internet scope</td><td>IP address dependent</td><td>Any address type (IPv6)</td></tr>
+<tr><td>Auth forwarding</td><td>Cannot delegate auth</td><td>Can delegate credentials</td></tr>
+<tr><td>Ticket lifetime</td><td>8-bit field (max 1280 min)</td><td>Arbitrary lifetime</td></tr>
+<tr><td>Realm names</td><td>Limited format</td><td>General names</td></tr>
+<tr><td>Message format</td><td>Non-standard</td><td>ASN.1 / DER encoding</td></tr>
+<tr><td>Double encryption</td><td>Inefficient</td><td>Removed redundant encryption</td></tr>
+</tbody>
+</table></div>
+</section>
+<section class="ebook-section reveal" id="v5-improvements"><h4>V5 Improvements:</h4>
+</section>
+<section class="ebook-section reveal" id="1-pre-authentication"><h5>1. Pre-Authentication</h5>
+<pre class="codebox"><code>V5 adds pre-authentication to prevent offline dictionary attacks:
+
+V4: Client sends plaintext request → AS sends encrypted response
+    Attacker can collect encrypted responses → brute force password offline
+
+V5: Client first proves knowledge of password (sends encrypted timestamp)
+    AS only responds to authenticated requests
+    Much harder to attack!</code></pre>
+</section>
+<section class="ebook-section reveal" id="2-ticket-flags"><h5>2. Ticket Flags</h5>
+<pre class="codebox"><code>V5 tickets can have flags:
+FORWARDABLE: Can be forwarded to another host
+RENEWABLE: Ticket can be renewed
+POSTDATED: Can be used in future (scheduled jobs)
+INVALID: Not yet valid (postdated, not yet activated)</code></pre>
+</section>
+<section class="ebook-section reveal" id="3-mutual-authentication-improved"><h5>3. Mutual Authentication Improved</h5>
+<pre class="codebox"><code>V5 makes mutual authentication cleaner and more standard
+Both client and server can verify each other's identity</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="25-kerberos-realms"><h3>2.5 — Kerberos Realms</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-a-realm"><h4>What is a Realm?</h4>
+<blockquote>A <strong>Kerberos Realm</strong> = A domain of control managed by one KDC.</blockquote>
+<p>Like a country — each country has its own government (KDC). People within the country follow its rules.</p>
+<pre class="codebox"><code>REALM: UNIVERSITY.EDU
+  KDC for university
+  Users: students, faculty, staff
+  Services: email, library, grades portal
+
+REALM: COMPANY.COM
+  KDC for company
+  Users: employees
+  Services: HR system, code repo, VPN</code></pre>
+</section>
+<section class="ebook-section reveal" id="cross-realm-authentication"><h4>Cross-Realm Authentication</h4>
+<p>When user from one realm needs to access service in another:</p>
+<pre class="codebox"><code>UNIVERSITY.EDU realm                COMPANY.COM realm
+      │                                   │
+  KDC_Univ ◄────shares secret key────► KDC_Company
+      │                                   │
+   Student                           Company service</code></pre>
+<p><strong>Protocol:</strong></p>
+<ol>
+<li>Student gets TGT from KDC_Univ</li>
+<li>Student requests cross-realm ticket from KDC_Univ for COMPANY.COM</li>
+<li>KDC_Univ issues ticket encrypted with shared inter-realm key</li>
+<li>Student presents this ticket to KDC_Company</li>
+<li>KDC_Company decrypts (using shared key) → issues service ticket</li>
+<li>Student accesses company service</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="kerberos-in-real-world"><h4>Kerberos in Real World</h4>
+<pre class="codebox"><code>WHERE KERBEROS IS USED:
+─────────────────────────────────────────────────────
+Microsoft Active Directory → Uses Kerberos by default!
+                             Every Windows domain login = Kerberos
+Linux/Unix → MIT Kerberos implementation
+macOS → Built-in Kerberos support
+SSH → Can use Kerberos (GSSAPI)
+Web apps → SPNEGO (Simple and Protected GSSAPI Mechanism)</code></pre>
+<p><strong>When you log into Windows at work:</strong></p>
+<pre class="codebox"><code>1. You type username + password
+2. Windows → KDC (Domain Controller): Authentication request
+3. KDC → Windows: Kerberos TGT
+4. Windows silently caches TGT
+5. You access file share, printer, email → Windows automatically uses Kerberos
+6. You never type password again for that session!
+
+This is called "Single Sign-On (SSO)"</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="kerberos-security-considerations"><h4>Kerberos Security Considerations</h4>
+<pre class="codebox"><code>ATTACKS ON KERBEROS:
+─────────────────────────────────────────────────────────────
+1. Pass-the-Ticket
+   Steal TGT from memory (mimikatz tool on Windows)
+   Use stolen TGT to authenticate
+   Defense: Short ticket lifetimes, Protected Users group
+
+2. Golden Ticket Attack
+   Steal KDC's account password hash (KRBTGT)
+   Forge ANY TGT for ANY user
+   Very dangerous! 
+   Defense: Regularly reset KRBTGT password, monitor anomalies
+
+3. Kerberoasting
+   Request service tickets for service accounts
+   Service tickets encrypted with service account's password hash
+   Crack offline
+   Defense: Strong service account passwords, use gMSA
+
+4. AS-REP Roasting
+   For accounts with pre-auth disabled
+   Collect encrypted AS responses
+   Crack offline
+   Defense: Enable pre-authentication for all accounts
+
+5. Clock skew attack
+   Kerberos uses timestamps (5-minute tolerance)
+   If clocks drift &gt; 5 minutes → auth fails
+   Defense: Use NTP (Network Time Protocol) everywhere</code></pre>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="chapter-3-electronic-mail-security"><h2 class="chapter-title">📌 CHAPTER 3: ELECTRONIC MAIL SECURITY</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="31-email-security-problems"><h3>3.1 — Email Security Problems</h3>
+</section>
+<section class="ebook-section reveal" id="the-story-why-email-is-insecure-by-default"><h4>The Story: Why Email is Insecure by Default</h4>
+<p>Email was invented in <strong>1971</strong> by Ray Tomlinson (he sent the first email!).</p>
+<p>At that time:</p>
+<ul>
+<li>Only scientists and researchers used the internet</li>
+<li>Security wasn't a priority</li>
+<li>Email protocols (SMTP, POP3) designed in the 1970s-80s</li>
+<li>NO encryption, NO authentication, NO integrity!</li>
+</ul>
+<p><strong>Shocking truth about regular email:</strong></p>
+<pre class="codebox"><code>SMTP Protocol (Simple Mail Transfer Protocol):
+- Sends email in PLAINTEXT (unencrypted)
+- No sender verification (anyone can claim to be anyone@anywhere.com)
+- Email stored in plaintext on mail servers
+- Multiple copies on multiple servers
+
+If you send an unencrypted email:
+- Your ISP can read it
+- Your email provider can read it
+- Recipient's email provider can read it
+- Any network hop between you and recipient can read it
+- Forensic investigators can read it from disk</code></pre>
+<p><strong>Email forgery is trivially easy:</strong></p>
+<pre class="codebox"><code>SMTP command to send fake email:
+MAIL FROM: president@usa.gov   ← No verification!
+RCPT TO: victim@example.com
+DATA
+Subject: You've won!
+Message content...
+
+Anyone can set the FROM to anything!</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="email-security-requirements"><h4>Email Security Requirements</h4>
+<pre class="codebox"><code>1. CONFIDENTIALITY
+   Only intended recipient can read the email
+   
+2. INTEGRITY
+   Email content not modified in transit
+   
+3. AUTHENTICATION
+   Verify email actually came from claimed sender
+   
+4. NON-REPUDIATION
+   Sender cannot deny having sent the email
+   
+5. AVAILABILITY
+   Email system remains accessible (anti-spam, anti-DoS)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="32-pgp-pretty-good-privacy"><h3>3.2 — PGP (Pretty Good Privacy)</h3>
+</section>
+<section class="ebook-section reveal" id="the-story-of-pgp"><h4>The Story of PGP 📖</h4>
+<p>In <strong>1991</strong>, software developer <strong>Phil Zimmermann</strong> created PGP.</p>
+<p>His motivation: Give ordinary people the ability to encrypt their communications from government surveillance.</p>
+<p><strong>Controversy:</strong> The U.S. government considered strong encryption a "munition" (weapon). Exporting it was illegal. When PGP spread globally via the internet:</p>
+<ul>
+<li>Zimmermann faced criminal investigation for years!</li>
+<li>Case eventually dropped (1996)</li>
+<li>Changed the debate on encryption rights</li>
+</ul>
+<p>Today, <strong>OpenPGP</strong> (RFC 4880) is the open standard based on Zimmermann's work.<br><strong>GPG (GNU Privacy Guard)</strong> is the most popular open-source implementation.</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="what-pgp-does"><h4>What PGP Does</h4>
+<blockquote><strong>PGP</strong> = A complete system for encrypting and signing email (and files).</blockquote>
+<p>It provides:</p>
+<pre class="codebox"><code>SERVICE                  USES
+────────────────────────────────────────────────────
+Confidentiality          Symmetric encryption (AES/IDEA/3DES)
+Authentication           Digital Signature (RSA/DSA)
+Compression              ZIP before encryption
+Radix-64 conversion      Binary → ASCII (for email compatibility)
+Email compatibility      Works within standard email</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="pgp-services-detailed"><h4>PGP Services — Detailed</h4>
+</section>
+<section class="ebook-section reveal" id="service-1-digital-signature-authentication-non-repudiation"><h5>Service 1: Digital Signature (Authentication + Non-repudiation)</h5>
+<pre class="codebox"><code>SENDER'S PROCESS:
+Message M
+   │
+   ▼
+[SHA-256] ──► Hash h
+                │
+                ▼ (sign with sender's private key)
+            [RSA/DSA] ──► Signature S
+                │
+                ▼
+         [Compress(M || S)]    ← Compress message + signature together
+                │
+                ▼
+         [Radix-64 encoding]   ← Make email-friendly (ASCII)
+                │
+                ▼
+            Send via email</code></pre>
+<p><strong>Why compress?</strong></p>
+<ul>
+<li>Signature + message together → better compression</li>
+<li>Smaller = faster to send/receive</li>
+</ul>
+<p><strong>Why Radix-64 (Base64)?</strong></p>
+<ul>
+<li>Email was designed for ASCII text</li>
+<li>Binary data (encrypted/signed) contains non-printable characters</li>
+<li>Radix-64 encodes binary → printable ASCII</li>
+<li>Every email system can handle it</li>
+</ul>
+<pre class="codebox"><code>Radix-64 example:
+Binary: 01001000 01100101 01101100 (H e l)
+Base64: "SGVs"  (4 printable characters represent 3 bytes)</code></pre>
+</section>
+<section class="ebook-section reveal" id="service-2-message-encryption-confidentiality"><h5>Service 2: Message Encryption (Confidentiality)</h5>
+<pre class="codebox"><code>SENDER'S PROCESS:
+Message M
+   │
+   ▼
+[Compress M]
+   │
+   ▼
+Generate random session key K_S (one-time key!)
+   │
+   ├──► [AES/IDEA/3DES encrypt M with K_S] ──► Encrypted message C
+   │
+   └──► [RSA encrypt K_S with Recipient's Public Key] ──► Encrypted key E_K
+
+Send: E_K + C (encrypted key + encrypted message)
+
+RECIPIENT'S PROCESS:
+Receive: E_K + C
+   │
+   ├──► [RSA decrypt E_K with own Private Key] ──► K_S
+   │
+   └──► [Decrypt C with K_S] ──► Compressed M ──► Decompress ──► M</code></pre>
+<p><strong>Why use BOTH symmetric + asymmetric?</strong></p>
+<pre class="codebox"><code>RSA encryption is SLOW (100-1000x slower than AES)
+Encrypting large emails with RSA = Very slow!
+
+Solution: Hybrid encryption
+- Generate random symmetric key K_S for this session only
+- Encrypt message with fast AES using K_S
+- Encrypt only K_S with slow RSA (K_S is small — fast!)
+- Best of both worlds: Speed of AES + Security distribution of RSA</code></pre>
+</section>
+<section class="ebook-section reveal" id="service-3-both-confidentiality-and-authentication"><h5>Service 3: Both Confidentiality AND Authentication</h5>
+<pre class="codebox"><code>SENDER'S PROCESS:
+Message M
+   │
+   ▼
+[Sign M with Sender's Private Key] ──► M + Signature
+   │
+   ▼
+[Compress M + Signature]
+   │
+   ▼
+Generate K_S
+   │
+   ├──► [Encrypt (M+Sig) with K_S]
+   └──► [Encrypt K_S with Recipient's Public Key]
+   │
+   ▼
+Send encrypted message
+
+RECIPIENT'S PROCESS (reverse order):
+1. Decrypt K_S using own private key
+2. Decrypt message using K_S
+3. Decompress → get M + Signature
+4. Verify signature using sender's public key</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="pgp-complete-operational-flow"><h4>PGP Complete Operational Flow</h4>
+<pre class="codebox"><code>╔════════════════════════════════════════════════════════╗
+║                    ALICE (SENDER)                       ║
+╠════════════════════════════════════════════════════════╣
+║                                                         ║
+║  Original Message M                                     ║
+║         │                                               ║
+║         ▼                                               ║
+║   [Create Hash h = SHA-256(M)]                          ║
+║         │                                               ║
+║         ▼                                               ║
+║   [Encrypt h with Alice's PRIVATE KEY] ──► Signature S  ║
+║         │                                               ║
+║  M + S ─┘                                               ║
+║         │                                               ║
+║         ▼                                               ║
+║   [COMPRESS with ZIP]                                   ║
+║         │                                               ║
+║         ▼                                               ║
+║  [Generate random 128-bit session key K_S]              ║
+║         │                                               ║
+║    ┌────┴─────────────────────────────┐                 ║
+║    │                                  │                 ║
+║    ▼                                  ▼                 ║
+║  [Encrypt                       [Encrypt K_S            ║
+║   content                        with Bob's            ║
+║   with K_S]                       Public Key]          ║
+║    │                                  │                 ║
+║    └────────────────┬─────────────────┘                 ║
+║                     │                                   ║
+║                     ▼                                   ║
+║            [Radix-64 Encoding]                          ║
+║                     │                                   ║
+║                     ▼                                   ║
+║          ASCII Email-Ready Output                       ║
+║                                                         ║
+╚════════════════════════════════════════════════════════╝
+                      │
+                Email transmitted
+                      │
+╔════════════════════════════════════════════════════════╗
+║                     BOB (RECEIVER)                      ║
+╠════════════════════════════════════════════════════════╣
+║                     │                                   ║
+║                     ▼                                   ║
+║          [Radix-64 Decoding]                            ║
+║                     │                                   ║
+║         ┌───────────┴──────────────┐                   ║
+║         │                          │                   ║
+║  Encrypted K_S              Encrypted content          ║
+║         │                          │                   ║
+║         ▼                          │                   ║
+║  [Decrypt K_S with              ──►│                   ║
+║   Bob's PRIVATE KEY]    K_S        │                   ║
+║         │               │          │                   ║
+║         └───────────────►[Decrypt content] ──► Compressed║
+║                                                M + S   ║
+║                                    │                   ║
+║                                    ▼                   ║
+║                             [DECOMPRESS]                ║
+║                                    │                   ║
+║                        ┌───────────┴──────────┐        ║
+║                        │                       │        ║
+║                   Message M              Signature S    ║
+║                        │                       │        ║
+║                        ▼                       ▼        ║
+║                  [SHA-256(M)] ──► h    [Decrypt S with  ║
+║                        │         h'    Alice's PubKey]  ║
+║                        └────► Compare ◄────────┘        ║
+║                               │                         ║
+║                    h == h' → VALID ✓                    ║
+║                    h ≠  h' → INVALID ✗                  ║
+╚════════════════════════════════════════════════════════╝</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="pgp-key-management-key-rings"><h4>PGP Key Management: Key Rings</h4>
+<p>PGP manages keys using <strong>key rings</strong> — local databases of keys:</p>
+</section>
+<section class="ebook-section reveal" id="private-key-ring"><h5>Private Key Ring</h5>
+<pre class="codebox"><code>YOUR PRIVATE KEY RING (stored encrypted on your computer):
+┌────────────────────────────────────────────────────────┐
+│ Timestamp │ Key ID  │ Public Key │ Private Key (enc)   │
+│ 2024-01-01│ A3F9B2  │ 3082020a..│ E(passphrase, priv) │
+│ 2023-06-15│ 7B2C4D  │ 5194041c..│ E(passphrase, priv) │
+└────────────────────────────────────────────────────────┘
+Private keys encrypted with your passphrase
+Even if ring file is stolen → can't use without passphrase!</code></pre>
+</section>
+<section class="ebook-section reveal" id="public-key-ring"><h5>Public Key Ring</h5>
+<pre class="codebox"><code>YOUR PUBLIC KEY RING (keys of people you communicate with):
+┌──────────────────────────────────────────────────────────────────┐
+│ Timestamp │ Key ID │ User ID   │ Public Key │ Owner Trust │ Sigs │
+│ 2024-01-01│ F1A2B3 │ alice@... │ 3082020a..│ Trusted     │ 3    │
+│ 2023-12-01│ 9E4D5C │ bob@...   │ 4193031b..│ Marginal    │ 1    │
+│ 2024-02-15│ 7F8A9B │ unknown@..│ 5284042c..│ Unknown     │ 0    │
+└──────────────────────────────────────────────────────────────────┘
+Owner Trust = How much you trust THIS person to sign others' keys</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="pgp-web-of-trust"><h4>PGP Web of Trust</h4>
+<blockquote>Unlike X.509 (centralized CA), PGP uses a <strong>Web of Trust</strong> — a decentralized network of trust.</blockquote>
+<p><strong>How trust works:</strong></p>
+<pre class="codebox"><code>TRUST LEVELS:
+- Unknown:  Don't know this key's validity
+- Marginal: Partially trust this key
+- Full:     Fully trust this key
+- Ultimate: Absolute trust (your own keys)
+
+VALIDITY RULE:
+A key is VALID if:
+- You signed it yourself (full trust), OR
+- 1 fully trusted person signed it, OR
+- 2 marginally trusted people signed it</code></pre>
+<p><strong>Example:</strong></p>
+<pre class="codebox"><code>You ──────────(full)──────────► Alice's key ✓ VALID
+
+You ──────────(full)──────────► Bob
+Bob ──────────(signed)─────────► Charlie's key
+Charlie's key = VALID (full trust through Bob)
+
+You ──────(marginal)──► Dave
+You ──────(marginal)──► Eve
+Dave ────(signed)──────► Frank's key
+Eve ─────(signed)──────► Frank's key
+Frank's key = VALID (2 marginal = 1 full)</code></pre>
+<p><strong>Key Signing Parties:</strong></p>
+<pre class="codebox"><code>Events where cryptographers meet in person
+Exchange key fingerprints
+Sign each other's keys
+Expands the Web of Trust network!
+
+Typical process:
+1. Attendees bring their key fingerprints (printed on paper)
+2. Show government ID to prove identity
+3. Others verify: fingerprint + ID → sign your key
+4. After event: upload signed keys to keyserver</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="pgp-fingerprints"><h4>PGP Fingerprints</h4>
+<p>A key fingerprint is a short checksum of the public key — for verification:</p>
+<pre class="codebox"><code>Alice's key fingerprint:
+B1C2 D3E4 F5A6 B7C8 D9E0 F1A2 B3C4 D5E6
+
+When you meet Alice in person:
+1. Alice shows you her key fingerprint (from her device)
+2. You compare with fingerprint of key you downloaded
+3. If they match → You have Alice's REAL key (not a fake)
+4. Sign her key in your keyring</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="33-smime-securemultipurpose-internet-mail-extensions"><h3>3.3 — S/MIME (Secure/Multipurpose Internet Mail Extensions)</h3>
+</section>
+<section class="ebook-section reveal" id="what-is-mime-first"><h4>What is MIME First?</h4>
+<blockquote><strong>MIME (Multipurpose Internet Mail Extensions)</strong> = A standard (RFC 2045-2049) that extends email to support:<br>- Non-ASCII characters (accents, foreign languages)<br>- Binary attachments (images, documents)<br>- Multiple parts (mixed content types)</blockquote>
+<pre class="codebox"><code>A MIME email has:
+Content-Type: multipart/mixed
+Content-Transfer-Encoding: base64
+
+--boundary_string
+Content-Type: text/plain
+Hello, please see the attached file.
+
+--boundary_string
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+JVBERi0xLjQKJ... (base64 encoded PDF)
+--boundary_string--</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="what-is-smime"><h4>What is S/MIME?</h4>
+<blockquote><strong>S/MIME (Secure MIME)</strong> = MIME extended with security features — digital signatures and encryption.</blockquote>
+<p>Standardized in RFC 2632, 2633, 2634.</p>
+<p><strong>S/MIME vs PGP:</strong></p>
+<pre class="codebox"><code>FEATURE              PGP                    S/MIME
+─────────────────────────────────────────────────────────
+Trust model          Web of Trust            Hierarchical CA (X.509)
+Certificates         PGP keys                X.509 certificates
+Deployment           Individual choice       Enterprise standard
+Email client support Variable                Built into Outlook,
+                                            Apple Mail, Thunderbird
+Key distribution     Manual/keyservers       PKI (automatic)
+Best for             Privacy-conscious       Corporate/enterprise
+                     individuals             environments
+IETF standard        OpenPGP (RFC 4880)      S/MIME (RFC 5751)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="smime-services"><h4>S/MIME Services</h4>
+</section>
+<section class="ebook-section reveal" id="1-enveloped-data-encryption"><h5>1. Enveloped Data (Encryption)</h5>
+<p>S/MIME uses the <strong>EnvelopedData</strong> content type:</p>
+<pre class="codebox"><code>ENCRYPTION PROCESS:
+Message M (any MIME content)
+   │
+   ▼
+Generate random session key K_S
+   │
+   ├──► [Encrypt M with K_S using AES-256-CBC]
+   │
+   ├──► [Encrypt K_S with Recipient1's Public Key] → RecipientInfo1
+   │
+   └──► [Encrypt K_S with Recipient2's Public Key] → RecipientInfo2
+   
+Result: EnvelopedData {
+  RecipientInfo1: {KeyID_R1, RSA-encrypted K_S}
+  RecipientInfo2: {KeyID_R2, RSA-encrypted K_S}  ← Multiple recipients!
+  EncryptedContent: AES-encrypted message
+}</code></pre>
+<p><strong>Multiple recipients elegantly handled:</strong></p>
+<pre class="codebox"><code>One copy of encrypted message (large)
+Multiple copies of tiny encrypted K_S (one per recipient)
+
+Send to 100 people:
+- 1 encrypted message body
+- 100 small encrypted session keys
+Much more efficient than encrypting 100 times!</code></pre>
+</section>
+<section class="ebook-section reveal" id="2-signed-data-authentication-integrity"><h5>2. Signed Data (Authentication + Integrity)</h5>
+<pre class="codebox"><code>SIGNING PROCESS:
+Message M
+   │
+   ▼
+[Hash with SHA-256] ──► h
+   │
+   ▼
+[Sign h with Sender's Private Key] ──► Signature
+   │
+   ▼
+SignedData {
+  Content: Original message M
+  SignerInfo: {
+    Sender's certificate
+    Hash algorithm: SHA-256
+    Signature algorithm: RSA
+    Signature bytes
+  }
+}
+
+NOTE: In S/MIME, the original message is VISIBLE (not encrypted)!
+The signature is attached alongside.
+For privacy: FIRST sign, THEN encrypt (nested MIME types)</code></pre>
+</section>
+<section class="ebook-section reveal" id="3-clear-signing"><h5>3. Clear Signing</h5>
+<pre class="codebox"><code>Special case: Message is plaintext visible to ALL
+Signature is attached in MIME headers
+Non-S/MIME clients can still READ the message (just can't verify sig)
+
+Useful for mailing lists where:
+- Some subscribers have S/MIME
+- Others don't
+- All can read the message
+- S/MIME users can verify authenticity</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="smime-certificate-management"><h4>S/MIME Certificate Management</h4>
+<p>Unlike PGP (manual key exchange), S/MIME uses <strong>X.509 certificates</strong> from CAs:</p>
+<pre class="codebox"><code>HOW TO GET AN S/MIME CERTIFICATE:
+1. Request from a CA (Comodo, DigiCert, etc.)
+   Free CAs: Let's Encrypt (not email certs), Actalis, Sectigo free tier
+   
+2. CA verifies your email ownership:
+   - Sends verification email to your address
+   - You click confirmation link
+   
+3. CA issues S/MIME certificate:
+   - Contains your email address
+   - Contains your public key
+   - Signed by CA
+   
+4. Install certificate in your email client
+
+AUTOMATIC KEY DISTRIBUTION:
+When you send a signed email to Bob:
+- Your certificate is embedded in the signed email
+- Bob's email client automatically extracts and stores your cert
+- Bob can now send you encrypted email (has your public key from cert!)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="smime-in-outlook-real-world"><h4>S/MIME in Outlook (Real World)</h4>
+<pre class="codebox"><code>SETUP:
+1. Get S/MIME certificate from CA
+2. Import certificate into Windows Certificate Store (certmgr.msc)
+3. Outlook detects certificate automatically
+4. "Sign" and "Encrypt" buttons appear in Outlook
+
+SENDING SIGNED + ENCRYPTED EMAIL IN OUTLOOK:
+1. Compose new email
+2. Click "Sign" (adds your digital signature)
+3. Click "Encrypt" (encrypts with recipient's public key)
+4. Send → Outlook handles everything automatically!
+
+RECEIVING:
+- Signed: Small seal icon → "This message was signed by..."
+- Encrypted: Lock icon → Outlook decrypts with your private key automatically</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="pgp-vs-smime-detailed-comparison"><h4>PGP vs S/MIME — Detailed Comparison</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>PGP / OpenPGP</th><th>S/MIME</th></tr></thead>
+<tbody>
+<tr><td>Trust model</td><td>Web of Trust</td><td>Hierarchical X.509 PKI</td></tr>
+<tr><td>Certificate authority</td><td>No CA required</td><td>Requires CA</td></tr>
+<tr><td>Key distribution</td><td>Manual / keyservers</td><td>Automatic via PKI</td></tr>
+<tr><td>Cost</td><td>Free</td><td>Certificates may cost money</td></tr>
+<tr><td>Email client support</td><td>Plugin needed</td><td>Built into most clients</td></tr>
+<tr><td>Corporate adoption</td><td>Limited</td><td>Very common</td></tr>
+<tr><td>Individual adoption</td><td>More common</td><td>Less common</td></tr>
+<tr><td>Key revocation</td><td>Revocation key</td><td>CRL / OCSP (better)</td></tr>
+<tr><td>Algorithm flexibility</td><td>Flexible</td><td>Fairly flexible</td></tr>
+<tr><td>Standard</td><td>RFC 4880 (OpenPGP)</td><td>RFC 5751</td></tr>
+<tr><td>Complexity</td><td>More complex setup</td><td>Easier for users</td></tr>
+<tr><td>Government use</td><td>Avoided by govts</td><td>Approved standard</td></tr>
+</tbody>
+</table></div>
+<hr>
+</section>
+<section class="ebook-section reveal" id="smime-message-format-example"><h4>S/MIME Message Format Example</h4>
+<pre class="codebox"><code>MIME-Version: 1.0
+Content-Type: multipart/signed;
+  protocol="application/pkcs7-signature";
+  micalg=sha-256;
+  boundary="----=_Part_1"
+
+------=_Part_1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hello Bob,
+This is a digitally signed email.
+Best regards, Alice
+
+------=_Part_1
+Content-Type: application/pkcs7-signature; name=smime.p7s
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=smime.p7s
+
+MIIBogYJKoZIhvcNAQcCoIIBkzCCAY8CAQExCzAJBgUrDgMCGgUAMAsGCSqGSIb3
+DQEHAaCCATcwggEzMIHeoAMCAQICAQEwCQYFKw4DAhsFADASMRAwDgYDVQQDEwdU
+ZXN0Q0EwHhcNMDQwMTE4MjIwMzUzWhcNMDUwMTE3MjIwMzUzWjATMREwDwYDVQQD
+... (base64 encoded signature)
+------=_Part_1--</code></pre>
+<hr>
+<hr>
+</section>
+<section class="ebook-section reveal" id="unit-4-complete-revision-notes"><h2 class="chapter-title">📚 UNIT 4 — COMPLETE REVISION NOTES</h2>
+<hr>
+</section>
+<section class="ebook-section reveal" id="quick-revision-key-concepts"><h3>⚡ Quick Revision — Key Concepts</h3>
+<pre class="codebox"><code>KEY MANAGEMENT:
+══════════════
+KEY DISTRIBUTION PROBLEM:
+- n users need n(n-1)/2 keys (symmetric) → unscalable
+- KDC solves symmetric: one key per user, KDC creates session keys
+- PKI solves asymmetric: X.509 certs + CAs verify public keys
+
+SYMMETRIC KEY DISTRIBUTION (KDC):
+- Every user shares one master key with KDC
+- Need session key? KDC generates and distributes it securely
+- Needham-Schroeder Protocol: Uses nonces to prevent replay
+- Messages: Client→KDC, KDC→Client (encrypted with K_C + ticket for server)
+
+DIFFIE-HELLMAN:
+- Public params: prime p, generator g
+- Alice: a (secret), A = g^a mod p (public)
+- Bob:   b (secret), B = g^b mod p (public)
+- Shared: K = g^ab mod p (Alice: B^a, Bob: A^b)
+- Security: Discrete Log Problem
+- Attack: Man-in-the-Middle (no authentication!)
+- Fix: Authenticate DH with certificates
+
+PUBLIC KEY DISTRIBUTION:
+- Public announcement: ❌ (easily spoofed)
+- Directory: ⚠️ (better, centralized risk)
+- Public Key Authority: ✅ (strong, not scalable)
+- Certificates: ✅✅ (scalable, offline verification)
+
+X.509 CERTIFICATES:
+- Fields: Version, Serial, SigAlg, Issuer, Validity, Subject, SubjPubKey, Signature
+- Chain: Root CA → Intermediate CA → End Entity
+- Revocation: CRL (list) or OCSP (real-time) or OCSP Stapling (best)
+- v3 adds Extensions: SAN, Key Usage, Basic Constraints
+
+PKI COMPONENTS:
+- CA: Issues/signs certificates
+- RA: Verifies identity before CA issues
+- Repository: Stores certificates and CRLs
+- Revocation system: CRL + OCSP
+- Trust models: Single CA, Hierarchical (most common), Web of Trust, Cross-cert
+
+KERBEROS:
+═════════
+- Solves: Single Sign-On for network services
+- Components: KDC (AS + TGS), Client, Services
+- Phase 1: Client→AS, AS→Client (TGT encrypted with K_C)
+- Phase 2: Client→TGS (with TGT), TGS→Client (service ticket)
+- Phase 3: Client→Service (with ticket + authenticator), Service→Client (mutual auth)
+- Authenticator: E(K_session, [ID_C || timestamp]) proves freshness
+- Tickets contain: session key + client info, encrypted with service key
+- Password NEVER travels on network!
+- V5 improvements: Any crypto, pre-auth, forwarding, arbitrary lifetime
+- Realm: Domain of Kerberos control
+- Attacks: Pass-ticket, Golden Ticket, Kerberoasting
+
+EMAIL SECURITY:
+═══════════════
+SMTP = Plaintext by default, no authentication, easily forged!
+
+PGP (Pretty Good Privacy):
+- Services: Signature, Encryption, Compression, Radix-64, Compatibility
+- Hybrid encryption: AES for message, RSA for session key
+- Sign: Hash → Sign with private key → Compress → Radix-64
+- Verify: Decode → Decompress → Verify sig with public key
+- Key rings: Private ring (encrypted), Public ring
+- Trust: Web of Trust (no central CA)
+- Trust levels: Unknown → Marginal → Full → Ultimate
+- Key signing parties: In-person key verification events
+
+S/MIME:
+- Uses X.509 certificates (hierarchical CA)
+- EnvelopedData: Encrypt with K_S, encrypt K_S with each recipient's pubkey
+- SignedData: Hash + sign + embed certificate
+- Built into Outlook, Apple Mail (enterprise friendly)
+- Certificate from CA proves email identity
+- Better revocation than PGP (CRL/OCSP)</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="top-interview-questions-with-answers"><h3>🎯 Top Interview Questions with Answers</h3>
+<p><strong>Q1: How does Kerberos achieve Single Sign-On?</strong></p>
+<p>A: Kerberos achieves SSO through ticket-based authentication. The user authenticates once to the Authentication Server (AS) using their password — which is never sent over the network. The AS issues a Ticket Granting Ticket (TGT). For subsequent service access, the client presents the TGT to the Ticket Granting Server (TGS) to get service-specific tickets. Each service verifies the service ticket without contacting the KDC. The user types their password only once; all subsequent service authentications happen automatically using tickets.</p>
+<hr>
+<p><strong>Q2: Explain the Diffie-Hellman key exchange with an example. What is its vulnerability?</strong></p>
+<p>A: DH uses public parameters (prime p, generator g). Alice picks secret a, sends A = g^a mod p. Bob picks secret b, sends B = g^b mod p. Both compute shared secret: K = g^ab mod p (Alice: B^a mod p, Bob: A^b mod p — both give same result). Security relies on discrete log problem. The vulnerability is that basic DH has no authentication — a Man-in-the-Middle attacker (Mallory) can intercept both public values and establish separate keys with Alice and Bob, reading all traffic. Solution: Authenticate DH using digital certificates.</p>
+<hr>
+<p><strong>Q3: What is the difference between CRL and OCSP for certificate revocation?</strong></p>
+<p>A: CRL (Certificate Revocation List) is a periodically published list of revoked certificate serial numbers. Browser downloads the CRL and checks if a certificate's serial appears in it. Problem: CRLs can be large, become stale between updates, and require downloading. OCSP (Online Certificate Status Protocol) allows real-time querying of a specific certificate's status. Browser sends the serial number to an OCSP responder and gets a signed "good/revoked/unknown" response. Problem: Real-time requirement, privacy concerns (OCSP knows your browsing). OCSP Stapling — server pre-fetches OCSP response and includes it in TLS handshake — solves both problems.</p>
+<hr>
+<p><strong>Q4: Explain X.509 certificate chain of trust.</strong></p>
+<p>A: X.509 uses a hierarchical trust model. Root CA certificates are self-signed and pre-installed in browsers/OS. Root CAs issue certificates to Intermediate CAs (signed by Root CA). Intermediate CAs issue end-entity certificates (for websites, users) signed by the Intermediate CA. Browser validates a website certificate by building a chain: end-entity cert → signed by Intermediate CA → signed by Root CA → Root CA trusted (pre-installed). Each signature is verified cryptographically. Root CA private keys are kept offline for security.</p>
+<hr>
+<p><strong>Q5: How does PGP's hybrid encryption work?</strong></p>
+<p>A: PGP generates a random one-time symmetric session key (K_S) for each message. The message is compressed then encrypted with K_S using AES (fast). Then K_S is encrypted with the recipient's RSA public key. The email contains two parts: RSA-encrypted K_S and AES-encrypted message. The recipient decrypts K_S with their RSA private key, then decrypts the message with K_S. This combines AES speed for large data with RSA for secure key distribution, avoiding direct RSA encryption of large messages (slow and limited by key size).</p>
+<hr>
+<p><strong>Q6: Compare Web of Trust (PGP) vs Hierarchical PKI (S/MIME).</strong></p>
+<p>A: Web of Trust (PGP): Decentralized, no central CA, users sign each other's keys, trust propagates transitively. Advantages: no single point of failure, free, no registration needed. Disadvantages: complex trust management, difficult for new users, no automatic key discovery, hard to revoke. Hierarchical PKI (S/MIME, X.509): Centralized CAs issue and vouch for certificates. Advantages: clear trust hierarchy, better revocation (CRL/OCSP), automatic key distribution, enterprise integration. Disadvantages: CA compromise affects all, costs money, single authority trust assumption.</p>
+<hr>
+<p><strong>Q7: Explain the Needham-Schroeder protocol and why nonces are essential.</strong></p>
+<p>A: Needham-Schroeder is a KDC-based key distribution protocol. Alice requests a session key from KDC, including a nonce N1. KDC responds with session key K_AB encrypted for Alice, along with a "ticket" for Bob (K_AB encrypted for Bob). The response is encrypted with Alice's key and includes N1. Alice sends Bob's ticket to Bob. Bob challenges Alice with N2 encrypted under K_AB; Alice responds with N2-1. Nonces prevent replay attacks: N1 in the response proves the response is fresh (not replayed from old session). Without N1, attacker could replay old KDC responses to establish old, potentially compromised session keys.</p>
+<hr>
+<p><strong>Q8: What is the Golden Ticket attack in Kerberos and how is it prevented?</strong></p>
+<p>A: The Golden Ticket attack exploits the KRBTGT account — the KDC's special account used to encrypt all TGTs. If an attacker steals the KRBTGT password hash (by compromising a domain controller), they can forge valid TGTs for any user, with any group membership, valid for any duration. The forged TGT can access any Kerberos service. Prevention: Regularly reset the KRBTGT password (twice, since Kerberos caches it), use Microsoft's Protected Users security group, monitor for anomalous ticket requests (e.g., tickets with unusual lifetimes or from unusual IPs), implement Privileged Identity Management.</p>
+<hr>
+<p><strong>Q9: Why does PGP use compression before encryption?</strong></p>
+<p>A: PGP compresses for two reasons. First, efficiency — compressed data is smaller, reducing transmission time and storage. Second, and more importantly for security — encryption should be applied AFTER compression because encrypted data is statistically random (high entropy) and compresses very poorly. If you encrypt first and compress second, you get almost no compression. But compressing plaintext first and then encrypting both reduces size AND doesn't help attackers (they can't compress the ciphertext to find patterns, since the compression already eliminated redundancy).</p>
+<hr>
+<p><strong>Q10: What is OCSP Stapling and why is it better than regular OCSP?</strong></p>
+<p>A: Regular OCSP requires the browser to contact the CA's OCSP responder for every TLS connection, revealing browsing history to the CA (privacy issue) and adding latency. OCSP Stapling has the server periodically fetch its own certificate status from the OCSP responder and "staple" (attach) this signed response to the TLS handshake. Benefits: No separate browser-to-OCSP connection needed (faster), no privacy leak to CA, OCSP responder availability doesn't affect connection success, the signed OCSP response can't be tampered with (CA's signature). The server refreshes the stapled response before it expires (typically 24-48 hours).</p>
+<hr>
+</section>
+<section class="ebook-section reveal" id="most-expected-exam-questions"><h3>📝 Most Expected Exam Questions</h3>
+<ol>
+<li>Explain symmetric key distribution using KDC with a complete diagram.</li>
+<li>Describe the Needham-Schroeder protocol. Why are nonces used?</li>
+<li>Explain Diffie-Hellman Key Exchange with a complete numerical example.</li>
+<li>What is the Man-in-the-Middle attack on DH? How is it prevented?</li>
+<li>Explain the four approaches to public key distribution and their drawbacks.</li>
+<li>Describe the structure of an X.509 v3 certificate with all fields.</li>
+<li>Explain certificate chain of trust with an example (Root CA → ICA → End Entity).</li>
+<li>What is a PKI? Describe all components (CA, RA, Repository, Revocation).</li>
+<li>Explain Kerberos architecture and the complete three-phase authentication protocol.</li>
+<li>What improvements does Kerberos V5 make over V4?</li>
+<li>Describe PGP services: confidentiality, authentication, and combined service.</li>
+<li>Explain PGP's Web of Trust model with trust levels.</li>
+<li>How does PGP's hybrid encryption work? Why not just RSA?</li>
+<li>Describe S/MIME services: EnvelopedData and SignedData.</li>
+<li>Compare PGP and S/MIME with respect to trust, deployment, and features.</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="practice-questions"><h3>💪 Practice Questions</h3>
+</section>
+<section class="ebook-section reveal" id="basic-level"><h4>Basic Level:</h4>
+<ol>
+<li>How many symmetric keys are needed for 50 users to all communicate with each other?</li>
+<li>In DH with p=11, g=2: Alice picks a=6, Bob picks b=9. What is the shared key?</li>
+<li>Name five fields in an X.509 certificate.</li>
+<li>What is the difference between AS and TGS in Kerberos?</li>
+<li>What encoding does PGP use to make binary email-compatible?</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="medium-level"><h4>Medium Level:</h4>
+<ol>
+<li>DH Key Exchange: p=29, g=2, Alice's secret a=5, Bob's secret b=12. Compute A, B, and shared K.</li>
+<li>Explain why a PKI needs Intermediate CAs. What problem does it solve vs having only Root CA?</li>
+<li>Draw the complete Kerberos V4 message flow (6 messages) with all contents.</li>
+<li>Alice receives an S/MIME signed email. List every step her email client performs to verify the signature.</li>
+<li>A company has 10,000 employees. Compare deploying PGP vs S/MIME for internal email security.</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="advanced-level"><h4>Advanced Level:</h4>
+<ol>
+<li>Prove that the DH shared secret K = g^ab mod p is the same regardless of who computes it.</li>
+<li>Explain the Kerberoasting attack. What properties of a service account make it vulnerable?</li>
+<li>In PGP Web of Trust, Alice (fully trusts Bob), Bob (signed Charlie's key), Charlie (signed Dave's key marginally), and Eve (also signed Dave's key marginally). Is Dave's key valid? Show reasoning.</li>
+<li>Why does Kerberos use two separate timestamps (in the ticket AND in the authenticator)? What attack does each prevent?</li>
+<li>An organization uses S/MIME. Their Intermediate CA certificate expires. What happens to all existing signed emails? What steps are needed?</li>
+</ol>
+</section>
+<section class="ebook-section reveal" id="scenario-based"><h4>Scenario-Based:</h4>
+<ol>
+<li>Design a key management system for a hospital where doctors, nurses, and administrators need encrypted communication with different access levels.</li>
+<li>A company's website was compromised, and they suspect the private key was stolen. Walk through all steps they must take (certificate revocation, reissuance, user notification).</li>
+<li>You are advising a journalist in a country with restrictive government. Should they use PGP or S/MIME for secure communication? Justify every aspect of your recommendation.</li>
+</ol>
+<hr>
+</section>
+<section class="ebook-section reveal" id="practical-security-exercises"><h3>🛠️ Practical Security Exercises</h3>
+</section>
+<section class="ebook-section reveal" id="exercise-1-dh-key-exchange-simulation"><h4>Exercise 1: DH Key Exchange Simulation</h4>
+<pre class="codebox"><code>Work in pairs (or simulate both sides):
+
+Public parameters: p = 23, g = 5
+
+Person A:
+1. Choose secret a (any number 1-21)
+2. Compute A = 5^a mod 23
+3. Share A with Person B (announce publicly)
+
+Person B:
+1. Choose secret b (any number 1-21)
+2. Compute B = 5^b mod 23
+3. Share B with Person A (announce publicly)
+
+Both compute:
+Person A: K = B^a mod 23
+Person B: K = A^b mod 23
+
+Verify: Both K values should match!
+
+Security question: Given p=23, g=5, A and B that you announced,
+can a classmate (eavesdropper) figure out K without knowing a or b?</code></pre>
+</section>
+<section class="ebook-section reveal" id="exercise-2-x509-certificate-inspection"><h4>Exercise 2: X.509 Certificate Inspection</h4>
+<pre class="codebox"><code>Using any browser:
+1. Visit https://google.com
+2. Click the padlock icon in address bar
+3. Click "Certificate" or "Certificate is valid"
+4. Identify each field:
+   - What is the Subject?
+   - Who is the Issuer (Intermediate CA)?
+   - Who is the Root CA?
+   - What are the validity dates?
+   - What algorithm is used?
+   - What are the Subject Alternative Names?
+5. Find the certificate chain
+6. Can you find the CRL distribution point or OCSP URL?</code></pre>
+</section>
+<section class="ebook-section reveal" id="exercise-3-pgp-setup-practical"><h4>Exercise 3: PGP Setup (Practical)</h4>
+<pre class="codebox"><code>Using GPG (free, GNU Privacy Guard):
+
+1. Install GPG: https://gnupg.org
+
+2. Generate a key pair:
+   gpg --gen-key
+   (Choose RSA, 4096 bits, 2 years validity, enter your email)
+
+3. Export public key:
+   gpg --export --armor your@email.com &gt; public_key.asc
+
+4. View your key fingerprint:
+   gpg --fingerprint your@email.com
+
+5. Exchange public keys with a classmate
+6. Encrypt a message for them:
+   gpg --encrypt --armor --recipient their@email.com
+   
+7. Decrypt their message to you:
+   gpg --decrypt message.asc</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="mini-assignment"><h3>🏆 Mini Assignment</h3>
+</section>
+<section class="ebook-section reveal" id="build-a-secure-communication-system-design-project"><h4><strong>"Build a Secure Communication System" Design Project</strong></h4>
+<p>Your team of 4 people needs to design a secure communication system for a fictional intelligence agency (fictional only!). The system must:</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li>100 agents in 5 cities</li>
+<li>Need encrypted communication</li>
+<li>Need digital signatures on reports</li>
+<li>Need authentication to access databases</li>
+<li>Some agents work in field with no internet</li>
+</ul>
+<p><strong>Design Tasks:</strong></p>
+<p><strong>Part 1: Key Infrastructure</strong></p>
+<ul>
+<li>Design the PKI hierarchy (Root CA, Intermediate CAs, End entities)</li>
+<li>Where is each CA located? Who manages it?</li>
+<li>How are certificates issued to agents?</li>
+<li>Key ceremony procedure for Root CA</li>
+</ul>
+<p><strong>Part 2: Authentication System</strong></p>
+<ul>
+<li>Why use Kerberos?</li>
+<li>Design the realm structure (1 realm? 5 city realms?)</li>
+<li>How does field agent with no internet authenticate?</li>
+<li>Cross-realm communication design</li>
+</ul>
+<p><strong>Part 3: Secure Communication</strong></p>
+<ul>
+<li>Email security: PGP or S/MIME? Justify.</li>
+<li>Key distribution for symmetric session keys</li>
+<li>What happens when an agent's laptop is captured?</li>
+<li>Emergency key revocation procedure</li>
+</ul>
+<p><strong>Part 4: Attack Scenarios</strong></p>
+<ul>
+<li>What happens if KDC is compromised?</li>
+<li>What happens if Root CA's private key is stolen?</li>
+<li>Man-in-the-Middle attack: Where is it possible? How prevented?</li>
+</ul>
+<p><strong>Deliverable:</strong> 4-page design document with diagrams for:</p>
+<ul>
+<li>PKI hierarchy diagram</li>
+<li>Kerberos realm diagram</li>
+<li>Secure email workflow diagram</li>
+<li>Key revocation emergency flowchart</li>
+</ul>
+<hr>
+</section>
+<section class="ebook-section reveal" id="memory-tricks"><h3>🧠 Memory Tricks</h3>
+<pre class="codebox"><code>🔑 DH Key Exchange: "Painting the fence together"
+   g = base color (public)
+   a, b = private colors (secret)
+   A = g^a = mixed paint you share (public)
+   B = g^b = mixed paint they share (public)
+   K = g^ab = combined secret color (only you two know!)
+
+🔑 Kerberos 3 phases: "Ask → Request → Access"
+   Phase 1: Ask Authentication Server → get TGT (wristband)
+   Phase 2: Request service ticket from TGS (show wristband)
+   Phase 3: Access service (show ride ticket)
+
+🔑 Kerberos message count: "1-2 for wristband, 3-4 for ticket, 5-6 for ride"
+   Msg 1,2: Client ↔ AS (TGT)
+   Msg 3,4: Client ↔ TGS (Service Ticket)
+   Msg 5,6: Client ↔ Service (Access + Mutual Auth)
+
+🔑 PGP order: "Sign-Compress-Encrypt-Encode"
+   S = Sign with private key
+   C = Compress
+   E = Encrypt with session key
+   E = Encode (Radix-64)
+   
+   Remember: "SCEE" or "Secure Content, Encode Everything"
+
+🔑 PKI components: "CA-RA-R-R"
+   CA = Certificate Authority (issues certs)
+   RA = Registration Authority (verifies identity)
+   R  = Repository (stores certs)
+   R  = Revocation system (CRL/OCSP)
+
+🔑 X.509 fields: "VS-SIV-SPE"
+   V = Version
+   S = Serial number
+   S = Signature algorithm
+   I = Issuer
+   V = Validity period
+   S = Subject
+   P = Public key info
+   E = Extensions (v3)
+
+🔑 CRL vs OCSP:
+   "CRL = Catalog (big list, download it)"
+   "OCSP = Online Status Check (ask, get answer)"
+   "Stapling = Server stocks the answer for you"
+
+🔑 PGP Web of Trust trust rule:
+   "1 Full = Valid, 2 Marginal = Valid"
+   Like: "1 strong recommendation OR 2 weak recommendations"</code></pre>
+<hr>
+</section>
+<section class="ebook-section reveal" id="real-world-use-cases"><h3>🌍 Real-World Use Cases</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Topic</th><th>Real-World Application</th></tr></thead>
+<tbody>
+<tr><td>DH Key Exchange</td><td>TLS 1.3 (HTTPS), SSH session keys, Signal Protocol</td></tr>
+<tr><td>X.509 Certificates</td><td>Every HTTPS website's padlock</td></tr>
+<tr><td>PKI / CA</td><td>DigiCert, Let's Encrypt (free), Corporate AD CS</td></tr>
+<tr><td>OCSP Stapling</td><td>Modern HTTPS servers (nginx, Apache, IIS)</td></tr>
+<tr><td>Cross-certified PKI</td><td>NATO cross-certification, EU mutual recognition</td></tr>
+<tr><td>Kerberos V5</td><td>Microsoft Active Directory (ALL Windows domains!)</td></tr>
+<tr><td>Kerberos SSO</td><td>University logins, corporate intranet</td></tr>
+<tr><td>PGP/GPG</td><td>Journalists, activists, developers (git signing)</td></tr>
+<tr><td>S/MIME</td><td>Corporate email (Outlook, Office 365)</td></tr>
+<tr><td>Email authentication</td><td>DKIM (email signing), SPF, DMARC (prevents spoofing)</td></tr>
+<tr><td>Let's Encrypt</td><td>300+ million free certificates, 95% HTTPS adoption</td></tr>
+<tr><td>HSM</td><td>Bank root CAs, payment terminals, government PKI</td></tr>
+</tbody>
+</table></div>
+<hr>
+<p><em>🎓 End of Unit 4 — You now completely understand the full stack of key management: from distributing symmetric keys with KDC, to the genius of Diffie-Hellman, to building trust with X.509 and PKI, to the authentication powerhouse of Kerberos, to securing email with PGP and S/MIME!</em></p>
+<p><em>You now have a complete understanding of Units 1-4, covering the entire landscape of Cryptography and Network Security. Every HTTPS connection, every Windows login, every signed email you use today runs on exactly these principles you've mastered!</em> 🚀</p>
+</section>
+    </main>
+  </div>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="../script.js"></script>
+</body>
+</html>
